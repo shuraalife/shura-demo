@@ -1,0 +1,1377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shura — Home (new design preview)</title>
+<meta name="description" content="Faith-centred online therapy with licensed Muslim therapists, wherever you are. Your first session is free.">
+<meta property="og:title" content="Shura — Home">
+<meta property="og:description" content="Faith-centred online therapy with licensed Muslim therapists, wherever you are. Your first session is free.">
+<meta property="og:image" content="assets/img/video-cover.jpg">
+<meta name="theme-color" content="#1747A6">
+<link rel="icon" href="assets/img/icon.png">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Nunito:wght@600;700;800;900&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap">
+<style>
+:root{--p:#1747A6;--p2:#3B67BF;--pk:#F291A3;--pk2:#F2BBC5;--pk3:#FBEAED;--ink:#191919;--mut:#555A66;--navy:#0F2A63;--grad:linear-gradient(45deg,#8BACEE,#F7D3DA);--soft:linear-gradient(120deg,#DCE6FB 0%,#EEE7F7 45%,#FBE3E8 100%)}
+*{box-sizing:border-box}
+body{margin:0;background:#FFFFFF;color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;font-size:17px;line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+img{max-width:100%;height:auto;display:block}
+.sronly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--p);color:#FFF;padding:10px 16px;border-radius:30px}.skip:focus{left:12px}
+:focus-visible{outline:3px solid #F291A3!important;outline-offset:3px}
+.v2 h1,.v2 h2,.v2 h3,.v2 strong,.brand span,.btn,.nl,.eyebrow{font-family:Nunito,system-ui,sans-serif}
+.wrap{width:min(1240px,100% - 64px);margin:0 auto}
+.center{text-align:center}
+.eyebrow{margin:0 0 10px;font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p)}
+.eyebrow.dark{color:var(--navy)}
+.h2{margin:0;font-size:clamp(30px,3.4vw,48px);font-weight:900;line-height:1.12;letter-spacing:-.01em;color:var(--ink)}
+.body{margin:0;color:var(--mut);font-size:18px;line-height:1.7}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:30px;border:2px solid transparent;font-weight:800;font-size:16px;line-height:1.2;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(23,71,166,.18)}
+.btn.dark{background:#191919;color:#FFF}
+.btn.blue{background:var(--p);color:#FFF}
+.btn.blue:hover{background:#123a8a}
+.btn.ghost{border-color:var(--p);color:var(--p);background:#FFF}
+.btn.white{background:#FFF;color:var(--p)}
+.btn.line{border-color:#FFF;color:#FFF}
+.btn.sm{padding:10px 18px;font-size:15px}
+/* header */
+.hd{position:sticky;top:0;z-index:60;background:#FFF;box-shadow:0 1px 0 rgba(25,25,25,.08)}
+.hdrow{display:flex;align-items:center;justify-content:space-between;gap:20px;height:88px}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand span{font-size:22px;font-weight:900;letter-spacing:.16em;color:var(--p)}
+.nav{display:flex;align-items:center;gap:6px}
+.nl{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border:0;background:none;border-radius:20px;font-size:16px;font-weight:700;color:var(--ink)}
+.nl:hover,.nl.on{color:var(--p)}
+.nl.on{position:relative}.nl.on::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:var(--p)}
+.dd{position:relative}
+.ddm{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(6px);min-width:280px;padding:10px;border-radius:22px;background:#FFF;box-shadow:0 18px 50px rgba(15,42,99,.16);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.ddm::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.dd:hover .ddm,.dd:focus-within .ddm,.dd.open .ddm{opacity:1;visibility:visible;transform:translateX(-50%)}
+.dd.shut .ddm,.dd.shut:hover .ddm,.dd.shut:focus-within .ddm{opacity:0;visibility:hidden}
+.dd:hover .nl svg,.dd.open .nl svg{transform:rotate(180deg)}
+.nl svg{transition:transform .2s}
+.ddm a{display:flex;flex-direction:column;padding:10px 14px;border-radius:14px}
+.ddm a:hover,.ddm a:focus-visible{background:var(--pk3)}
+.ddm strong{font-size:15px;color:var(--ink)}
+.ddm span{font-size:14px;color:var(--mut)}
+.hdact{display:flex;align-items:center;gap:8px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(25,25,25,.15);background:#FFF;align-items:center;justify-content:center;color:var(--ink)}
+.mnav{display:flex;flex-direction:column;padding:8px 24px 22px;border-top:1px solid rgba(25,25,25,.08);max-height:calc(100vh - 88px);overflow:auto}
+.mnav a{padding:12px 4px;font-family:Nunito,sans-serif;font-weight:800;font-size:17px;border-bottom:1px solid rgba(25,25,25,.06)}
+.mnav a.sub{padding-left:18px;font-weight:600;font-size:16px;color:var(--mut)}
+.mnav .msign{padding:12px 4px;border:0;border-bottom:1px solid rgba(25,25,25,.06);background:none;text-align:left;font-family:Nunito,sans-serif;font-weight:800;font-size:17px;color:#8A2E45}
+.mnav .mh{padding:14px 4px 4px;font-family:Nunito,sans-serif;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--p)}
+.mnav .btn{margin-top:16px;justify-content:center;border-bottom:0}
+@media (max-width:1100px){.nav{display:none}.burger{display:inline-flex}.hdact .login{display:none}}
+@media (max-width:520px){.hdact .btn.dark{display:none}.hdrow{height:72px}}
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--soft);padding:clamp(40px,6vh,72px) 0 clamp(56px,8vh,96px)}
+.curves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.herogrid{position:relative;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr);gap:40px;align-items:center}
+.herotxt{min-width:0}
+.hero h1{margin:0;font-size:clamp(34px,3.55vw,54px);font-weight:900;line-height:1.08;letter-spacing:-.015em;white-space:nowrap;color:var(--ink)}
+.hero h1 .breathe{display:inline-block;color:var(--p);transform-origin:50% 60%;animation:br 5s ease-in-out infinite}
+@keyframes br{0%,100%{transform:scale(1);text-shadow:0 0 0 rgba(242,145,163,0)}50%{transform:scale(1.045);text-shadow:0 0 24px rgba(242,145,163,.75)}}
+.rule{width:180px;height:2px;margin:22px 0;border:0;background:#FFF}
+.lead{margin:0;max-width:560px;font-size:clamp(17px,1.4vw,20px);line-height:1.65;color:#33384A}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ctas.center{justify-content:center}
+.ticks{display:flex;flex-wrap:wrap;gap:10px 22px;margin:28px 0 0;padding:0;list-style:none}
+.ticks li,.checks li{display:flex;align-items:center;gap:10px;font-family:Nunito,sans-serif;font-weight:800;font-size:17px;color:var(--ink)}
+.heroart{position:relative;min-width:0}
+.blob{position:absolute;inset:-6% -10% -10% 6%;border-radius:48% 52% 40% 60%/55% 45% 55% 45%;background:radial-gradient(circle at 40% 40%,rgba(255,255,255,.9),rgba(255,255,255,0) 70%)}
+.heroimg{position:relative;width:100%;aspect-ratio:1/1.04;object-fit:cover;object-position:18% 50%;border-radius:40px 40px 40px 160px;box-shadow:0 30px 60px rgba(15,42,99,.22)}
+.badge{position:absolute;display:flex;align-items:center;gap:12px;border-radius:24px;box-shadow:0 16px 36px rgba(15,42,99,.2);animation:float 6s ease-in-out infinite}
+.badge.b1{top:8%;right:-4%;padding:14px 20px 14px 14px;background:var(--p);color:#FFF}
+.badge.b1 small{display:block;font-size:14px;opacity:.9}.badge.b1 strong{display:block;font-size:17px}
+.bic{width:44px;height:44px;border-radius:50%;background:#FFF;color:var(--p);display:flex;align-items:center;justify-content:center;flex:none}
+.badge.b2{bottom:9%;left:-7%;flex-direction:column;gap:0;padding:16px 26px;background:var(--pk2);color:var(--ink);animation-delay:-3s}
+.badge.b2 strong{font-size:30px;font-weight:900;line-height:1}.badge.b2 small{font-size:15px;font-weight:700}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (max-width:900px){.herogrid{grid-template-columns:1fr}.hero h1{font-size:min(6.4vw,44px)}.heroart{max-width:520px;margin:10px auto 0;width:100%}.heroimg{aspect-ratio:16/11;border-radius:32px 32px 32px 90px}.badge.b1{right:-2%}.badge.b2{left:-2%}}
+@media (max-width:520px){.wrap{width:calc(100% - 36px)}.hero h1{font-size:6.6vw}.badge.b1{padding:10px 14px 10px 10px}.bic{width:36px;height:36px}.badge.b1 strong{font-size:15px}.badge.b2{padding:12px 18px}.badge.b2 strong{font-size:24px}}
+/* sections */
+.sec{padding:clamp(64px,9vw,120px) 0}
+.journey{padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(40px,5vw,72px)}
+.jrow{position:relative;margin:40px auto 0;max-width:1180px}
+.jimg{width:100%;height:auto}
+.jlabels{position:relative;height:96px;margin:6px 0 0;padding:0;list-style:none}
+.jlabels li{position:absolute;top:0;width:13.4%;transform:translateX(-50%);display:flex;flex-direction:column;gap:2px}
+.jlabels strong{font-size:17px;font-weight:900;color:var(--p)}
+.jlabels span{font-size:14px;line-height:1.35;color:var(--mut)}
+@media (max-width:900px){.jlabels{height:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;text-align:center;margin-top:20px}.jlabels li{position:static;width:auto;transform:none}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,80px);align-items:center}
+@media (max-width:900px){.two{grid-template-columns:1fr}}
+.collage{position:relative;padding:0 12% 18% 0}
+.vid{position:relative;border-radius:32px;overflow:hidden;box-shadow:0 24px 50px rgba(15,42,99,.18);background:#0F2A63}
+.vid video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.vidbtn{position:relative;display:block;width:100%;padding:0;border:0;background:none}
+.vidbtn img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.play{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:#FFF;color:var(--p);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 12px rgba(255,255,255,.35);transition:transform .2s}
+.vidbtn:hover .play{transform:scale(1.08)}
+.vidcap{position:absolute;left:16px;top:14px;padding:6px 14px;border-radius:20px;background:rgba(15,42,99,.75);color:#FFF;font-family:Nunito,sans-serif;font-weight:700;font-size:14px}
+.collage .small{position:absolute;right:0;bottom:0;width:52%;aspect-ratio:4/3;object-fit:cover;object-position:20% 50%;border-radius:28px;border:8px solid #FFF;box-shadow:0 20px 40px rgba(15,42,99,.18)}
+.abtxt{display:flex;flex-direction:column;gap:18px}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:4px 0;padding:0;list-style:none}
+@media (max-width:520px){.checks{grid-template-columns:1fr}}
+.quote{margin:0;padding-left:18px;border-left:4px solid var(--pk);font-family:Nunito,sans-serif;font-style:italic;font-weight:700;font-size:19px;line-height:1.55;color:var(--ink)}
+.sign{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.sign span{display:flex;flex-direction:column}.sign strong{font-size:19px}.sign small{color:var(--mut);font-size:15px}
+.band{background:var(--grad);padding:clamp(64px,9vw,120px) 0;margin:0}
+.band .body{color:#22304F}
+.bandhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-bottom:44px}
+@media (max-width:900px){.bandhead{grid-template-columns:1fr}}
+.cards4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+@media (max-width:1050px){.cards4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.cards4{grid-template-columns:1fr}}
+.svcard,.apcard{display:flex;flex-direction:column;gap:12px;padding:30px 26px;border-radius:32px;background:#FFF;box-shadow:0 14px 34px rgba(15,42,99,.1);transition:transform .25s ease,box-shadow .25s ease}
+.svcard:hover{transform:translateY(-6px);box-shadow:0 24px 44px rgba(15,42,99,.18)}
+.ic{width:58px;height:58px;border-radius:50%;background:var(--pk3);color:var(--p);display:flex;align-items:center;justify-content:center}
+.svcard strong,.apcard strong{font-size:21px;font-weight:900}
+.svcard .d,.apcard span:last-child{color:var(--mut);font-size:16px;line-height:1.6}
+.more{margin-top:auto;font-family:Nunito,sans-serif;font-weight:800;color:var(--p)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:48px 0 40px;padding:0;list-style:none;counter-reset:s}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+.step{position:relative;display:flex;flex-direction:column;gap:10px;padding:34px 28px;border-radius:32px;border:2px solid #DCE4F6;background:#FFF}
+.step .num{width:52px;height:52px;border-radius:50%;background:var(--p);color:#FFF;display:flex;align-items:center;justify-content:center;font-family:Nunito,sans-serif;font-weight:900;font-size:22px}
+.step strong{font-size:22px;font-weight:900}.step span:last-child{color:var(--mut)}
+.cards2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media (max-width:860px){.cards2{grid-template-columns:1fr}}
+.feat{display:flex;flex-direction:column;border-radius:32px;overflow:hidden;background:#FFF;box-shadow:0 14px 34px rgba(15,42,99,.12);transition:transform .25s ease}
+.feat:hover{transform:translateY(-6px)}
+.feat img{width:100%;aspect-ratio:16/7.5;object-fit:cover}
+.ftx{display:flex;flex-direction:column;gap:8px;padding:24px 28px 28px}
+.feat .ftx strong{font-size:24px;font-weight:900}
+.feat .ftx span{color:var(--mut)}
+.feat .ftx .more{color:var(--p)}
+.values{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:40px 0 0;padding:0;list-style:none}
+.values li{display:flex;align-items:baseline;gap:8px;padding:12px 22px;border-radius:30px;background:rgba(255,255,255,.72)}
+.values strong{font-weight:900;color:var(--p)}.values span{color:#22304F}
+.halfgrad{background:linear-gradient(180deg,#FFF 0%,#FFF 55%,#F8DAE0 100%)}
+.halfgrad .cards4{margin-top:44px}
+.rowhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px;margin-bottom:40px}
+.thgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media (max-width:980px){.thgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.thgrid{grid-template-columns:1fr}}
+.th{display:flex;flex-direction:column;border-radius:32px;overflow:hidden;border:2px solid #DCE4F6;background:#FFF}
+.th img{width:100%;aspect-ratio:1/0.86;object-fit:cover;object-position:50% 20%}
+.thb{display:flex;flex-direction:column;gap:6px;padding:22px 24px 24px;flex:1}
+.thb h3{margin:0;font-size:22px;font-weight:900;color:var(--p)}
+.thb .role{font-size:15px;color:var(--mut);font-weight:600}
+.thb p{margin:4px 0 0;color:#33384A}
+.thf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:14px;font-weight:700}
+.th.join{align-items:flex-start;justify-content:center;gap:12px;padding:32px;background:var(--pk3);border-color:var(--pk2)}
+.th.join strong{font-size:24px;font-weight:900}
+.th.join span{color:#3A3F4C}
+.ctacard{position:relative;overflow:hidden;padding:clamp(44px,6vw,80px) clamp(24px,5vw,80px);border-radius:40px;background:linear-gradient(120deg,#1747A6 0%,#3B67BF 55%,#C77A97 100%);color:#FFF;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.ctacard .ar{margin:0;font-family:"Amiri Quran",serif;font-size:clamp(26px,3vw,40px);line-height:1.9;direction:rtl}
+.ctacard .en{margin:0;max-width:720px;font-size:19px;line-height:1.6}
+.ctacard .en span{display:block;margin-top:4px;font-size:15px;opacity:.9}
+.ctacard .h2{color:#FFF;margin-top:10px}
+.cards3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media (max-width:980px){.cards3{grid-template-columns:1fr}}
+.post{display:flex;flex-direction:column;border-radius:32px;overflow:hidden;background:#FFF;box-shadow:0 14px 34px rgba(15,42,99,.1);transition:transform .25s ease}
+.post:hover{transform:translateY(-6px)}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.pb{display:flex;flex-direction:column;gap:8px;padding:22px 24px 26px;flex:1}
+.tag{align-self:flex-start;padding:4px 12px;border-radius:20px;background:var(--pk3);color:#8A2E45;font-family:Nunito,sans-serif;font-weight:800;font-size:13px}
+.pb strong{font-size:20px;font-weight:900;line-height:1.3}
+.pb span:not(.tag):not(.more){color:var(--mut);font-size:16px}
+.nlline{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 18px;padding:0 20px clamp(56px,7vw,88px);text-align:center}
+.nlline h2{margin:0;font-family:Nunito,sans-serif;font-weight:900;font-size:clamp(20px,1.8vw,24px)}
+footer.ft{display:block;padding:64px 0 0;background:var(--pk3);color:#33384A}
+.ftgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px}
+@media (max-width:900px){.ftgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.ftgrid{grid-template-columns:1fr}}
+footer.ft h2{margin:0 0 12px;font-family:Nunito,sans-serif;font-weight:900;font-size:18px;color:var(--ink)}
+footer.ft .ftgrid>div{display:flex;flex-direction:column;gap:8px}
+footer.ft a:hover{color:var(--p)}
+footer.ft .small{font-size:15px;color:var(--mut)}
+.ftb p{margin:6px 0 0;max-width:360px}
+.ftbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:48px;padding:22px 0 28px;border-top:1px solid rgba(25,25,25,.1);font-size:15px;color:var(--mut)}
+/* Sakina on blue */
+.sakina{font-family:"Source Sans 3",system-ui,sans-serif!important}
+@media (prefers-reduced-motion:reduce){.hero h1 .breathe,.badge{animation:none}.btn,.svcard,.feat,.post{transition:none}}
+</style>
+<style>.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
+<script src="assets/dc-lite.js" defer></script>
+</head>
+<body>
+<div class="demo-bar" role="note">Preview · everything works in your browser, but no real accounts, payments or video calls are created</div>
+<div id="dc-root"></div>
+<template id="dc">
+<div class="v2">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- HEADER -->
+<header class="hd">
+  <div class="wrap hdrow">
+    <a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.png" alt="" width="46" height="31"><span>SHURA</span></a>
+    <nav class="nav" aria-label="Main" onKeyDown="{{ddKey}}">
+      <a href="index.html" aria-current="page" class="nl on">Home</a>
+      <a href="about.html" class="nl">About us</a>
+      <div class="dd {{ddSvc.cls}}">
+        <button type="button" class="nl" aria-expanded="{{ddSvc.exp}}" aria-controls="dd-svc" onClick="{{ddSvc.toggle}}">Services <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <div class="ddm" id="dd-svc">
+          <a href="services.html"><strong>Individual therapy</strong><span>One-to-one support for you</span></a>
+          <a href="services.html"><strong>Couple therapy</strong><span>Marriage and pre-marriage</span></a>
+          <a href="services.html"><strong>Family therapy</strong><span>Healing together at home</span></a>
+          <a href="services.html"><strong>Child therapy</strong><span>Children and teenagers</span></a>
+          <a href="get-started.html"><strong>How it works</strong><span>From sign-up to first session</span></a>
+        </div>
+      </div>
+      <a href="therapists.html" class="nl">Therapists</a>
+      <div class="dd {{ddRes.cls}}">
+        <button type="button" class="nl" aria-expanded="{{ddRes.exp}}" aria-controls="dd-res" onClick="{{ddRes.toggle}}">Resources <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <div class="ddm" id="dd-res">
+          <a href="shura-hub.html"><strong>Shura Hub</strong><span>Articles, podcasts, videos, verses</span></a>
+          <a href="calm-corner.html"><strong>Calm Corner</strong><span>Breathing, dhikr and calm tools</span></a>
+          <a href="newsletter.html"><strong>Newsletter</strong><span>Stay close to Shura</span></a>
+          <a href="for-therapists.html"><strong>For therapists</strong><span>Join our team</span></a>
+        </div>
+      </div>
+      <a href="help.html" class="nl">Help</a>
+    </nav>
+    <div class="hdact">
+      <sc-if value="{{notSignedIn}}" hint-placeholder-val="{{ true }}"><a href="sign-in.html" class="nl login">Log in</a></sc-if>
+      <sc-if value="{{signedIn}}" hint-placeholder-val="{{ false }}"><a href="my-space.html" class="nl login">My space</a><button type="button" class="nl login" onClick="{{signOut}}">Sign out</button></sc-if>
+      <a href="book-a-session.html" class="btn dark">Book a session</a>
+      <button type="button" class="burger" aria-expanded="{{menuExp}}" aria-controls="mnav" onClick="{{toggleMenu}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{menuIcon}}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg><span class="sronly">{{menuLabel}}</span></button>
+    </div>
+  </div>
+  <sc-if value="{{mOpen}}" hint-placeholder-val="{{ false }}">
+    <nav id="mnav" class="mnav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About us</a>
+      <span class="mh">Services</span>
+      <a href="services.html" class="sub">Individual, couple, family and child therapy</a>
+      <a href="get-started.html" class="sub">How it works</a>
+      <a href="therapists.html">Therapists</a>
+      <span class="mh">Resources</span>
+      <a href="shura-hub.html" class="sub">Shura Hub</a>
+      <a href="calm-corner.html" class="sub">Calm Corner</a>
+      <a href="newsletter.html" class="sub">Newsletter</a>
+      <a href="for-therapists.html" class="sub">For therapists</a>
+      <a href="help.html">Help</a>
+      <sc-if value="{{notSignedIn}}" hint-placeholder-val="{{ true }}"><a href="sign-in.html">Log in</a></sc-if>
+      <sc-if value="{{signedIn}}" hint-placeholder-val="{{ false }}"><a href="my-space.html">My space</a><button type="button" class="msign" onClick="{{signOut}}">Sign out</button></sc-if>
+      <a href="book-a-session.html" class="btn dark">Book a session</a>
+    </nav>
+  </sc-if>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <svg class="curves" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 520 C 260 380, 420 700, 760 560 S 1240 300, 1500 420" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2"></path><path d="M-40 640 C 300 520, 520 760, 860 640 S 1300 470, 1500 560" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="2"></path><path d="M980 -20 C 1080 120, 1320 80, 1460 210" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="2"></path></svg>
+  <div class="wrap herogrid">
+    <div class="herotxt">
+      <p class="eyebrow">Faith-centred online therapy</p>
+      <h1 id="hero-title">Where faith meets <span class="breathe">healing</span></h1>
+      <hr class="rule">
+      <p class="lead">Digital access to qualified Muslim therapists wherever you are, grounded in care and guided by spirituality.</p>
+      <div class="ctas"><a href="get-started.html" class="btn blue">Get started <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a href="#about" class="btn ghost">Learn more</a></div>
+      <ul class="ticks">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1747A6"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>First session free</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1747A6"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Licensed therapists</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1747A6"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Private and secure</li>
+      </ul>
+    </div>
+    <div class="heroart">
+      <div class="blob" aria-hidden="true"></div>
+      <img class="heroimg" src="assets/img/session-sister.webp" alt="Illustration: a sister in a calm room talks to her Shura therapist on a laptop" width="1672" height="941">
+      <div class="badge b1"><span class="bic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM17 10l4-2.5v9L17 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"></path></svg></span><span><small>Online sessions</small><strong>Video or audio, anywhere</strong></span></div>
+      <div class="badge b2"><strong>1st</strong><small>session free</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="sec journey" aria-labelledby="j-title">
+  <div class="wrap center">
+    <p class="eyebrow">Your path with Shura</p>
+    <h2 id="j-title" class="h2">Your journey to healing starts here</h2>
+    <div class="jrow">
+      <img src="assets/img/journey-light.png" alt="" class="jimg">
+      <ol class="jlabels" aria-label="The journey">
+        <li style="left: 6.79%"><strong>Qur’an</strong><span>Guidance from divine knowledge</span></li>
+        <li style="left: 20.25%"><strong>Reflection</strong><span>Contemplation and self-awareness</span></li>
+        <li style="left: 34.65%"><strong>Mind</strong><span>Understanding thoughts and patterns</span></li>
+        <li style="left: 48.81%"><strong>Heart</strong><span>Nourishing faith, emotions and values</span></li>
+        <li style="left: 62.86%"><strong>Conversation</strong><span>Compassionate, faith-aligned support</span></li>
+        <li style="left: 77.81%"><strong>Healing</strong><span>Inner peace, relief and clarity</span></li>
+        <li style="left: 91.8%"><strong>Growth</strong><span>Becoming your best self, for the sake of Allah</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="sec" aria-labelledby="ab-title">
+  <div class="wrap two">
+    <div class="collage">
+      <div class="vid">
+        <sc-if value="{{vidOff}}" hint-placeholder-val="{{ true }}">
+          <button type="button" class="vidbtn" onClick="{{playVid}}" aria-label="Play our 1½-minute introduction video"><img src="assets/img/video-cover.webp" alt="" width="1280" height="720"><span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span><span class="vidcap">Discover Shura · 1½ minutes</span></button>
+        </sc-if>
+        <sc-if value="{{vidOn}}" hint-placeholder-val="{{ false }}"><video src="assets/video/shura-intro.mp4" controls autoplay playsinline aria-label="Discover Shura, our introduction video"></video></sc-if>
+      </div>
+      <img class="small" src="assets/img/session-brother.webp" alt="Illustration: a brother in an online session with a Shura therapist" width="1672" height="941">
+    </div>
+    <div class="abtxt">
+      <p class="eyebrow">About Shura</p>
+      <h2 id="ab-title" class="h2">A sanctuary for mind, heart and soul</h2>
+      <p class="body">We believe true well-being comes when mental health is nurtured in harmony with your spiritual core. Shura brings evidence-based psychology together with the timeless wisdom of Islamic teachings, a path to healing that is professionally sound and spiritually affirming.</p>
+      <ul class="checks">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1747A6"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Faith-integrated care</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1747A6"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Qualified professionals</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1747A6"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Confidential and secure</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1747A6"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Culturally sensitive</li>
+      </ul>
+      <blockquote class="quote">“It’s not about choosing between psychology and Islam. It’s about seeing how beautifully they can work together.”</blockquote>
+      <div class="sign"><span><strong>Asma Fathima</strong><small>Founder, Shura</small></span><a href="about.html" class="btn blue">Read our story</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES (gradient band) -->
+<section class="band" aria-labelledby="sv-title">
+  <div class="wrap">
+    <div class="bandhead"><div><p class="eyebrow dark">Our services</p><h2 id="sv-title" class="h2">Here for your mind, here for your heart</h2></div><p class="body">Online sessions by video or audio with licensed Muslim therapists, who bring Islamic values into care if you’d like them to.</p></div>
+    <div class="cards4">
+      <sc-for list="{{svCards}}" as="s" hint-placeholder-count="4">
+        <a href="services.html" class="svcard"><span class="ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="{{s.icon}}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><strong>{{s.t}}</strong><span class="d">{{s.d}}</span><span class="more">Learn more →</span></a>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec" aria-labelledby="hw-title">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">How it works</p><h2 id="hw-title" class="h2">Three gentle steps to begin</h2></div>
+    <ol class="steps">
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><li class="step"><span class="num">{{s.n}}</span><strong>{{s.t}}</strong><span>{{s.d}}</span></li></sc-for>
+    </ol>
+    <div class="center"><a href="get-started.html" class="btn blue">Get started, your first session is free</a></div>
+  </div>
+</section>
+
+<!-- CALM + HUB (gradient band) -->
+<section class="band" aria-labelledby="rh-title">
+  <div class="wrap">
+    <div class="bandhead"><div><p class="eyebrow dark">Between sessions</p><h2 id="rh-title" class="h2">Restoring hope, one day at a time</h2></div><p class="body">Free tools and reading to keep you steady: breathing with dhikr, calm exercises, and articles and verses from our team.</p></div>
+    <div class="cards2">
+      <a href="calm-corner.html" class="feat"><img src="assets/img/calm-day.webp" alt="Illustration: a brother making du’a in a quiet room" width="1600" height="687"><span class="ftx"><strong>Calm Corner</strong><span>Breathe with dhikr, pop worries, hand it over, grounding and more.</span><span class="more">Open Calm Corner →</span></span></a>
+      <a href="shura-hub.html" class="feat"><img src="assets/img/hub-day.webp" alt="Illustration: an open Qur’an on a stand beside a lantern" width="1600" height="687"><span class="ftx"><strong>Shura Hub</strong><span>Articles, podcasts, videos and Qur’anic verses for the heart.</span><span class="more">Open Shura Hub →</span></span></a>
+    </div>
+    <ul class="values" aria-label="Our values">
+      <sc-for list="{{values}}" as="v" hint-placeholder-count="4"><li><strong>{{v.t}}</strong><span>{{v.en}}</span></li></sc-for>
+    </ul>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="sec halfgrad" aria-labelledby="ap-title">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">Why Shura</p><h2 id="ap-title" class="h2">Healing begins with a conversation</h2></div>
+    <div class="cards4">
+      <sc-for list="{{approach}}" as="a" hint-placeholder-count="4"><div class="apcard"><span class="ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="{{a.icon}}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><strong>{{a.t}}</strong><span>{{a.d}}</span></div></sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- THERAPISTS -->
+<section class="sec" aria-labelledby="th-title">
+  <div class="wrap">
+    <div class="rowhead"><div><p class="eyebrow">Our therapists</p><h2 id="th-title" class="h2">Meet the people who listen</h2></div><a href="therapists.html" class="btn ghost">See all therapists</a></div>
+    <div class="thgrid">
+      <sc-for list="{{thCards}}" as="p" hint-placeholder-count="2">
+        <article class="th"><img src="{{p.img}}" alt="{{p.alt}}" width="640" height="620"><div class="thb"><h3>{{p.name}}</h3><span class="role">{{p.role}}</span><p>{{p.line}}</p><div class="thf"><span>{{p.price}}</span><a href="book-a-session.html" onClick="{{p.book}}" class="btn blue sm">Book a session</a></div></div></article>
+      </sc-for>
+      <a href="for-therapists.html" class="th join"><span class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span><strong>Are you a Muslim therapist?</strong><span>Join Shura and support clients with faith-centred care.</span><span class="more">Apply to join →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- VERSE CTA -->
+<section class="sec" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="ctacard">
+      <p class="ar" lang="ar">أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ</p>
+      <p class="en">“Unquestionably, by the remembrance of Allāh hearts are assured.” <span>Ar-Raʿd 13:28 · Saheeh International</span></p>
+      <h2 id="cta-title" class="h2">Take the first step toward a calmer heart</h2>
+      <div class="ctas center"><a href="get-started.html" class="btn white">Get started</a><a href="therapists.html" class="btn line">Find a therapist</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- HUB POSTS -->
+<section class="sec" aria-labelledby="bl-title">
+  <div class="wrap">
+    <div class="rowhead"><div><p class="eyebrow">From Shura Hub</p><h2 id="bl-title" class="h2">Read our latest articles</h2></div><a href="shura-hub.html" class="btn ghost">Visit Shura Hub</a></div>
+    <div class="cards3">
+      <sc-for list="{{posts}}" as="p" hint-placeholder-count="3">
+        <a href="{{p.href}}" class="post"><img src="{{p.img}}" alt="" width="1600" height="687"><span class="pb"><span class="tag">{{p.tag}}</span><strong>{{p.t}}</strong><span>{{p.sum}}</span><span class="more">Read more →</span></span></a>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="nlline" aria-labelledby="nl-title"><h2 id="nl-title">Stay close to Shura</h2><a href="newsletter.html" class="btn blue sm">Subscribe to our newsletter →</a></section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="ft">
+  <div class="wrap ftgrid">
+    <div class="ftb"><a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.png" alt="" width="46" height="31"><span>SHURA</span></a><p>Where faith meets healing. Faith-centred online therapy with licensed Muslim therapists.</p><p class="small">“Unquestionably, by the remembrance of Allāh hearts are assured.” (13:28)</p></div>
+    <div><h2>Navigate</h2><a href="about.html">About us</a><a href="services.html">Services</a><a href="therapists.html">Our therapists</a><a href="shura-hub.html">Shura Hub</a><a href="calm-corner.html">Calm Corner</a></div>
+    <div><h2>Support</h2><a href="help.html">Help and FAQs</a><a href="help.html">Crisis help</a><a href="help.html">Privacy and grievance officer</a><a href="for-therapists.html">Join as a therapist</a><a href="staff-sign-in.html">Staff sign-in</a></div>
+    <div><h2>Stay in touch</h2><a href="newsletter.html">Newsletter</a><span>connect@shura.health</span><span class="small">Social media: coming soon</span></div>
+  </div>
+  <div class="wrap ftbar"><span>© 2026 Shura. All rights reserved.</span><span>In an emergency, call your local emergency number.</span></div>
+</footer>
+<!-- sakina:start -->
+<!-- Sakina assistant -->
+<div class="sakina" style="position: fixed; right: 20px; bottom: 20px; z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; font-family: 'Source Sans 3', system-ui, sans-serif; max-width: calc(100vw - 40px)">
+  <sc-if value="{{skOpen}}" hint-placeholder-val="{{ false }}">
+    <section role="dialog" aria-label="Sakina, Shura’s helper" style="width: 370px; max-width: 100%; height: min(560px, calc(100vh - 120px)); display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #FFFFFF; color: #1F2522; box-shadow: 0 18px 50px rgba(20,30,25,.28); border: 1px solid #DCE4F6">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #1747A6; color: #FFFFFF">
+        <span aria-hidden="true" style="width: 38px; height: 38px; border-radius: 50%; background: #F291A3; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path><path d="M17 3.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"></path></svg></span>
+        <span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-family: Nunito, sans-serif; font-size: 17px; font-weight: 600">Sakina</span><span style="font-size: 12px; opacity: .8">Quick answers about Shura</span></span>
+        <button type="button" onClick="{{skClose}}" aria-label="Close Sakina" style="width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #FFFFFF; font-size: 18px; line-height: 1; cursor: pointer">×</button>
+      </div>
+      <div id="sk-log" role="log" aria-live="polite" style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{skMsgs}}" as="m" hint-placeholder-count="2"><div style="align-self: {{m.align}}; max-width: 86%; display: flex; flex-direction: column; gap: 8px; padding: 11px 14px; border-radius: 16px; border: 1px solid {{m.bd}}; background: {{m.bg}}; color: {{m.ink}}; font-size: 14px; line-height: 1.55"><span class="skwho" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{m.who}}:</span><span>{{m.a}}</span><sc-if value="{{m.hasLinks}}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{m.links}}" as="lk" hint-placeholder-count="2"><a href="{{lk.h}}" style="padding: 6px 12px; border-radius: 999px; background: #EAF1EC; color: #F291A3; font-size: 13px; font-weight: 600; text-decoration: none">{{lk.t}} →</a></sc-for></span></sc-if></div></sc-for>
+      </div>
+      <div style="display: flex; gap: 6px; overflow-x: auto; padding: 0 16px 10px">
+        <sc-for list="{{skQuick}}" as="qk" hint-placeholder-count="4"><button type="button" onClick="{{qk.go}}" style="flex: none; padding: 7px 12px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #1F2522; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer">{{qk.q}}</button></sc-for>
+      </div>
+      <div style="display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid #DCE4F6; background: #F6F8FE">
+        <label for="sk-in" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask Sakina a question</label>
+        <input id="sk-in" type="text" autocomplete="off" value="{{skDraft}}" onInput="{{skType}}" onKeyDown="{{skKey}}" placeholder="Type a question…" style="flex: 1; min-width: 0; padding: 11px 14px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #1F2522; font-size: 15px">
+        <button type="button" onClick="{{skSend}}" style="padding: 0 16px; border-radius: 999px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">Send</button>
+      </div>
+      <p style="margin: 0; padding: 8px 14px 12px; background: #F6F8FE; font-size: 11px; line-height: 1.45; color: #5F6662">Sakina gives general answers about Shura. It isn’t a therapist and can’t give medical advice. In an emergency, call your local emergency number.</p>
+    </section>
+  </sc-if>
+  <button type="button" onClick="{{skToggle}}" aria-expanded="{{skExp}}" aria-label="Ask Sakina, Shura’s helper" style="display: flex; align-items: center; gap: 10px; padding: 12px 18px 12px 12px; border-radius: 999px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 15px; font-weight: 600; box-shadow: 0 10px 28px rgba(20,30,25,.3); cursor: pointer">
+    <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #F291A3; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></span>
+    Ask Sakina
+  </button>
+</div>
+<!-- sakina:end -->
+</div>
+</template>
+<script type="text/plain" id="dc-logic">
+// sakina:start
+// ---- Shura demo store: everything is kept in this browser only ----
+const SHURA = (() => {
+  const g = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const s = (k, v) => { try { if (v === null || v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const THER = [
+    { id: 'touseef', name: 'Touseef', role: 'Licensed therapist · Online', line: 'Supports clients with CBT through faith-centered care.', img: 'assets/img/therapist-brother.webp', fee: 1200, gender: 'Brother', chips: ['CBT', 'English', '50-minute sessions'] },
+    { id: 'sister', name: 'Sister therapist (sample)', role: 'Sample profile · Online', line: 'Family, child and couple support with faith-sensitive care.', img: 'assets/img/therapist-sister.webp', fee: 1500, gender: 'Sister', chips: ['Family', 'Arabic', '50-minute sessions'] }
+  ];
+  const api = {
+    get: g, set: s,
+    get therapists() {
+      const paused = g('shura.paused', []);
+      const extra = g('shura.liveExtra', []).map(x => ({ id: x.id, name: x.name, role: x.role, line: x.line, img: x.gender === 'Sister' ? THER[1].img : THER[0].img, fee: x.fee, gender: x.gender, chips: x.langs.slice(0, 2).concat('50-minute sessions') }));
+      const ph = g('shura.photos', {});
+      const all = THER.concat(extra).filter(x => !paused.includes(x.id)).map(x => ph[x.id] ? Object.assign({}, x, { img: ph[x.id] }) : x);
+      return all.length ? all : THER;
+    },
+    therapist: (id) => { const L = api.therapists; return L.find(x => x.id === id || x.name === id) || L[0]; },
+    user: () => { const u = g('shura.user', null); return u && u.signedIn !== false ? u : null; },
+    profile: () => g('shura.user', null),
+    saveUser: (u) => s('shura.user', u ? Object.assign({}, u, { signedIn: true }) : u),
+    signOut: () => { const u = g('shura.user', null); if (u) s('shura.user', Object.assign({}, u, { signedIn: false })); },
+    bookings: () => g('shura.bookings', []),
+    saveBookings: (b) => s('shura.bookings', b),
+    upcoming: () => g('shura.bookings', []).filter(b => b.status === 'booked' && new Date(b.start).getTime() > Date.now() - 50 * 60000).sort((a, b) => new Date(a.start) - new Date(b.start)),
+    // ---- Staff accounts (demo). Real site: Supabase Auth + TOTP; passwords never stored by Shura ----
+    STAFF: [
+      { email: 'asma@shura.health', name: 'Asma Fathima', role: 'super', title: 'CEO · Super admin', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'owais@shura.health', name: 'Owais Ahmed', role: 'ops', title: 'Operations admin', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'arshad@shura.health', name: 'Syed Arshad Aakhil', role: 'content', title: 'Content editor', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'touseef.ahmed@shura.health', name: 'Touseef Ahmed', role: 'security', title: 'Security', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' },
+      { email: 'touseef@shura.health', name: 'Touseef', role: 'therapist', title: 'Therapist', hash: '396c508f945b41f2db5dab63299eb3fe2365fc13ad1aebf0b34c28050079ad78' }
+    ],
+    PERMS: { super: ['onb', 'ther', 'book', 'pay', 'hub', 'site', 'data', 'log', 'settings'], ops: ['onb', 'ther', 'book', 'pay', 'data'], content: ['hub', 'site'], security: ['log'], therapist: ['portal'] },
+    staff: () => { const x = g('shura.staff', null); if (!x) return null; const n = Date.now(); if (n - x.last > 15 * 60000 || n - x.started > 8 * 3600000) { s('shura.staff', null); s('shura.staffExpired', true); return null; } return x; },
+    touchStaff: () => { const x = g('shura.staff', null); if (x) { x.last = Date.now(); s('shura.staff', x); } },
+    staffSignOut: () => { s('shura.staff', null); },
+    can: (perm) => { const x = api.staff(); return !!x && (api.PERMS[x.role] || []).includes(perm); },
+    photo: (id) => g('shura.photos', {})[id] || '',
+    // Checks the file, then opens the cropper. done(dataUrl, error, original); done(null, '') means the person cancelled.
+    readPhoto: (file, done, title) => {
+      if (!file) return done(null, 'No file chosen.');
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return done(null, 'Please choose a JPG, PNG or WebP photo.');
+      if (file.size > 10 * 1024 * 1024) return done(null, 'That photo is over 10 MB. Please choose a smaller one.');
+      const u = URL.createObjectURL(file);
+      SHURA_CROP.open(u, { title }).then(url => { URL.revokeObjectURL(u); done(url, ''); }).catch(() => { URL.revokeObjectURL(u); done(null, 'That file could not be read as a photo.'); });
+    },
+    // Re-crop: keeps the uncropped original in this browser's media store
+    keepOriginal: (id, file) => { try { SHURA_MEDIA.put('photo-orig-' + id, file); } catch (e) {} },
+    recrop: (id, done, title) => { SHURA_MEDIA.url('photo-orig-' + id).then(u => { if (!u) return done(null, 'The original photo isn’t on this device. Please upload it again.'); SHURA_CROP.open(u, { title }).then(url => done(url, '')); }); },
+    hubPosts: () => g('shura.admin.hub', null) || [
+      { id: 'H1', t: 'Finding calm before exams', type: 'Article', status: 'Draft', by: 'Syed Arshad Aakhil', checks: [], topic: 'Anxiety', sum: 'Simple, faith-centred steps for the night before an exam.', body: 'Draft in progress.', media: [] },
+      { id: 'H2', t: 'Patience in hardship', type: 'Verse', status: 'Needs 2nd check', by: 'Syed Arshad Aakhil', checks: ['Owais Ahmed'], topic: 'Patience', verse: 'O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.', ref: 'Al-Baqarah 2:153', sum: 'Patience is not silence; it is steady trust while we keep going.', body: '', media: [] },
+      { id: 'H3', t: 'Faith and anxiety: you are not weak for struggling', type: 'Article', status: 'Published', by: 'Syed Arshad Aakhil', checks: [], topic: 'Anxiety', sum: 'Feeling anxious does not mean your faith is weak. Here is how faith and therapy can work together.', body: 'Many people tell us they feel guilty for being anxious, as if a stronger faith would make the worry disappear. Anxiety is a human experience, and the Prophets themselves felt fear and grief.\n\nTherapy gives you practical tools: noticing anxious thoughts, slowing your breathing and taking small steps towards what you avoid. Faith gives those tools meaning: trust in Allah, duʿāʾ and the comfort of remembrance.\n\nIf anxiety is getting in the way of your daily life, you don’t have to carry it alone. A Shura therapist can help.', media: [] }
+    ],
+    savePhoto: (id, url) => { const ph = g('shura.photos', {}); if (url) ph[id] = url; else delete ph[id]; s('shura.photos', ph); },
+    go: (href) => { try { window.location.href = href; } catch (e) {} }
+  };
+  return api;
+})();
+
+// ---- Shura extras: media store, photo cropper, website editor (demo: all in this browser) ----
+const SHURA_MEDIA = (() => {
+  const DB = 'shura-media', OS = 'files'; let dbp = null; const urls = {}; const waiting = {};
+  const open = () => dbp || (dbp = new Promise((res, rej) => { try { const r = indexedDB.open(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore(OS); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }));
+  const run = (mode, fn) => open().then(db => new Promise((res, rej) => { const t = db.transaction(OS, mode); const q = fn(t.objectStore(OS)); t.oncomplete = () => res(q ? q.result : undefined); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error || new Error('Storage is full')); }));
+  const forget = (id) => { if (urls[id]) { try { URL.revokeObjectURL(urls[id]); } catch (e) {} delete urls[id]; } };
+  const head = (file, n) => new Promise((res) => { const r = new FileReader(); r.onload = () => res(new Uint8Array(r.result)); r.onerror = () => res(new Uint8Array(0)); r.readAsArrayBuffer(file.slice(0, n)); });
+  const asc = (b, from, to) => String.fromCharCode.apply(null, Array.from(b.slice(from, to)));
+  const MB = 1024 * 1024;
+  const reencode = (file, max) => new Promise((res, rej) => { const u = URL.createObjectURL(file); const im = new Image(); im.onload = () => { const k = Math.min(1, max / Math.max(im.width, im.height)); const c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); const x = c.getContext('2d'); x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob(b => b ? res(b) : rej(new Error('That picture could not be read.')), 'image/jpeg', 0.86); }; im.onerror = () => { URL.revokeObjectURL(u); rej(new Error('That picture could not be read.')); }; im.src = u; });
+  const api = {
+    LIMITS: 'Pictures (JPG, PNG, WebP) up to 15 MB · PDF up to 20 MB · Video (MP4, WebM) up to 200 MB · Audio (MP3, M4A) up to 100 MB',
+    ACCEPT: 'image/jpeg,image/png,image/webp,application/pdf,video/mp4,video/webm,audio/mpeg,audio/mp4,audio/x-m4a,.m4a,.mp3',
+    // Checks type, size and the file's first bytes, so a renamed file can't slip through. Pictures are redrawn, which strips hidden data.
+    accept: (file) => (async () => {
+      if (!file) throw new Error('No file chosen.');
+      const name = String(file.name || 'file').replace(/[^\w .()\-]+/g, '').slice(-80) || 'file';
+      const ext = (name.split('.').pop() || '').toLowerCase();
+      const b = await head(file, 16);
+      const isMp4 = asc(b, 4, 8) === 'ftyp';
+      if (/^image\/(jpeg|png|webp)$/.test(file.type)) { if (file.size > 15 * MB) throw new Error(name + ' is over 15 MB.'); const blob = await reencode(file, 1800); return { kind: 'image', name, size: blob.size, blob }; }
+      if (file.type === 'application/pdf' || ext === 'pdf') { if (file.size > 20 * MB) throw new Error(name + ' is over 20 MB.'); if (asc(b, 0, 5) !== '%PDF-') throw new Error(name + ' is not a real PDF.'); return { kind: 'pdf', name, size: file.size, blob: new Blob([file], { type: 'application/pdf' }) }; }
+      if (/^video\/(mp4|webm)$/.test(file.type) || ext === 'mp4' || ext === 'webm') { if (file.size > 200 * MB) throw new Error(name + ' is over 200 MB.'); const webm = b[0] === 0x1A && b[1] === 0x45 && b[2] === 0xDF && b[3] === 0xA3; if (!isMp4 && !webm) throw new Error(name + ' is not an MP4 or WebM video.'); return { kind: 'video', name, size: file.size, blob: new Blob([file], { type: webm ? 'video/webm' : 'video/mp4' }) }; }
+      if (/^audio\/(mpeg|mp4|x-m4a)$/.test(file.type) || ext === 'mp3' || ext === 'm4a') { if (file.size > 100 * MB) throw new Error(name + ' is over 100 MB.'); const mp3 = asc(b, 0, 3) === 'ID3' || (b[0] === 0xFF && (b[1] & 0xE0) === 0xE0); if (!mp3 && !isMp4) throw new Error(name + ' is not an MP3 or M4A file.'); return { kind: 'audio', name, size: file.size, blob: new Blob([file], { type: mp3 ? 'audio/mpeg' : 'audio/mp4' }) }; }
+      throw new Error(name + ': please upload a picture, PDF, video or audio file.');
+    })(),
+    put: (id, blob) => run('readwrite', s => s.put(blob, id)).then(() => { forget(id); return id; }),
+    del: (id) => run('readwrite', s => s.delete(id)).then(() => forget(id)).catch(() => {}),
+    get: (id) => run('readonly', s => s.get(id)),
+    url: (id) => urls[id] ? Promise.resolve(urls[id]) : (waiting[id] || (waiting[id] = run('readonly', s => s.get(id)).then(b => { delete waiting[id]; if (b) urls[id] = URL.createObjectURL(b); return urls[id] || ''; }).catch(() => { delete waiting[id]; return ''; }))),
+    cached: (id) => urls[id] || '',
+    load: (ids) => Promise.all((ids || []).filter(Boolean).map(id => api.url(id))),
+    size: (n) => n > MB ? (n / MB).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'
+  };
+  return api;
+})();
+
+// ---- Photo cropper: drag to move, slider or wheel to zoom, rotate; keyboard works too ----
+const SHURA_CROP = (() => {
+  const css = (el, s) => { el.setAttribute('style', s); return el; };
+  const mk = (tag, s, txt) => { const e = document.createElement(tag); if (s) css(e, s); if (txt) e.textContent = txt; return e; };
+  return {
+    open: (src, opts) => new Promise((resolve) => {
+      opts = opts || {}; const OUT = opts.size || 480; const V = Math.min(320, window.innerWidth - 80);
+      const im = new Image();
+      im.onerror = () => resolve(null);
+      im.onload = () => {
+        let rot = 0, zoom = 1, ox = 0, oy = 0, pic = im;
+        const back = document.activeElement;
+        const wrap = mk('div', 'position:fixed;inset:0;z-index:2147483000;background:rgba(20,26,24,.62);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Inter,system-ui,sans-serif');
+        wrap.setAttribute('data-shura-ui', '1');
+        const card = mk('div', 'width:' + (V + 48) + 'px;max-width:100%;background:#FFFFFF;color:#1F2522;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3)');
+        card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-labelledby', 'shura-crop-t');
+        const h = mk('h2', 'margin:0;font-family:Lora,serif;font-size:22px;font-weight:600', opts.title || 'Crop the photo'); h.id = 'shura-crop-t';
+        const p = mk('p', 'margin:0;font-size:13px;line-height:1.5;color:#5F6662', 'Drag the photo to centre the face in the circle. Zoom with the slider. Arrow keys move it; + and − zoom.');
+        const cv = mk('canvas', 'width:' + V + 'px;height:' + V + 'px;border-radius:16px;background:#EFE8DC;cursor:grab;touch-action:none;align-self:center');
+        const dpr = window.devicePixelRatio || 1; cv.width = V * dpr; cv.height = V * dpr; cv.tabIndex = 0; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Crop area. Use arrow keys to move and plus or minus to zoom.');
+        const zl = mk('label', 'display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600', 'Zoom');
+        const zr = mk('input', 'flex:1;accent-color:#2F5D50'); zr.type = 'range'; zr.min = '1'; zr.max = '4'; zr.step = '0.01'; zr.value = '1'; zl.appendChild(zr);
+        const row = mk('div', 'display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center');
+        const bR = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #D3C9B8;background:#FFFFFF;font-size:13px;font-weight:600', 'Rotate ↻'); bR.type = 'button';
+        const right = mk('span', 'display:flex;gap:8px');
+        const bC = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #D3C9B8;background:#FFFFFF;font-size:13px;font-weight:600', 'Cancel'); bC.type = 'button';
+        const bS = mk('button', 'cursor:pointer;padding:9px 16px;border-radius:999px;border:0;background:#1E2522;color:#FFFFFF;font-size:13px;font-weight:600', 'Save photo'); bS.type = 'button';
+        right.append(bC, bS); row.append(bR, right); card.append(h, p, cv, zl, row); wrap.appendChild(card); document.body.appendChild(wrap);
+        const ctx = cv.getContext('2d');
+        const dims = () => { const w = pic.width, hh = pic.height; const base = Math.max(V / w, V / hh); return { w, h: hh, s: base * zoom }; };
+        const clamp = () => { const d = dims(); const mx = Math.max(0, (d.w * d.s - V) / 2), my = Math.max(0, (d.h * d.s - V) / 2); ox = Math.max(-mx, Math.min(mx, ox)); oy = Math.max(-my, Math.min(my, oy)); };
+        const paint = (c, size, guide) => { const d = dims(); const k = size / V; c.clearRect(0, 0, size, size); c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, size, size); c.drawImage(pic, (V / 2 - d.w * d.s / 2 + ox) * k, (V / 2 - d.h * d.s / 2 + oy) * k, d.w * d.s * k, d.h * d.s * k); if (guide) { c.save(); c.fillStyle = 'rgba(20,26,24,.45)'; c.beginPath(); c.rect(0, 0, size, size); c.arc(size / 2, size / 2, size * 0.46, 0, Math.PI * 2, true); c.fill('evenodd'); c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 2 * dpr; c.beginPath(); c.arc(size / 2, size / 2, size * 0.46, 0, Math.PI * 2); c.stroke(); c.restore(); } };
+        const draw = () => { clamp(); paint(ctx, V * dpr, true); };
+        const rotate = () => { rot = (rot + 90) % 360; const c = document.createElement('canvas'); const w = im.width, hh = im.height; const side = rot % 180 !== 0; c.width = side ? hh : w; c.height = side ? w : hh; const x = c.getContext('2d'); x.translate(c.width / 2, c.height / 2); x.rotate(rot * Math.PI / 180); x.drawImage(im, -w / 2, -hh / 2); pic = c; ox = 0; oy = 0; draw(); };
+        let drag = null;
+        cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, ox, oy }; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
+        cv.addEventListener('pointermove', (e) => { if (!drag) return; ox = drag.ox + (e.clientX - drag.x); oy = drag.oy + (e.clientY - drag.y); draw(); });
+        const up = () => { drag = null; cv.style.cursor = 'grab'; };
+        cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+        const setZoom = (z) => { zoom = Math.max(1, Math.min(4, z)); zr.value = String(zoom); draw(); };
+        cv.addEventListener('wheel', (e) => { e.preventDefault(); setZoom(zoom * (e.deltaY < 0 ? 1.06 : 1 / 1.06)); }, { passive: false });
+        zr.addEventListener('input', () => setZoom(parseFloat(zr.value)));
+        const done = (val) => { document.removeEventListener('keydown', key, true); wrap.remove(); try { back && back.focus && back.focus(); } catch (e) {} resolve(val); };
+        const key = (e) => {
+          if (e.key === 'Escape') { e.preventDefault(); return done(null); }
+          if (e.key === 'Tab') { const f = [cv, zr, bR, bC, bS]; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); bS.focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); cv.focus(); } return; }
+          if (document.activeElement !== cv) return;
+          const st = e.shiftKey ? 20 : 6;
+          if (e.key === 'ArrowLeft') ox -= st; else if (e.key === 'ArrowRight') ox += st; else if (e.key === 'ArrowUp') oy -= st; else if (e.key === 'ArrowDown') oy += st; else if (e.key === '+' || e.key === '=') return setZoom(zoom * 1.08); else if (e.key === '-') return setZoom(zoom / 1.08); else return;
+          e.preventDefault(); draw();
+        };
+        document.addEventListener('keydown', key, true);
+        bR.addEventListener('click', rotate); bC.addEventListener('click', () => done(null));
+        bS.addEventListener('click', () => { const c = document.createElement('canvas'); c.width = OUT; c.height = OUT; paint(c.getContext('2d'), OUT, false); done(c.toDataURL('image/jpeg', 0.86)); });
+        wrap.addEventListener('click', (e) => { if (e.target === wrap) done(null); });
+        draw(); cv.focus();
+      };
+      im.src = src;
+    })
+  };
+})();
+
+// ---- Website editor: Super admin and Content editor can change words, swap pictures and remove parts of public pages ----
+const SHURA_EDIT = (() => {
+  const KEY = 'shura.site.edits';
+  const ALIAS = { Main: 'index', About: 'about', Services: 'services', Therapists: 'therapists', Hub: 'shura-hub', Calm: 'calm-corner', Help: 'help', Newsletter: 'newsletter', Start: 'get-started', Begin: 'welcome', Auth: 'sign-in', Booking: 'book-a-session', Client: 'my-space', Join: 'for-therapists' };
+  const NAMES = { index: 'Home', about: 'About us', services: 'Services', therapists: 'Therapists', 'shura-hub': 'Shura Hub', 'calm-corner': 'Calm Corner', help: 'Help', newsletter: 'Newsletter', 'get-started': 'Get started', welcome: 'Client welcome', 'sign-in': 'Sign in', 'book-a-session': 'Book a session', 'my-space': 'My space', 'for-therapists': 'For therapists', '*': 'Every page' };
+  const STAFFPG = /^(admin|admin-team|staff-sign-in|therapist-portal|Admin|AdminTeam|StaffLogin|Therapist)$/;
+  const page = () => { let f = ''; try { f = decodeURIComponent(location.pathname.split('/').pop() || ''); } catch (e) {} f = f.replace(/\.dc\.html$|\.html$/, '') || 'index'; return ALIAS[f] || f; };
+  const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+  const all = () => SHURA.get(KEY, []);
+  const LEAF = 'h1,h2,h3,h4,h5,h6,p,span,a,button,li,strong,em,b,i,label,small,figcaption,blockquote,dt,dd,td,th,summary,cite';
+  const isUI = (n) => !!(n && n.closest && n.closest('[data-shura-ui]'));
+  const isLeaf = (el) => { if (!el || el.nodeType !== 1 || !el.matches(LEAF) || isUI(el)) return false; let txt = false; for (const c of el.childNodes) { if (c.nodeType === 3) { if (c.nodeValue.trim()) txt = true; } else if (!(c.nodeType === 1 && c.tagName === 'BR')) return false; } return txt; };
+  const rootEl = () => document.getElementById('dc-root') || document.body;
+  const origOf = (el) => (el.dataset.sedit !== undefined && norm(el.textContent) === el.dataset.sedit) ? el.dataset.sorig : norm(el.textContent);
+  const imgOrig = (el) => (el.dataset.simg && el.getAttribute('src') === el.dataset.simgnow) ? el.dataset.simg : el.getAttribute('src');
+  const sectionOf = (el) => el.closest('section, header, footer') || el;
+  const cardOf = (el) => { const stop = sectionOf(el); let n = el.parentElement; while (n && n !== stop && n !== document.body) { if (n.matches('article, li, [role=listitem]')) return n; const cs = getComputedStyle(n); const bg = cs.backgroundColor; if ((bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg)) || parseFloat(cs.borderTopWidth) > 0 || cs.boxShadow !== 'none') return n; n = n.parentElement; } return null; };
+  const blockOf = (el, scope) => scope === 'card' ? (cardOf(el) || el) : sectionOf(el);
+  const who = () => { const s = SHURA.staff(); return s ? s.name : ''; };
+  const audit = (a) => { const L = SHURA.get('shura.admin.audit', []) || []; L.unshift({ when: new Date().toISOString(), who: who(), a, ref: 'site' }); SHURA.set('shura.admin.audit', L.slice(0, 300)); };
+  let editing = false, obs = null, busy = false, ui = null, hl = null, pop = null;
+  const canEdit = () => { try { return SHURA.can('site'); } catch (e) { return false; } };
+
+  const index = () => { const pk = page(); const L = all().filter(e => e.page === pk || e.page === '*'); return L; };
+  function apply() {
+    if (busy || STAFFPG.test(page())) return; busy = true;
+    try {
+      const L = index(); const root = rootEl();
+      const leaves = Array.from(root.querySelectorAll(LEAF)).filter(isLeaf);
+      const cnt = {};
+      const loadImgs = [];
+      leaves.forEach(el => {
+        const o = origOf(el); const i = cnt[o] = (cnt[o] || 0) + 1; const occ = i - 1;
+        const hits = L.filter(e => (e.kind === 'text' || e.kind === 'hide') && e.orig === o && (e.occ === -1 || e.occ === occ));
+        const t = hits.find(e => e.kind === 'text');
+        if (t) { if (norm(el.textContent) !== t.val) { el.dataset.sorig = o; el.dataset.sedit = t.val; el.textContent = t.val; } }
+        else if (el.dataset.sedit !== undefined && norm(el.textContent) === el.dataset.sedit) { el.textContent = el.dataset.sorig; delete el.dataset.sedit; }
+        hide(el, hits.find(e => e.kind === 'hide'));
+      });
+      const icnt = {};
+      Array.from(root.querySelectorAll('img')).filter(el => !isUI(el)).forEach(el => {
+        const o = imgOrig(el); const i = icnt[o] = (icnt[o] || 0) + 1; const occ = i - 1;
+        const hits = L.filter(e => (e.kind === 'img' || e.kind === 'hideimg') && e.orig === o && (e.occ === -1 || e.occ === occ));
+        const im = hits.find(e => e.kind === 'img');
+        if (im) { const u = SHURA_MEDIA.cached(im.media); if (u) { if (el.getAttribute('src') !== u) { el.dataset.simg = o; el.dataset.simgnow = u; el.setAttribute('src', u); el.removeAttribute('srcset'); } if (im.alt && el.getAttribute('alt') !== im.alt) el.setAttribute('alt', im.alt); } else loadImgs.push(im.media); }
+        else if (el.dataset.simg && el.getAttribute('src') === el.dataset.simgnow) { el.setAttribute('src', el.dataset.simg); delete el.dataset.simg; delete el.dataset.simgnow; }
+        hide(el, hits.find(e => e.kind === 'hideimg'));
+      });
+      if (loadImgs.length) SHURA_MEDIA.load(loadImgs).then(() => schedule());
+    } finally { busy = false; }
+  }
+  function hide(el, h) {
+    const tgt = h ? (h.scope === 'self' ? el : blockOf(el, h.scope)) : null;
+    if (el.__shuraHid && el.__shuraHid !== tgt) { unhideEl(el.__shuraHid); el.__shuraHid = null; }
+    if (!tgt) return;
+    el.__shuraHid = tgt;
+    if (editing) { tgt.style.setProperty('opacity', '.35', 'important'); tgt.style.setProperty('outline', '2px dashed #9B3B2A', 'important'); tgt.style.removeProperty('display'); tgt.dataset.shid = '1'; }
+    else { tgt.style.setProperty('display', 'none', 'important'); tgt.dataset.shid = '1'; }
+  }
+  function unhideEl(t) { if (!t) return; ['display', 'opacity', 'outline'].forEach(p => t.style.removeProperty(p)); delete t.dataset.shid; }
+  let raf = 0;
+  const schedule = () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; if (obs) obs.disconnect(); apply(); watch(); }); };
+  const watch = () => { if (!obs) obs = new MutationObserver((recs) => { if (recs.every(r => isUI(r.target))) return; schedule(); }); obs.observe(rootEl(), { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['src', 'style'] }); };
+
+  const save = (L) => { try { localStorage.setItem(KEY, JSON.stringify(L)); return true; } catch (e) { alertBar('This device is out of space for edits. Remove a picture change and try again.'); return false; } };
+  const add = (e, msg) => { const L = all().filter(x => !(x.page === e.page && x.kind === e.kind && x.orig === e.orig && x.occ === e.occ)); e.id = 'E' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); e.by = who(); e.when = new Date().toISOString(); L.unshift(e); if (save(L)) { audit(msg); refreshAll(); } };
+  const remove = (pred, msg) => { const L = all(); const gone = L.filter(pred); if (!gone.length) return; save(L.filter(x => !pred(x))); gone.forEach(g => { if (g.media && !L.some(x => x !== g && x.media === g.media)) SHURA_MEDIA.del(g.media); }); audit(msg); refreshAll(); };
+  const refreshAll = () => { const root = rootEl(); root.querySelectorAll('[data-shid]').forEach(unhideEl); root.querySelectorAll('*').forEach(n => { if (n.__shuraHid) n.__shuraHid = null; }); schedule(); updateBar(); };
+
+  // ---- editing UI ----
+  const B = 'cursor:pointer;padding:8px 14px;border-radius:999px;font:600 13px Inter,system-ui,sans-serif;';
+  const mk = (tag, s, txt) => { const e = document.createElement(tag); if (s) e.setAttribute('style', s); if (txt !== undefined) e.textContent = txt; return e; };
+  const btn = (txt, primary, danger) => { const b = mk('button', B + (primary ? 'border:0;background:#1E2522;color:#FFFFFF' : danger ? 'border:1px solid #E8B4A6;background:#FFFFFF;color:#9B3B2A' : 'border:1px solid #D3C9B8;background:#FFFFFF;color:#1F2522'), txt); b.type = 'button'; return b; };
+  let barMsg = null;
+  const alertBar = (m) => { if (barMsg) { barMsg.textContent = m; barMsg.style.color = '#F7C9B8'; } };
+  function updateBar() { if (!ui) return; const n = index().length; ui.querySelector('[data-n]').textContent = n === 1 ? '1 change on this page' : n + ' changes on this page'; }
+  function bar() {
+    ui = mk('div', 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147482000;width:min(860px,calc(100% - 24px));background:#1E2522;color:#F3EEE4;border-radius:20px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 12px 40px rgba(0,0,0,.35);font:500 13px/1.45 Inter,system-ui,sans-serif');
+    ui.setAttribute('data-shura-ui', '1'); ui.setAttribute('role', 'region'); ui.setAttribute('aria-label', 'Website editor');
+    const left = mk('span', 'display:flex;flex-direction:column;gap:2px;min-width:0');
+    const t = mk('strong', 'color:#EDB766;font-size:14px', 'Editing ' + (NAMES[page()] || page()) + ' as ' + who());
+    barMsg = mk('span', '', 'Click any words or picture to change or remove them. Links and buttons don’t open while you edit.');
+    barMsg.setAttribute('role', 'status');
+    left.append(t, barMsg);
+    const right = mk('span', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center');
+    const n = mk('span', 'font-size:12px;opacity:.8'); n.setAttribute('data-n', '1');
+    const undo = btn('Undo last'); undo.addEventListener('click', () => { const L = index(); if (!L.length) return alertBar('Nothing to undo on this page.'); const last = L.slice().sort((a, b) => b.when < a.when ? -1 : 1)[0]; remove(x => x.id === last.id, 'Undid a website change on ' + (NAMES[last.page] || last.page)); alertBar('Last change undone.'); });
+    const adm = mk('a', B + 'border:1px solid rgba(255,255,255,.25);color:#F3EEE4;text-decoration:none', 'All changes'); adm.href = 'admin.html#site';
+    const done = btn('Finish editing', true); done.style.background = '#EDB766'; done.style.color = '#1E2522';
+    done.addEventListener('click', () => stop());
+    right.append(n, undo, adm, done); ui.append(left, right); document.body.appendChild(ui);
+    hl = mk('div', 'position:fixed;z-index:2147481000;pointer-events:none;border:2px solid #C98B2F;border-radius:6px;background:rgba(237,183,102,.12);display:none'); hl.setAttribute('data-shura-ui', '1'); document.body.appendChild(hl);
+    updateBar();
+  }
+  const target = (n) => { if (!n || isUI(n)) return null; if (n.nodeType === 1 && n.tagName === 'IMG') return n; let el = n.nodeType === 1 ? n : n.parentElement; while (el && el !== document.body) { if (el.tagName === 'IMG') return el; if (isLeaf(el)) return el; el = el.parentElement; } return null; };
+  const onOver = (e) => { if (pop) return; const el = target(e.target); if (!el) { hl.style.display = 'none'; return; } const r = el.getBoundingClientRect(); Object.assign(hl.style, { display: 'block', left: (r.left - 3) + 'px', top: (r.top - 3) + 'px', width: (r.width + 6) + 'px', height: (r.height + 6) + 'px' }); };
+  const block = (e) => { if (isUI(e.target)) return; e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation(); };
+  const onClick = (e) => { if (isUI(e.target)) return; block(e); const el = target(e.target); if (el) openPop(el); };
+  const onKey = (e) => { if (isUI(e.target)) return; if (e.key === 'Enter' && !pop) { const el = target(document.activeElement); if (el) { block(e); openPop(el); } } };
+  const occOf = (el, isImg) => { const root = rootEl(); if (isImg) { const o = imgOrig(el); return Array.from(root.querySelectorAll('img')).filter(x => !isUI(x) && imgOrig(x) === o).indexOf(el); } const o = origOf(el); return Array.from(root.querySelectorAll(LEAF)).filter(isLeaf).filter(x => origOf(x) === o).indexOf(el); };
+  const short = (s) => { s = norm(s); return s.length > 60 ? s.slice(0, 57) + '…' : s; };
+
+  function closePop() { if (pop) { pop.remove(); pop = null; } }
+  function openPop(el) {
+    closePop(); hl.style.display = 'none';
+    const isImg = el.tagName === 'IMG'; const pk = page();
+    const inChrome = !!el.closest('header, footer, nav');
+    const o = isImg ? imgOrig(el) : origOf(el); const occ = occOf(el, isImg);
+    const mine = all().filter(x => (x.page === pk || x.page === '*') && x.orig === o && (x.occ === -1 || x.occ === occ));
+    pop = mk('div', 'position:fixed;z-index:2147482500;width:min(440px,calc(100% - 24px));background:#FFFFFF;color:#1F2522;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 16px 50px rgba(0,0,0,.3);font:400 14px/1.5 Inter,system-ui,sans-serif');
+    pop.setAttribute('data-shura-ui', '1'); pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', isImg ? 'Change picture' : 'Change text');
+    const r = el.getBoundingClientRect(); const top = r.bottom + 10 + 330 < window.innerHeight ? r.bottom + 10 : Math.max(12, r.top - 340); pop.style.top = Math.max(12, top) + 'px'; pop.style.left = Math.max(12, Math.min(window.innerWidth - 452, r.left)) + 'px';
+    const h = mk('strong', 'font-size:15px', isImg ? 'Picture' : 'Text'); pop.appendChild(h);
+    const every = mk('label', 'display:flex;gap:8px;align-items:center;font-size:13px'); const cb = mk('input'); cb.type = 'checkbox'; cb.checked = inChrome || mine.some(x => x.page === '*'); every.append(cb, document.createTextNode('Apply on every page (menus and footer)'));
+    const scopeOf = () => cb.checked ? { page: '*', occ: -1 } : { page: pk, occ };
+    const where = () => cb.checked ? 'every page' : (NAMES[pk] || pk);
+    const msg = mk('span', 'font-size:12px;color:#9B3B2A'); msg.setAttribute('role', 'alert');
+    const row = mk('div', 'display:flex;gap:8px;flex-wrap:wrap');
+    const row2 = mk('div', 'display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid #EFE8DC');
+    const cancel = btn('Close'); cancel.addEventListener('click', closePop);
+    if (!isImg) {
+      const lab = mk('label', 'font-size:12px;font-weight:600;color:#5F6662', 'Words'); const ta = mk('textarea', 'width:100%;min-height:90px;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid #D3C9B8;background:#FAF7F2;font:400 14px/1.5 Inter,system-ui,sans-serif;resize:vertical'); ta.maxLength = 2000; ta.value = norm(el.textContent); ta.id = 'shura-ed-ta'; lab.htmlFor = 'shura-ed-ta';
+      const sv = btn('Save', true); sv.addEventListener('click', () => { const v = norm(ta.value); if (!v) return (msg.textContent = 'Type the new words, or use “Remove this text”.'); if (v === o) { remove(x => x.kind === 'text' && x.orig === o && mine.includes(x), 'Restored original text on ' + where()); return closePop(); } add(Object.assign({ kind: 'text', orig: o, val: v }, scopeOf()), 'Changed text on ' + where() + ': “' + short(o) + '” → “' + short(v) + '”'); closePop(); });
+      row.append(sv, cancel);
+      const rm = btn('Remove this text', false, true); rm.addEventListener('click', () => { add(Object.assign({ kind: 'hide', scope: 'self', orig: o }, scopeOf()), 'Removed text on ' + where() + ': “' + short(o) + '”'); closePop(); });
+      const hov = (b, getEl) => { b.addEventListener('mouseenter', () => { const t = getEl(); if (!t) return; const r2 = t.getBoundingClientRect(); Object.assign(hl.style, { display: 'block', left: r2.left + 'px', top: r2.top + 'px', width: r2.width + 'px', height: r2.height + 'px', borderColor: '#9B3B2A', background: 'rgba(155,59,42,.08)' }); }); b.addEventListener('mouseleave', () => { hl.style.display = 'none'; hl.style.borderColor = '#C98B2F'; hl.style.background = 'rgba(237,183,102,.12)'; }); };
+      const card = cardOf(el);
+      const rc = btn('Remove this card', false, true); hov(rc, () => card);
+      rc.addEventListener('click', () => { add(Object.assign({ kind: 'hide', scope: 'card', orig: o }, scopeOf()), 'Removed a card on ' + where() + ' (with “' + short(o) + '”)'); hl.style.display = 'none'; closePop(); });
+      const rb = btn('Remove the whole section', false, true); hov(rb, () => sectionOf(el));
+      rb.addEventListener('click', () => { add(Object.assign({ kind: 'hide', scope: 'block', orig: o }, scopeOf()), 'Removed a section on ' + where() + ' (with “' + short(o) + '”)'); hl.style.display = 'none'; closePop(); });
+      row2.append(rm); if (card) row2.append(rc); row2.append(rb);
+      pop.append(lab, ta, every, row, row2);
+    } else {
+      const pv = mk('img', 'width:100%;max-height:160px;object-fit:contain;border-radius:12px;background:#EFE8DC'); pv.src = el.getAttribute('src'); pv.alt = '';
+      const al = mk('label', 'font-size:12px;font-weight:600;color:#5F6662', 'Describe the picture for people using screen readers'); const ai = mk('input', 'padding:9px 12px;border-radius:12px;border:1px solid #D3C9B8;background:#FAF7F2;font-size:14px'); ai.id = 'shura-ed-alt'; al.htmlFor = 'shura-ed-alt'; ai.value = el.getAttribute('alt') || ''; ai.maxLength = 200;
+      const up = mk('label', B + 'border:0;background:#1E2522;color:#FFFFFF;position:relative', 'Choose a new picture'); const fi = mk('input', 'position:absolute;width:1px;height:1px;opacity:0'); fi.type = 'file'; fi.accept = 'image/jpeg,image/png,image/webp'; up.appendChild(fi);
+      fi.addEventListener('change', () => { const f = fi.files && fi.files[0]; if (!f) return; if (!/^image\//.test(f.type)) return (msg.textContent = 'Please choose a JPG, PNG or WebP picture.'); msg.style.color = '#5F6662'; msg.textContent = 'Saving…'; SHURA_MEDIA.accept(f).then(m => { const id = 'site-' + Date.now().toString(36); return SHURA_MEDIA.put(id, m.blob).then(() => SHURA_MEDIA.url(id)).then(() => { add(Object.assign({ kind: 'img', orig: o, media: id, alt: norm(ai.value) || el.getAttribute('alt') || '' }, scopeOf()), 'Replaced a picture on ' + where()); closePop(); }); }).catch(err => { msg.style.color = '#9B3B2A'; msg.textContent = err.message || 'That picture could not be saved.'; }); });
+      const sa = btn('Save description'); sa.addEventListener('click', () => { const ex = mine.find(x => x.kind === 'img'); if (!ex) { msg.textContent = 'Choose a new picture first; the description is saved with it.'; return; } add(Object.assign({}, ex, { alt: norm(ai.value) }), 'Changed a picture description on ' + where()); closePop(); });
+      row.append(up, sa, cancel);
+      const rm = btn('Remove this picture', false, true); rm.addEventListener('click', () => { add(Object.assign({ kind: 'hideimg', scope: 'self', orig: o }, scopeOf()), 'Removed a picture on ' + where()); closePop(); });
+      row2.append(rm);
+      pop.append(pv, al, ai, every, row, row2);
+    }
+    if (mine.length) { const rs = btn('Restore original'); rs.addEventListener('click', () => { remove(x => mine.includes(x), 'Restored the original on ' + (NAMES[pk] || pk)); closePop(); }); row2.append(rs); const note = mk('span', 'font-size:12px;color:#5F6662', 'Changed by ' + (mine[0].by || 'staff') + '.'); pop.append(note); }
+    pop.append(msg); document.body.appendChild(pop);
+    const first = pop.querySelector('textarea, input[type=text], input:not([type])') || pop.querySelector('button'); if (first) first.focus();
+  }
+  const esc = (e) => { if (e.key === 'Escape' && pop) { e.preventDefault(); closePop(); } };
+  function start() {
+    if (editing || !canEdit()) return; editing = true; try { sessionStorage.setItem('shura.editing', '1'); } catch (e) {}
+    bar(); document.addEventListener('mouseover', onOver, true);
+    ['click', 'submit', 'auxclick'].forEach(t => document.addEventListener(t, onClick, true));
+    ['mousedown', 'pointerdown', 'input', 'change'].forEach(t => document.addEventListener(t, (e) => { if (editing && !isUI(e.target) && t !== 'mousedown' && t !== 'pointerdown') block(e); }, true));
+    document.addEventListener('keydown', onKey, true); document.addEventListener('keydown', esc, true);
+    audit('Opened the website editor on ' + (NAMES[page()] || page()));
+    refreshAll();
+  }
+  function stop() {
+    editing = false; try { sessionStorage.removeItem('shura.editing'); } catch (e) {}
+    closePop(); if (ui) ui.remove(); if (hl) hl.remove(); ui = hl = null;
+    document.removeEventListener('mouseover', onOver, true); ['click', 'submit', 'auxclick'].forEach(t => document.removeEventListener(t, onClick, true)); document.removeEventListener('keydown', onKey, true); document.removeEventListener('keydown', esc, true);
+    try { history.replaceState(null, '', location.pathname); } catch (e) {}
+    refreshAll();
+  }
+  function boot() {
+    if (STAFFPG.test(page())) return;
+    watch(); schedule();
+    const want = /[?&]edit=1\b/.test(location.search) || (() => { try { return sessionStorage.getItem('shura.editing') === '1'; } catch (e) { return false; } })();
+    if (want) { if (canEdit()) setTimeout(start, 50); else { try { sessionStorage.removeItem('shura.editing'); } catch (e) {} } }
+    window.addEventListener('storage', (e) => { if (e.key === KEY) refreshAll(); });
+  }
+  if (typeof document !== 'undefined') { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(boot, 0)); else setTimeout(boot, 0); }
+  return { all, NAMES, ALIAS, page, remove, start, stop, refresh: refreshAll,
+    describe: (e) => e.kind === 'text' ? 'Changed “' + short(e.orig) + '” to “' + short(e.val) + '”' : e.kind === 'hide' ? (e.scope === 'block' ? 'Removed the section with “' + short(e.orig) + '”' : e.scope === 'card' ? 'Removed the card with “' + short(e.orig) + '”' : 'Removed “' + short(e.orig) + '”') : e.kind === 'img' ? 'Replaced a picture' + (e.alt ? ' (' + short(e.alt) + ')' : '') : 'Removed a picture' };
+})();
+
+// ---- Concern mapping: everyday words → specialisations (kept private, never shown as a list) ----
+const SHURA_MAP = [
+  [/marri|husband|wife|spouse|nikah|my partner|couple/, ['Marital', 'Relationship issues']],
+  [/divorc|separat|talaq|khula|split up|break ?up/, ['Divorce', 'Marital']],
+  [/pre.?marital|engaged|engagement|getting married|rishta|proposal|before (the )?wedding/, ['Premarital']],
+  [/cheat|affair|unfaithful|infidelity|betray/, ['Infidelity']],
+  [/relationship|boyfriend|girlfriend|friendship/, ['Relationship issues']],
+  [/anxi|panic|worr|nervous|scared|fear|phobia/, ['Anxiety']],
+  [/depress|low mood|feeling low|sad|hopeless|empty|numb|no energy|no motivation|crying/, ['Depression', 'Mood disorders']],
+  [/mood swing|up and down/, ['Mood disorders']],
+  [/stress|pressure|burn.?out|overwhelm|too much on/, ['Stress', 'Coping skills']],
+  [/cope|coping|can.?t handle/, ['Coping skills']],
+  [/grief|griev|loss|lost my|died|death|passed away|bereave|mourn|miscarri/, ['Grief']],
+  [/anger|angry|temper|rage|shout|lose my cool/, ['Anger management']],
+  [/aggress|violent|fight(ing)? a lot/, ['Aggression management']],
+  [/sleep|insomnia|nightmare|awake at night/, ['Sleep or insomnia']],
+  [/parent|my (child|son|daughter|kid)|children|toddler|raising/, ['Parenting', 'Child issues']],
+  [/family|in.?laws?|mother.?in.?law|sibling|brother|sister|home is/, ['Family conflict']],
+  [/school|exam|study|studies|college|university|grades|homework/, ['School issues', 'Education and learning disabilities']],
+  [/learning (difficult|disab)|dyslexi/, ['Education and learning disabilities']],
+  [/job|career|work|boss|office|unemploy|business/, ['Career guidance', 'Stress']],
+  [/faith|iman|imaan|doubt|religio|islam|deen|prayer|salah|spiritual|allah|god/, ['Faith & doubts', 'Spirituality']],
+  [/waswas|wasw|intrusive thought|ocd|obsess|compuls|checking again|keep washing/, ['Obsessive-compulsive disorder (OCD)']],
+  [/trauma|ptsd|flashback|accident|war|refugee/, ['Trauma', 'Post-traumatic stress disorder (PTSD)']],
+  [/sexual abuse|molest|rape|assault/, ['Sexual abuse', 'Trauma']],
+  [/domestic|hits me|beats me|abusive|abuse/, ['Domestic violence', 'Trauma']],
+  [/self.?esteem|confiden|worthless|not good enough|hate myself|insecur/, ['Self-esteem']],
+  [/lonel|alone|isolat|no friends|left out/, ['Peer relationships', 'Self-esteem']],
+  [/bully|bullied/, ['Bullying']],
+  [/porn/, ['Pornography', 'Addiction']],
+  [/drug|weed|cannabis|cocaine|substance/, ['Drug use', 'Substance use', 'Addiction']],
+  [/alcohol|drink(ing)?|drunk/, ['Alcohol use', 'Substance use']],
+  [/gambl|betting|casino/, ['Gambling', 'Addiction']],
+  [/gaming|video game/, ['Video game addiction']],
+  [/phone|social media|internet|scrolling|screen time/, ['Internet addiction']],
+  [/addict/, ['Addiction']],
+  [/eating|food|binge|purg|anorexi|bulimi|starv/, ['Eating disorders']],
+  [/weight/, ['Weight issues']],
+  [/obes/, ['Obesity', 'Weight issues']],
+  [/adhd|attention|can.?t focus|hyperactiv/, ['ADHD']],
+  [/autis|asperger/, ['Autism', 'Asperger’s syndrome']],
+  [/sensory/, ['Sensory processing']],
+  [/develop(ment)?al|delay/, ['Developmental disorders']],
+  [/intellectual/, ['Intellectual disability']],
+  [/bipolar|mania|manic/, ['Bipolar disorder']],
+  [/psychos|hearing voices|hallucinat|paranoi/, ['Psychosis']],
+  [/borderline|bpd/, ['Borderline personality disorder (BPD)', 'Personality disorders']],
+  [/narcissis/, ['Narcissistic personality disorder (NPD)']],
+  [/personality/, ['Personality disorders']],
+  [/antisocial/, ['Antisocial personality']],
+  [/dissociat|feel unreal|out of my body/, ['Dissociative disorders (DID)']],
+  [/pregnan|postpartum|post.?natal|after (the )?birth|baby blues|new (mum|mom|mother)/, ['Pregnancy, prenatal and postpartum']],
+  [/infertil|conceiv|ivf/, ['Infertility']],
+  [/chronic pain|back pain|migraine|pain/, ['Chronic pain']],
+  [/illness|diagnos|cancer|diabet|sick/, ['Chronic illness']],
+  [/elder|old age|ageing|aging|dementia/, ['Elderly persons’ disorders']],
+  [/medicat|medicine|pills|antidepress/, ['Medication management']],
+  [/brain injury|head injury|concussion/, ['Traumatic brain injury (TBI)']],
+  [/impuls/, ['Impulse control disorders', 'Chronic impulsivity']],
+  [/hoard/, ['Hoarding']],
+  [/codependen|people.?pleas/, ['Codependency']],
+  [/caste/, ['Caste issues']],
+  [/habit|routine|lifestyle|healthier/, ['Lifestyle changes']],
+  [/behaviou?r/, ['Behavioural issues']],
+  [/teen|teenager|adolescen/, ['Teen violence', 'Child issues']],
+  [/emotion/, ['Emotional disturbance']],
+  [/\bmen\b|as a man|brother(hood)?/, ['Men’s issues']],
+  [/\bwomen\b|as a woman|sisterhood/, ['Women’s issues']],
+  [/suicid|kill myself|end (my|it all)|want to die|don.?t want to (live|be here)|no reason to live/, ['Suicidal thoughts'], true],
+  [/self.?harm|cutting|cut myself|hurt(ing)? myself|burn myself/, ['Self-harming'], true]
+];
+const shuraMapConcerns = (text) => {
+  const t = ' ' + (text || '').toLowerCase() + ' ';
+  const out = []; let crisis = false;
+  if (!t.trim()) return { concerns: out, crisis };
+  for (const [re, list, c] of SHURA_MAP) if (re.test(t)) { list.forEach(x => { if (!out.includes(x)) out.push(x); }); if (c) crisis = true; }
+  return { concerns: out, crisis };
+};
+
+// ---- Sakina: quick-answer assistant (built-in answers, no network) ----
+function sakinaVals(c) {
+  const S = c.state || {};
+  const sk = S.sk || { open: false, draft: '', msgs: [] };
+  const set = (patch) => c.setState({ sk: Object.assign({}, sk, patch) });
+  let cur = 'USD', loc = 'en-US';
+  try { loc = navigator.language || 'en-US'; } catch (e) {}
+  try {
+    const z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    const ZC = { 'Asia/Kolkata': 'INR', 'Asia/Calcutta': 'INR', 'Europe/London': 'GBP', 'Asia/Dubai': 'AED', 'Asia/Riyadh': 'SAR', 'Asia/Qatar': 'QAR', 'Asia/Karachi': 'PKR', 'Asia/Dhaka': 'BDT', 'Asia/Kuala_Lumpur': 'MYR', 'Asia/Singapore': 'SGD', 'Asia/Jakarta': 'IDR', 'Europe/Istanbul': 'TRY', 'Africa/Johannesburg': 'ZAR', 'Pacific/Auckland': 'NZD', 'America/Toronto': 'CAD', 'America/Vancouver': 'CAD' };
+    cur = ZC[z] || (z.indexOf('Australia/') === 0 ? 'AUD' : z.indexOf('America/') === 0 ? 'USD' : /^Europe\/(Paris|Berlin|Amsterdam|Madrid|Rome|Brussels|Vienna|Helsinki|Lisbon|Dublin)$/.test(z) ? 'EUR' : 'USD');
+  } catch (e) {}
+  const RATE = { INR: 1, USD: 0.0118, GBP: 0.0093, EUR: 0.0108, CAD: 0.0165, AUD: 0.018, NZD: 0.02, AED: 0.0433, SAR: 0.0442, QAR: 0.0429, MYR: 0.052, SGD: 0.0156, PKR: 3.3, BDT: 1.42, ZAR: 0.21, TRY: 0.48, IDR: 190 };
+  const money = (inr) => { const v = inr * RATE[cur]; const r = v >= 1000 ? Math.round(v / 50) * 50 : v >= 100 ? Math.round(v / 5) * 5 : Math.round(v); try { return new Intl.NumberFormat(loc, { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(r); } catch (e) { return cur + ' ' + r; } };
+  const CRISIS = { a: 'I’m really glad you reached out. If you might act on these thoughts or you’re in danger, please call your local emergency number now, or contact a free helpline for your country. You don’t have to go through this alone, and talking to someone right now can help.', l: [['Crisis helplines', 'help.html'], ['Grounding exercise', 'calm-corner.html']], crisis: true };
+  const KB = [
+    { k: /suicid|kill (my|me)|end (my|it all)|want to die|don.?t want to (live|be here)|self.?harm|hurt(ing)? myself|harm(ing)? myself|cut(ting)? myself|overdose|no reason to live/, r: CRISIS },
+    { k: /emergenc|urgent|crisis|helpline|hotline|help now|not safe|unsafe|in danger|abuse/, r: { a: 'If you or someone else is in danger, please call your local emergency number now. For free, confidential support any time, our Help page lists helplines for several countries. Shura is not an emergency service, but we are here for you when you’re ready.', l: [['Crisis helplines', 'help.html'], ['Grounding exercise', 'calm-corner.html']], crisis: true } },
+    { k: /^(hi|hello|hey|salaam|salam|assalam|as.?salamu|asalam)/, r: { a: 'Wa ʿalaykum as-salām. I’m Sakina, Shura’s helper. I can answer quick questions about sessions, prices, booking, privacy and more. What would you like to know?' } },
+    { k: /price|\bcosts?\b|\bfees?\b|how much|charge|expensive|afford|\bfree\b/, r: { a: 'Your first session is free. After that, sessions are usually ' + money(800) + ' – ' + money(2000) + ', depending on the therapist. Each profile shows the exact price in your currency before you book.', l: [['See therapists', 'therapists.html'], ['Services', 'services.html']] } },
+    { k: /\bpay|\bcard\b|\bupi\b|wallet|refund|money back/, r: { a: 'You pay once per session, with no subscriptions or hidden charges, by card or a local payment method through our secure checkout. Cancel at least 4 hours before for a full refund (5–7 business days). If your therapist cancels, you always get a full refund.', l: [['Cancellations & refunds', 'help.html']] } },
+    { k: /my (next |upcoming )?(session|appointment|booking)s?\b|upcoming|join (my )?(call|session)|session link|my therapist/, r: { a: 'Your upcoming sessions, the join link and messages with your therapist are all in My space. The join button opens 10 minutes before your session.', l: [['Open My space', 'my-space.html']] } },
+    { k: /cancel|reschedul|change (my )?(session|time|booking)|miss/, r: { a: 'You can cancel or reschedule from My space. Cancel at least 4 hours before your session for a full refund. Cancelling later, or not joining, isn’t refunded, and a late-cancelled free session counts as used.', l: [['My space', 'my-space.html'], ['Full policy', 'help.html']] } },
+    { k: /\bbook|appointment|\bschedul|\bslots?\b|\bget started|\bstart\b|\bbegin|sign ?up|register|join a session/, r: { a: 'Booking takes about two minutes: choose a therapist, pick an open slot (shown in your local time), and confirm. Your first session is free.', l: [['Get started', 'get-started.html'], ['Book a session', 'book-a-session.html']] } },
+    { k: /privat|privac|confidential|secret|data|safe|secure|who (can )?see|anonym|bank statement/, r: { a: 'Your sessions and notes are private and encrypted. Only your therapist can read your notes, we never sell your data, and you can download or delete it any time. Bank statements and emails use a neutral name.', l: [['Privacy details', 'help.html']] } },
+    { k: /\b(sisters?|brothers?|female|male|wom[ae]n|m[ae]n|gender|lady|gents?)\b/, r: { a: 'Yes, you can choose to talk with a sister or a brother. Use the filter on the Therapists page, or set it during onboarding so your matches fit.', l: [['Find a therapist', 'therapists.html']] } },
+    { k: /language|arabic|urdu|hindi|bengali|malay|turkish|french|somali|tamil/, r: { a: 'Our therapists offer sessions in several languages, including English, Arabic, Urdu, Hindi and more. Filter by language on the Therapists page.', l: [['Filter by language', 'therapists.html']] } },
+    { k: /become a therapist|join as|i am a therapist|i.?m a therapist|apply|work (with|for) (you|shura)|career|partner/, r: { a: 'We’d love to hear from you. Licensed therapists can apply on our For therapists page. You set your own consulting hours and we handle bookings and payments.', l: [['For therapists', 'for-therapists.html']] } },
+    { k: /therapist|counsel|psycholog|choose|match|qualif|licen|who are/, r: { a: 'All Shura therapists are licensed and verified. You can browse profiles, filter by concern, language, gender, price and time, and pick whoever feels right. We also suggest matches from your onboarding answers.', l: [['Browse therapists', 'therapists.html']] } },
+    { k: /islam|faith|quran|qur.an|hadith|deen|spiritual|religio|dua|prayer|salah/, r: { a: 'You choose how much faith is part of your care: faith-integrated (your therapist may draw on Qur’an and Hadith), faith-aware (respects your values without actively bringing faith in), or no preference. Therapy stays evidence-based either way.', l: [['Our approach', 'about.html']] } },
+    { k: /video|audio|online|call|chat|how (are|do) sessions|zoom|in.?person/, r: { a: 'Sessions are online by secure video or audio call, so you can join from anywhere. Sessions are 50 minutes. You can also message your therapist between sessions in My space.', l: [['Services', 'services.html']] } },
+    { k: /under ?18|\bteen|\bchild|\bkids?\b|\bparent|\bminor|guardian|\bson\b|daughter/, r: { a: 'Under-18s are welcome. A parent or guardian gives consent first. They see bookings and payments, but not what is said in sessions unless there is a serious safety risk.', l: [['Get started', 'get-started.html']] } },
+    { k: /anxi|panic|stress|breath|\bcalm|overwhelm|can.?t sleep|worr|\bsad\b|lonely|depress/, r: { a: 'I’m sorry it feels heavy right now. The Calm Corner has short exercises that can help in the moment: guided breathing, 5-4-3-2-1 grounding, a worry sorter and a tasbih counter. If this keeps coming back, talking with a therapist can really help.', l: [['Open Calm Corner', 'calm-corner.html'], ['Find a therapist', 'therapists.html']] } },
+    { k: /\bverses?\b|\bayah|\bayat|\bhub\b|article|podcast|\breading\b/, r: { a: 'Shura Hub has Qur’an verses with short reflections, grouped by topic: patience, anxiety, forgiveness, strength and more.', l: [['Open Shura Hub', 'shura-hub.html']] } },
+    { k: /contact|email|human|person|support team|talk to (someone|a person)|complain|grievance/, r: { a: 'You can reach our team at connect@shura.health. For privacy requests, our grievance officer is listed on the Help page.', l: [['Help & support', 'help.html']] } },
+    { k: /what is shura|about (you|shura|us)|who (are|runs)|founder|mission/, r: { a: 'Shura is an online mental-health platform where faith meets healing. It connects you with licensed Muslim therapists, and was founded by Asma Fathima.', l: [['About us', 'about.html']] } },
+    { k: /thank|jazak|shukran|\bbye\b/, r: { a: 'Wa iyyākum. Take care of yourself. I’m here whenever you have another question.' } }
+  ];
+  const FALLBACK = { a: 'I’m not sure about that one yet. I can help with prices, booking, cancellations, privacy, choosing a therapist and Calm Corner exercises. For anything else, our team is at connect@shura.health. I can’t give medical or clinical advice; a therapist is the right person for that.', l: [['Help & FAQ', 'help.html']] };
+  const answer = (q) => { const t = q.toLowerCase(); for (const e of KB) if (e.k.test(t)) return e.r; return FALLBACK; };
+  const ask = (q) => {
+    q = (q || '').trim(); if (!q) return;
+    const r = answer(q);
+    set({ open: true, draft: '', msgs: sk.msgs.concat([{ me: true, a: q }, r]) });
+    setTimeout(() => { try { const b = document.getElementById('sk-log'); if (b) b.scrollTop = b.scrollHeight; } catch (e) {} }, 30);
+  };
+  const QUICK = ['How much does it cost?', 'How do I book?', 'Is it private?', 'Cancel or reschedule', 'Choose a sister or brother', 'I need help now'];
+  const msgs = [{ me: false, a: 'As-salāmu ʿalaykum, I’m Sakina. Ask me anything about Shura, or tap a question below.' }].concat(sk.msgs).map(m => ({
+    a: m.a, who: m.me ? 'You' : 'Sakina',
+    align: m.me ? 'flex-end' : 'flex-start', bg: m.me ? '#2F5D50' : (m.crisis ? '#FBE3DC' : '#FFFFFF'), ink: m.me ? '#FFFFFF' : '#1F2522', bd: m.me ? '#2F5D50' : (m.crisis ? '#E98A74' : '#E2D9CA'),
+    links: (m.l || []).map(([t, h]) => ({ t, h })), hasLinks: !!(m.l && m.l.length)
+  }));
+  return {
+    skOpen: !!sk.open, skClosed: !sk.open, skMsgs: msgs, skDraft: sk.draft,
+    skQuick: QUICK.map(q => ({ q, go: () => ask(q) })),
+    skToggle: () => set({ open: !sk.open }), skClose: () => set({ open: false }),
+    skType: (e) => set({ draft: e && e.target ? e.target.value : '' }),
+    skKey: (e) => { if (e && e.key === 'Enter') { e.preventDefault(); ask(e.target.value); } },
+    skSend: () => ask(sk.draft), skExp: sk.open ? 'true' : 'false'
+  };
+}
+// sakina:end
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { skin: (() => { try { return localStorage.getItem('shura.skin'); } catch (e) { return null; } })(), mood: 'anxious', concern: 'Anxiety', svc: 0, faq: 0, f: {}, fopen: null, game: 'breathe', mBefore: 6, mAfter: 6, bOn: false, bPhase: 0, bCount: 0, bDone: false, popped: [], lText: '', lDone: false, sText: '', mine: [], allah: [], grStep: 0, grN: 0, tCount: 0, tRound: 0, hubTab: 'verses', hubTopic: 'All', hubN: 9, hubOpen: null, menu: false, vidOn: false, nlName: '', nlEmail: '', nlPick: [], nlConsent: false, nlSent: false, nlErr: '' }; }
+  renderVals() {
+    const N = (this.state.skin || this.props.skin || 'light') === 'dark';
+    const t = N ? {
+      page: 'radial-gradient(90% 28% at 85% 0%, rgba(237,183,102,.20), transparent 60%), radial-gradient(70% 20% at 0% 22%, rgba(60,140,120,.16), transparent 60%), #0A1315',
+      page2: '#0A1315', ink: '#F3EEE4', ink2: '#E2DCD0', muted: '#B7C4BF', line2: 'rgba(255,255,255,.2)', accent: '#EDB766', gold: '#EDB766', logo: '#EDB766', lineInk: 'rgba(243,238,228,.55)',
+      btn: 'linear-gradient(135deg,#F4C47A,#E2903F)', btnInk: '#1B1306', btnShadow: '0 8px 22px rgba(226,144,63,.3)',
+      seg: 'rgba(255,255,255,.07)', segS: 'transparent', segSInk: '#B7C4BF', segN: 'rgba(237,183,102,.2)', segNInk: '#EDB766',
+      chipBg: 'rgba(255,255,255,.08)', arch: 'rgba(237,183,102,.10)', glow: 'rgba(237,183,102,.16)', ecg: 'rgba(237,183,102,.45)', heart: '#F0A27A',
+      verseBg: 'linear-gradient(135deg, rgba(237,183,102,.14), rgba(255,255,255,.03))', surface: 'rgba(255,255,255,.055)', surfaceSolid: '#13201F', shadow: '0 0 0 1px rgba(255,255,255,.07) inset',
+      video: 'linear-gradient(140deg,#1F4A43,#0F2622)', calmBg: 'linear-gradient(160deg, rgba(160,140,230,.16), rgba(255,255,255,.03))', track: 'rgba(255,255,255,.1)', input: 'rgba(255,255,255,.06)',
+      c1: 'linear-gradient(160deg, rgba(88,168,137,.2), rgba(255,255,255,.03))', c2: 'linear-gradient(160deg, rgba(237,183,102,.18), rgba(255,255,255,.03))',
+      trustBg: 'linear-gradient(140deg,#1F4A43,#0F2622)', trustInk: '#F3EEE4', helpBg: 'rgba(237,183,102,.1)', heroShadow: '0 30px 60px rgba(0,0,0,.45)', heroDrop: '0 24px 40px rgba(0,0,0,.45)', starBack: 'rgba(237,183,102,.08)', heroRadius: '0px', heroMask: 'linear-gradient(to right, transparent, #000 4%, #000 96%, transparent)', heroBg1: '#13252A', heroBg2: '#0A1416', artMain: '#D9C9AE', artAccent: '#EDB766', artFaint: '#2E423F', artText: '#EFE6D6', artSub: '#B7C4BF', heroInk: '#F3EEE4', heroSub: '#D7D0C2', heroBtn: 'linear-gradient(135deg,#F4C47A,#E2903F)', heroBtnInk: '#1B1306', heroBtnLine: 'rgba(237,183,102,.7)', heroGhost: 'rgba(255,255,255,.04)',  av1: 'rgba(88,168,137,.24)', av2: 'rgba(160,140,230,.24)',
+      pal: ['rgba(237,183,102,.2)','rgba(88,168,137,.24)','rgba(240,150,110,.24)','rgba(110,160,230,.24)','rgba(160,140,230,.24)','rgba(255,255,255,.08)','rgba(235,120,120,.24)','rgba(100,200,180,.22)']
+    } : {
+      page: '#F4EFE8', page2: '#F4EFE8', ink: '#1F2522', ink2: '#3E4642', muted: '#5F6662', line2: '#D3C9B8', accent: '#2F5D50', gold: '#7A5520', logo: '#2F5D50', lineInk: 'rgba(31,37,34,.7)',
+      btn: '#1E2522', btnInk: '#FFFFFF', btnShadow: 'none',
+      seg: '#E9E2D6', segS: '#FFFFFF', segSInk: '#1F2522', segN: 'transparent', segNInk: '#5F6662',
+      chipBg: '#E4EDE6', arch: '#DCE8DF', glow: 'rgba(255,255,255,.55)', ecg: 'rgba(47,93,80,.28)', heart: '#D9735E',
+      verseBg: '#FFFFFF', surface: '#FFFFFF', surfaceSolid: '#FFFFFF', shadow: '0 1px 2px rgba(40,30,10,.04), 0 10px 28px rgba(40,30,10,.07)',
+      video: 'linear-gradient(140deg,#2F5D50,#1E2522)', calmBg: '#E6E0F3', track: '#E7E0D4', input: '#FAF7F2',
+      c1: '#DCE8DF', c2: '#F3E6CF',
+      trustBg: '#1E2522', trustInk: '#F4EFE8', helpBg: '#F7DECF', heroShadow: '0 30px 60px rgba(120,70,20,.22)', heroDrop: '0 24px 36px rgba(120,70,20,.22)', starBack: 'rgba(47,93,80,.08)', heroRadius: '0px', heroBg1: '#FAF4EA', heroBg2: '#F2E9DC', artMain: '#6B5541', artAccent: '#8E8458', artFaint: '#D9C8AE', artText: '#3A2A1E', artSub: '#5A4A3C', heroInk: '#3A2A1E', heroSub: '#4A3A2C', heroBtn: '#86602F', heroBtnInk: '#FFFFFF', heroBtnLine: '#A57D50', heroGhost: 'rgba(255,250,242,.55)', heroMask: 'linear-gradient(to right, transparent, #000 4%, #000 96%, transparent)', av1: '#DCE8DF', av2: '#E6E0F3',
+      pal: ['#F3E6CF','#DCE8DF','#F7DECF','#DAE6F4','#E6E0F3','#E6E8EC','#F4D7D2','#D6EDE5']
+    };
+    const U = SHURA.user();
+    const P = t.pal;
+    const S = this.state;
+    const img = N ? { calm: 'assets/img/calm-night.webp', hub: 'assets/img/hub-night.webp' } : { calm: 'assets/img/calm-day.webp', hub: 'assets/img/hub-day.webp' };
+
+    // ---- Prices in the visitor's local currency (approximate; exact amount at checkout) ----
+    let loc = 'en-US';
+    try { loc = (navigator.languages && navigator.languages[0]) || navigator.language || 'en-US'; } catch (e) {}
+    const TZC = (() => { let z = ''; try { z = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+      const exact = { 'Asia/Kolkata': 'IN', 'Asia/Calcutta': 'IN', 'Europe/London': 'GB', 'Europe/Dublin': 'IE', 'Asia/Dubai': 'AE', 'Asia/Riyadh': 'SA', 'Asia/Qatar': 'QA', 'Asia/Kuwait': 'KW', 'Asia/Bahrain': 'BH', 'Asia/Muscat': 'OM', 'Asia/Karachi': 'PK', 'Asia/Dhaka': 'BD', 'Asia/Kuala_Lumpur': 'MY', 'Asia/Singapore': 'SG', 'Asia/Jakarta': 'ID', 'Europe/Istanbul': 'TR', 'Africa/Johannesburg': 'ZA', 'Pacific/Auckland': 'NZ', 'America/Toronto': 'CA', 'America/Vancouver': 'CA', 'America/Edmonton': 'CA', 'America/Winnipeg': 'CA', 'America/Halifax': 'CA' };
+      if (exact[z]) return exact[z];
+      if (z.indexOf('Australia/') === 0) return 'AU';
+      if (z.indexOf('America/') === 0) return 'US';
+      if (['Europe/Paris','Europe/Berlin','Europe/Amsterdam','Europe/Madrid','Europe/Rome','Europe/Brussels','Europe/Vienna','Europe/Helsinki','Europe/Lisbon'].includes(z)) return 'DE';
+      return ''; })();
+    const REG = TZC || (loc.split('-')[1] || '').toUpperCase();
+    const CMAP = { IN: 'INR', GB: 'GBP', US: 'USD', CA: 'CAD', AU: 'AUD', NZ: 'NZD', AE: 'AED', SA: 'SAR', QA: 'QAR', KW: 'KWD', BH: 'BHD', OM: 'OMR', MY: 'MYR', SG: 'SGD', PK: 'PKR', BD: 'BDT', ZA: 'ZAR', TR: 'TRY', ID: 'IDR', DE: 'EUR', FR: 'EUR', NL: 'EUR', IE: 'EUR', ES: 'EUR', IT: 'EUR', BE: 'EUR', AT: 'EUR', FI: 'EUR', PT: 'EUR' };
+    const CUR = CMAP[REG] || 'USD';
+    const RATE = { INR: 1, USD: 0.0118, GBP: 0.0093, EUR: 0.0108, CAD: 0.0165, AUD: 0.018, NZD: 0.02, AED: 0.0433, SAR: 0.0442, QAR: 0.0429, KWD: 0.0036, BHD: 0.0044, OMR: 0.0045, MYR: 0.052, SGD: 0.0156, PKR: 3.3, BDT: 1.42, ZAR: 0.21, TRY: 0.48, IDR: 190 };
+    const money = (inr) => {
+      const v = inr * RATE[CUR];
+      const r = v >= 1000 ? Math.round(v / 50) * 50 : v >= 100 ? Math.round(v / 5) * 5 : Math.round(v);
+      try { return new Intl.NumberFormat(loc, { style: 'currency', currency: CUR, maximumFractionDigits: 0 }).format(r); } catch (e) { return CUR + ' ' + r; }
+    };
+    const priceRange = money(800) + ' – ' + money(2000);
+
+    // ---- Mood check-in ----
+    const flat = 'M16 30h14', frown = 'M15 32q8-6 16 0', wob = 'M15 31q4-3 8 0t8 0', sm = 'M15 28q8 7 16 0';
+    const MOODS = [
+      ['grateful','Grateful','#FFD983',sm,'Alḥamdulillāh! Gratitude is a gift. Hold on to this moment.','وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ','“And your Lord is going to give you, and you will be satisfied.”','Aḍ-Ḍuḥā 93:5','Tasbih counter'],
+      ['calm','Calm','#9FD8BE',sm,'May Allah keep your heart at peace. A good moment to remember Him.','أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ','“Unquestionably, by the remembrance of Allāh hearts are assured.”','Ar-Raʿd 13:28','Tasbih counter'],
+      ['anxious','Anxious','#F5B38F',wob,'Anxiety is heavy, and you are not alone with it. Even Prophets felt fear.','قَالَ لَا تَخَافَآ ۖ إِنَّنِى مَعَكُمَآ أَسْمَعُ وَأَرَىٰ','[Allāh] said, “Fear not. Indeed, I am with you both; I hear and I see.”','Ṭā Hā 20:46','Breathe with dhikr'],
+      ['sad','Sad','#A9C6EC',frown,'Sadness is not weakness. The Prophet ﷺ himself wept. Let’s sit with it gently.','قَالَ إِنَّمَآ أَشْكُوا۟ بَثِّى وَحُزْنِىٓ إِلَى ٱللَّهِ','He said, “I only complain of my suffering and my grief to Allāh…”','Yūsuf 12:86','Tawakkul lantern'],
+      ['overwhelmed','Overwhelmed','#C7B8EE',wob,'When everything feels too much, take one breath and one small step.','فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا','“For indeed, with hardship [will be] ease [i.e., relief]. Indeed, with hardship [will be] ease.”','Ash-Sharḥ 94:5–6','Worry sorter'],
+      ['lonely','Lonely','#CFD4DC',flat,'You may feel alone, but Allah is nearer to you than you think.','وَإِذَا سَأَلَكَ عِبَادِى عَنِّى فَإِنِّى قَرِيبٌ','“And when My servants ask you, [O Muḥammad], concerning Me - indeed I am near.”','Al-Baqarah 2:186','5-4-3-2-1 grounding'],
+      ['angry','Angry','#F2A1A1',frown,'Anger is a real feeling. The strongest people learn to steer it. Pause, sit down, and breathe slowly.','','','','Breathe with dhikr'],
+      ['guilty','Guilty','#A6DDCF',flat,'Feeling guilty shows your heart is alive. Allah’s mercy is bigger than any mistake.','لَا تَقْنَطُوا۟ مِن رَّحْمَةِ ٱللَّهِ','“…do not despair of the mercy of Allāh.”','Az-Zumar 39:53','Tawakkul lantern']
+    ];
+    const cur = S.mood;
+    const moods = MOODS.map((m, i) => ({ label: m[1], face: m[2], mouth: m[3], bg: P[i], on: cur === m[0] ? 'true' : 'false', ring: cur === m[0] ? t.accent : 'transparent', pick: () => this.setState({ mood: m[0] }) }));
+    const M = MOODS.find(m => m[0] === cur) || MOODS[2];
+    const reply = { title: 'Feeling ' + M[1].toLowerCase(), msg: M[4], ar: M[5], en: M[6], ref: M[7] + ' · Saheeh International', hasVerse: !!M[5], game: M[8], bg: P[MOODS.indexOf(M)] };
+
+    const CON = ['Anxiety','Depression','Stress','Marriage','Family','Grief','Faith & doubts','Child & teen'];
+    const concerns = CON.map(c => { const on = S.concern === c; return { label: c, on: on ? 'true' : 'false', bg: on ? (N ? 'rgba(237,183,102,.2)' : '#1E2522') : 'transparent', ink: on ? (N ? '#EDB766' : '#FFFFFF') : t.ink2, border: on ? 'transparent' : t.line2, pick: () => this.setState({ concern: c }) }; });
+    const steps = [
+      { n: '1', t: 'Sign up', d: 'Create your secure account to get started on your journey.', bg: P[1] },
+      { n: '2', t: 'Match with a therapist', d: "We'll recommend therapists who align with your needs, or you can browse and choose your own.", bg: P[0] },
+      { n: '3', t: 'Begin your journey', d: 'Book your first session and start your path towards healing and well-being.', bg: P[3] }
+    ];
+    const approach = [
+      { t: 'Confidential & secure', d: 'Your privacy is a sacred trust. Our platform is secure and all sessions are confidential.', bg: P[1], icon: 'M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4' },
+      { t: 'Faith-integrated', d: 'We integrate Islamic principles with evidence-based psychology for holistic healing.', bg: P[0], icon: 'M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z' },
+      { t: 'Qualified professionals', d: 'All our therapists are licensed, experienced, and share our commitment to your well-being.', bg: P[3], icon: 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z' },
+      { t: 'Culturally sensitive', d: 'We understand the cultural and spiritual context of Muslim communities around the world.', bg: P[2], icon: 'M3 11l9-7 9 7M5 10v10h14V10M10 20v-5h4v5' }
+    ];
+
+    // ---- Therapist directory with working filters ----
+    const THER = [
+      { name: 'Touseef', role: 'Licensed therapist · Online', line: 'Supports clients with CBT through faith-centered care.', img: 'assets/img/therapist-brother.webp', alt: 'Illustrated placeholder of a bearded brother counsellor', gender: 'Brother', type: ['Individual','Couple'], concern: ['Anxiety','Depression','Stress','Faith & doubts','Coping skills','Self-esteem','Sleep or insomnia','Spirituality','Career guidance','Men’s issues','Anger management','Internet addiction'], lang: ['English'], mode: ['Video'], fee: 1200, maghrib: true, chips: ['CBT','Individual','Video','English'] },
+      { name: 'Sister therapist (sample)', role: 'Sample profile · Online', line: 'Family, child and couple support with faith-sensitive care.', img: 'assets/img/therapist-sister.webp', alt: 'Illustrated placeholder of a sister counsellor in hijab', gender: 'Sister', type: ['Individual','Family','Child'], concern: ['Anxiety','Grief','Family conflict','Marital','Parenting','Premarital','Child issues','School issues','Pregnancy, prenatal and postpartum','Women’s issues','Relationship issues','Trauma','Infertility','Divorce'], lang: ['English','Arabic'], mode: ['Video','Audio'], fee: 1500, maghrib: false, chips: ['Family','Child','Audio','Arabic'] }
+    ];
+    THER[0].id = 'touseef'; THER[1].id = 'sister';
+    SHURA.get('shura.liveExtra', []).forEach(x => { if (!THER.some(t => t.id === x.id)) THER.push({ id: x.id, name: x.name, role: x.role, line: x.line, img: x.gender === 'Sister' ? THER[1].img : THER[0].img, alt: 'Illustrated placeholder portrait', gender: x.gender, type: x.type, concern: x.concern, lang: x.langs, mode: x.mode, fee: x.fee, maghrib: false, chips: x.langs.slice(0, 2).concat(x.mode.slice(0, 1)) }); });
+    { const ph = SHURA.get('shura.photos', {}); THER.forEach(t => { if (ph[t.id]) { t.img = ph[t.id]; t.alt = 'Photo of ' + t.name; } }); }
+    { const paused = SHURA.get('shura.paused', []); for (let i = THER.length - 1; i >= 0; i--) if (paused.includes(THER[i].id)) THER.splice(i, 1); }
+    const CONCERNS = ["ADHD", "Addiction", "Aggression management", "Alcohol use", "Anger management", "Antisocial personality", "Anxiety", "Asperger’s syndrome", "Autism", "Behavioural issues", "Bipolar disorder", "Borderline personality disorder (BPD)", "Bullying", "Career guidance", "Caste issues", "Child issues", "Chronic illness", "Chronic impulsivity", "Chronic pain", "Codependency", "Coping skills", "Depression", "Developmental disorders", "Dissociative disorders (DID)", "Divorce", "Domestic violence", "Drug use", "Eating disorders", "Education and learning disabilities", "Elderly persons’ disorders", "Emotional disturbance", "Faith & doubts", "Family conflict", "Gambling", "Grief", "Hoarding", "Impulse control disorders", "Infertility", "Infidelity", "Intellectual disability", "Internet addiction", "Lifestyle changes", "Marital", "Medication management", "Men’s issues", "Mood disorders", "Narcissistic personality disorder (NPD)", "Obesity", "Obsessive-compulsive disorder (OCD)", "Oppositional defiant disorder (ODD)", "Parenting", "Peer relationships", "Personality disorders", "Pornography", "Post-traumatic stress disorder (PTSD)", "Pregnancy, prenatal and postpartum", "Premarital", "Psychosis", "Relationship issues", "School issues", "Self-esteem", "Self-harming", "Sensory processing", "Sexual abuse", "Sleep or insomnia", "Spirituality", "Stress", "Substance use", "Suicidal thoughts", "Teen violence", "Trauma", "Traumatic brain injury (TBI)", "Video game addiction", "Weight issues", "Women’s issues"];
+    const FDEF = [
+      ['type', 'Therapy type', ['Individual','Couple','Family','Child']],
+      ['lang', 'Language', ['English','Urdu','Arabic','Hindi','Malay','French']],
+      ['mode', 'Session', ['Video','Audio']],
+      ['price', 'Price', ['Up to ' + money(1000), money(1000) + ' – ' + money(1500), 'Over ' + money(1500)]],
+      ['gender', 'Therapist', ['Sister','Brother']],
+      ['maghrib', 'Evenings', ['Available after Maghrib']]
+    ];
+    let MP = null;
+    if (!S.fTouched && U && U.prefs && SHURA.get('shura.matchNext', false)) {
+      MP = {}; const pr = U.prefs;
+      if (pr.pref === 'Sister') MP.gender = 0; else if (pr.pref === 'Brother') MP.gender = 1;
+    }
+    const F = MP || S.f || {};
+    const setF = (k, v) => this.setState({ f: Object.assign({}, F, { [k]: v }), fopen: null, fTouched: true });
+    const matchOn = !!MP, showAllT = () => { SHURA.set('shura.matchNext', null); this.setState({ f: {}, fopen: null, fTouched: true }); };
+    const needTxt = S.need || '';
+    const prefConc = (MP && U && U.prefs) ? (U.prefs.concerns || (U.prefs.topics || []).concat(shuraMapConcerns(U.prefs.other || '').concerns)) : [];
+    const mapped = shuraMapConcerns(needTxt);
+    const wantC = needTxt.trim() ? mapped.concerns : prefConc;
+    const byNeed = (p) => !wantC.length || (p.concern || []).some(c => wantC.includes(c));
+    const fitsF = (p) => FDEF.every(([k, , opts]) => {
+      const i = F[k]; if (i === undefined || i === null) return true;
+      const o = opts[i];
+      if (k === 'price') return i === 0 ? p.fee <= 1000 : i === 1 ? (p.fee > 1000 && p.fee <= 1500) : p.fee > 1500;
+      if (k === 'gender') return p.gender === o;
+      if (k === 'maghrib') return p.maghrib;
+      return (p[k] || []).includes(o);
+    });
+    const anyFilter = Object.values(F).some(v => v !== undefined && v !== null) || !!(S.need || '').trim();
+    const fchips = FDEF.map(([k, name, opts]) => {
+      const sel = F[k] !== undefined && F[k] !== null; const open = S.fopen === k;
+      return { label: sel ? (k === 'maghrib' ? opts[0] : name + ': ' + opts[F[k]]) : name, caret: open ? '▴' : '▾', exp: open ? 'true' : 'false', bg: sel ? (N ? 'rgba(237,183,102,.2)' : '#1E2522') : 'transparent', ink: sel ? (N ? '#EDB766' : '#FFFFFF') : t.ink2, border: sel ? 'transparent' : t.line2, toggle: () => this.setState({ fopen: open ? null : k }) };
+    });
+    const FD = FDEF.find(d => d[0] === S.fopen);
+    const optStyle = (on) => ({ bg: on ? (N ? 'rgba(237,183,102,.2)' : '#1E2522') : 'transparent', ink: on ? (N ? '#EDB766' : '#FFFFFF') : t.ink2, border: on ? 'transparent' : t.line2 });
+    const fqv = (S.fq || '').trim().toLowerCase();
+    const isConc = FD && FD[0] === 'concern';
+    const fopts = FD ? FD[2].map((o, i) => [o, i]).filter(([o]) => !isConc || !fqv || o.toLowerCase().includes(fqv)) : [];
+    const fpanel = FD ? { show: true, name: FD[1], search: isConc, total: FD[2].length, count: isConc ? (fqv ? fopts.length + ' found' : FD[2].length + ' concerns') : '', opts: [Object.assign({ label: 'Any', on: (F[FD[0]] === undefined || F[FD[0]] === null) ? 'true' : 'false', pick: () => setF(FD[0], null) }, optStyle(F[FD[0]] === undefined || F[FD[0]] === null))].concat(fopts.map(([o, i]) => Object.assign({ label: o, on: F[FD[0]] === i ? 'true' : 'false', pick: () => setF(FD[0], i) }, optStyle(F[FD[0]] === i)))) } : { show: false, name: '', opts: [] };
+    const fq = S.fq || '', setFq = (e) => this.setState({ fq: e && e.target ? e.target.value : '' });
+    const fits = (p) => fitsF(p) && byNeed(p);
+    let matched = THER.filter(fits);
+    const needFallback = !!needTxt.trim() && mapped.concerns.length > 0 && matched.length === 0;
+    if (needFallback) matched = THER.filter(fitsF);
+    const tlist = matched.map(p => ({ name: p.name, role: p.role, line: p.line, img: p.img, alt: p.alt, chips: p.chips, price: 'From ' + money(p.fee) + ' per session', book: () => SHURA.set('shura.pick', p.id) }));
+    const tcount = matched.length === 1 ? '1 therapist' : matched.length + ' therapists';
+    const tnone = matched.length === 0;
+    const clearFilters = () => { SHURA.set('shura.matchNext', null); this.setState({ f: {}, fopen: null, fq: '', need: '', fTouched: true }); };
+    const needWords = needTxt.trim();
+    const needNote = !needWords ? '' : mapped.crisis ? 'Any of our therapists can support you with this. If you’re in danger right now, please reach a helpline first.' : !mapped.concerns.length ? (needWords.length > 3 ? 'Thank you for sharing. We’re showing all therapists; any of them can talk this through with you and guide you to the right support.' : '') : needFallback ? 'No exact match yet, so we’re showing all therapists. Any of them can help you take the first step.' : 'Showing therapists who support what you described.';
+
+    // ---- Services ----
+    const SV = [
+      { t: 'Individual therapy', d: 'One-on-one sessions focused on your personal mental health journey.', price: priceRange + ' per session', points: ['Personalized treatment plans','Anxiety & depression management','Stress management techniques','Islamic spiritual guidance','Goal setting & achievement'] },
+      { t: 'Couple therapy', d: 'Support for couples, rooted in Islamic values.', price: '[YOUR PRICE]', points: ['[Feature from your services page]','[Feature]','[Feature]'] },
+      { t: 'Family therapy', d: 'Support for families working through difficulties together.', price: '[YOUR PRICE]', points: ['[Feature from your services page]','[Feature]','[Feature]'] },
+      { t: 'Child therapy', d: 'Support for children and teenagers.', price: '[YOUR PRICE]', points: ['[Feature from your services page]','[Feature]','[Feature]'] }
+    ];
+    const svc = SV[S.svc] || SV[0];
+    const serviceTabs = SV.map((s, i) => { const on = S.svc === i; return { t: s.t, on: on ? 'true' : 'false', bg: on ? (N ? 'rgba(237,183,102,.22)' : '#1E2522') : t.surfaceSolid, ink: on ? (N ? '#EDB766' : '#FFFFFF') : t.ink2, pick: () => this.setState({ svc: i }) }; });
+
+    // ---- Calm Corner ----
+    const GAMES = [
+      ['breathe', 'Breathe with dhikr', 'Follow a glowing circle: breathe in “SubḥānAllāh”, out “Alḥamdulillāh”.', 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'],
+      ['pop', 'Pop the worries', 'Tap bubbles of worry away, each with a word of dhikr.', 'M8 14a4 4 0 1 0 0 .01zM16.5 7.5a2.5 2.5 0 1 0 0 .01zM17 17a2 2 0 1 0 0 .01z'],
+      ['lantern', 'Tawakkul lantern', 'Write what weighs on you, then release it to Allah as the lantern rises.', 'M9 4h6l1 3-1 9H9L8 7zM10 19h4M12 1v3'],
+      ['sort', 'Worry sorter', 'Sort worries into “in my hands” and “in Allah’s hands”.', 'M4 6h7v12H4zM13 6h7v12h-7zM7 10v4M16.5 10v4'],
+      ['ground', '5-4-3-2-1 grounding', 'Notice the blessings around you with all five senses.', 'M12 21s-7-5-7-11a7 7 0 0 1 14 0c0 6-7 11-7 11zM12 10h.01'],
+      ['tasbih', 'Tasbih counter', 'A gentle digital tasbih for after ṣalāh or any quiet moment.', 'M12 3a2 2 0 1 0 0 .01zM6.5 6a2 2 0 1 0 0 .01zM17.5 6a2 2 0 1 0 0 .01zM5 12a2 2 0 1 0 0 .01zM19 12a2 2 0 1 0 0 .01zM12 15v6']
+    ];
+    const G = S.game;
+    const games = GAMES.map(g => ({ t: g[1], d: g[2], icon: g[3], on: G === g[0] ? 'true' : 'false', ring: G === g[0] ? t.gold : 'transparent', pick: () => { if (this._bt) { clearInterval(this._bt); this._bt = null; } this.setState({ game: g[0], bOn: false, bPhase: 0 }); } }));
+    const gameTitle = (GAMES.find(g => g[0] === G) || GAMES[0])[1];
+    const mBefore = S.mBefore, mAfter = S.mAfter;
+    const mNote = mAfter < mBefore ? 'Your anxiety came down by ' + (mBefore - mAfter) + '. Alḥamdulillāh.' : mAfter > mBefore ? 'That’s okay. Try a different exercise, or talk to one of our therapists.' : 'Rate how you feel now, do an exercise, then rate again.';
+    const setBefore = (e) => this.setState({ mBefore: Number(e.target.value) });
+    const setAfter = (e) => this.setState({ mAfter: Number(e.target.value) });
+    // Breathing
+    const stopB = () => { if (this._bt) { clearInterval(this._bt); this._bt = null; } };
+    const bToggle = () => {
+      if (S.bOn) { stopB(); this.setState({ bOn: false, bPhase: 0 }); return; }
+      stopB(); this.setState({ bOn: true, bPhase: 1, bCount: 0, bDone: false });
+      this._bt = setInterval(() => {
+        const ph = this.state.bPhase === 1 ? 2 : 1;
+        const c = ph === 1 ? this.state.bCount + 1 : this.state.bCount;
+        if (c >= 10) { stopB(); this.setState({ bOn: false, bPhase: 0, bCount: 10, bDone: true }); return; }
+        this.setState({ bPhase: ph, bCount: c });
+      }, 4000);
+    };
+    const bScale = S.bPhase === 1 ? 1 : S.bPhase === 2 ? 0.55 : 0.72;
+    const bText = S.bPhase === 1 ? 'Breathe in… SubḥānAllāh' : S.bPhase === 2 ? 'Breathe out… Alḥamdulillāh' : S.bDone ? 'Well done. Ten calm breaths.' : 'Press start and follow the circle';
+    const bCount = S.bOn ? 'Breath ' + (S.bCount + 1) + ' of 10' : '10 slow breaths · about 80 seconds';
+    const bBtn = S.bOn ? 'Stop' : S.bDone ? 'Breathe again' : 'Start';
+    // Pop the worries
+    const WORRY = ['Exams','Money','Family','Health','The future','Work','What people think','Sleep'];
+    const DHIKR = ['SubḥānAllāh','Alḥamdulillāh','Allāhu akbar','Astaghfirullāh','Ḥasbunallāh','Lā ilāha illallāh','Bismillāh','Tawakkaltu ʿalallāh'];
+    const popped = S.popped || [];
+    const bubbles = WORRY.map((w, i) => { const p = popped.includes(i); const size = [104, 92, 118, 96, 110, 88, 124, 94][i]; return { label: p ? DHIKR[i] : w, aria: p ? DHIKR[i] : 'Pop the worry: ' + w, size, bg: p ? 'linear-gradient(140deg,#F7E3B5,#E2B26B)' : P[i], ink: p ? '#3A2A1E' : t.ink, shadow: p ? '0 0 24px rgba(237,183,102,.55)' : 'none', pop: () => { if (!p) this.setState({ popped: popped.concat([i]) }); } }; });
+    const popNote = popped.length === WORRY.length ? 'Every worry replaced with remembrance. Alḥamdulillāh.' : (WORRY.length - popped.length) + ' left to pop';
+    const popReset = () => this.setState({ popped: [] });
+    // Lantern
+    const lText = S.lText || '';
+    const lWrite = !S.lDone, lDone = !!S.lDone, lCant = !lText.trim();
+    const lType = (e) => this.setState({ lText: e.target.value });
+    const lRelease = () => { if (lText.trim()) this.setState({ lDone: true }); };
+    const lAgain = () => this.setState({ lDone: false, lText: '' });
+    // Worry sorter
+    const sText = S.sText || '';
+    const sCant = !sText.trim();
+    const sType = (e) => this.setState({ sText: e.target.value });
+    const mine = S.mine || [], allah = S.allah || [];
+    const sMine = () => { if (sText.trim()) this.setState({ mine: mine.concat([sText.trim()]), sText: '' }); };
+    const sAllah = () => { if (sText.trim()) this.setState({ allah: allah.concat([sText.trim()]), sText: '' }); };
+    const mineList = mine.map((w, i) => ({ t: w, remove: () => this.setState({ mine: mine.filter((_, j) => j !== i) }) }));
+    const allahList = allah.map((w, i) => ({ t: w, remove: () => this.setState({ allah: allah.filter((_, j) => j !== i) }) }));
+    // Grounding
+    const GR = [[5, 'five things you can see'], [4, 'four things you can touch'], [3, 'three things you can hear'], [2, 'two things you can smell'], [1, 'one thing you can taste']];
+    const grStep = S.grStep || 0, grN = S.grN || 0;
+    const grActive = grStep < 5, grDone = grStep >= 5;
+    const grCur = GR[Math.min(grStep, 4)];
+    const grDots = GR.map((g, i) => i < grStep ? t.gold : i === grStep ? t.accent : t.track);
+    const grTap = () => { const n = grN + 1; if (n >= grCur[0]) this.setState({ grStep: grStep + 1, grN: 0 }); else this.setState({ grN: n }); };
+    const grReset = () => this.setState({ grStep: 0, grN: 0 });
+    // Tasbih
+    const tc = S.tCount || 0;
+    const tPhrase = tc < 33 ? 'SubḥānAllāh' : tc < 66 ? 'Alḥamdulillāh' : tc < 100 ? 'Allāhu akbar' : 'Complete';
+    const tShown = tc >= 100 ? '✓' : String(tc < 33 ? tc : tc < 66 ? tc - 33 : tc - 66);
+    const tProgress = tc >= 100 ? 'May Allah accept it from you. Round ' + ((S.tRound || 0) + 1) + ' complete.' : (tc < 33 ? '33' : tc < 66 ? '33' : '34') + ' times · ' + tc + ' of 100';
+    const tTap = () => { if (tc >= 100) this.setState({ tCount: 0, tRound: (S.tRound || 0) + 1 }); else this.setState({ tCount: tc + 1 }); };
+    const tReset = () => this.setState({ tCount: 0 });
+
+    // ---- Shura Hub ----
+    const HUBD0 = [];
+    const HUBP = HUBD0.length ? (SHURA.hubPosts() || []).filter(p => p.status === 'Published') : [];
+    const HUBD = HUBP.filter(p => p.type === 'Verse').map(p => ({ id: p.id, topic: p.topic && p.topic !== 'General' ? p.topic : 'Reflection', title: p.t, verse: p.verse, ref: p.ref, refl: [p.sum, p.body].filter(Boolean).join('\n\n') })).concat(HUBD0);
+    const HT = [['articles', 'Articles', 'articles', 'Article'], ['podcasts', 'Podcasts', 'podcasts', 'Podcast'], ['videos', 'Videos', 'videos', 'Video'], ['verses', 'Qur’anic verses', 'verses', 'Verse']];
+    const hubTabs = HT.map(h => { const on = S.hubTab === h[0]; const nP = h[3] === 'Verse' ? 0 : HUBP.filter(p => p.type === h[3]).length; return { t: h[1] + (nP ? ' · ' + nP : ''), on: on ? 'true' : 'false', bg: on ? (N ? 'rgba(237,183,102,.22)' : '#1E2522') : t.chipBg, ink: on ? (N ? '#EDB766' : '#FFFFFF') : t.ink2, pick: () => this.setState({ hubTab: h[0], hubN: 9, hubOpen: null }) }; });
+    const TOPS = ['All', 'Strength', 'Forgiveness', 'Patience', 'Depression', 'Anxiety'];
+    const hubTopics = TOPS.map(tp => { const on = S.hubTopic === tp; const n = tp === 'All' ? HUBD.length : HUBD.filter(h => h.topic === tp).length; return Object.assign({ label: tp + ' · ' + n, on: on ? 'true' : 'false', pick: () => this.setState({ hubTopic: tp, hubN: 9 }) }, optStyle(on)); });
+    const hubIsVerses = S.hubTab === 'verses';
+    const pool = hubIsVerses ? HUBD.filter(h => S.hubTopic === 'All' || h.topic === S.hubTopic) : [];
+    const HTCUR = HT.find(h => h[0] === S.hubTab) || HT[3];
+    const ppool = hubIsVerses ? [] : HUBP.filter(p => p.type === HTCUR[3]).sort((x, y) => String(y.pubAt || '').localeCompare(String(x.pubAt || '')));
+    const hubEmpty = hubIsVerses ? pool.length === 0 : ppool.length === 0;
+    const hubHas = hubIsVerses && pool.length > 0;
+    const postsHas = !hubIsVerses && ppool.length > 0;
+    const hubWhat = HTCUR[2];
+    const HB = [P[1], P[0], P[3], P[4], P[2], P[7]];
+    const hubCards = pool.slice(0, S.hubN).map((h, i) => { const open = S.hubOpen === h.id; return { topic: h.topic, title: h.title, verse: h.verse, ref: 'Qur’an ' + h.ref, refl: h.refl, bg: HB[i % HB.length], open, exp: open ? 'true' : 'false', more: open ? 'Read less' : 'Read more', toggle: () => this.setState({ hubOpen: open ? null : h.id }) }; });
+    this._mtried = this._mtried || {}; const mwant = [];
+    const mu = (id) => { const u = (typeof SHURA_MEDIA !== 'undefined') ? SHURA_MEDIA.cached(id) : ''; if (!u && !this._mtried[id]) { this._mtried[id] = 1; mwant.push(id); } return u; };
+    const postCards = ppool.slice(0, S.hubN).map((p, i) => { const open = S.hubOpen === p.id; const M = p.media || []; const imgs = M.filter(m => m.kind === 'image'); const cover = imgs[0];
+      const it = (m) => { const url = mu(m.id); return { url, ready: !!url, name: m.name, label: 'Open ' + m.name + ' (PDF, opens in a new tab)' }; };
+      const paras = String(p.body || '').split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => ({ t: x }));
+      const extra = imgs.slice(1).map(it), pdfs = M.filter(m => m.kind === 'pdf').map(it);
+      const hasMore = paras.length > 0 || extra.length > 0 || pdfs.length > 0;
+      const cu = cover ? mu(cover.id) : '';
+      return { id: p.id, title: p.t, topic: p.topic && p.topic !== 'General' ? p.topic : HTCUR[3], sum: p.sum, bg: HB[i % HB.length], cover: cu, hasCover: !!cu, coverAlt: 'Picture for ' + p.t,
+        vids: M.filter(m => m.kind === 'video').map(it), auds: M.filter(m => m.kind === 'audio').map(it), extra, pdfs, paras, hasPdf: pdfs.length > 0,
+        open, hasMore, exp: open ? 'true' : 'false', more: open ? 'Show less' : (paras.length ? 'Read more' : 'Show attachments'), toggle: () => this.setState({ hubOpen: open ? null : p.id }) }; });
+    if (mwant.length) SHURA_MEDIA.load(mwant).then(() => this.setState({ hubTick: Date.now() }));
+    const hubLeft = Math.max(0, (hubIsVerses ? pool.length : ppool.length) - S.hubN);
+    const hubMore = hubLeft > 0;
+    const hubShowMore = () => this.setState({ hubN: S.hubN + 9 });
+
+    const values = [{ t: 'Rahmah', en: 'Compassion' }, { t: 'Amanah', en: 'Trust' }, { t: 'Ihsan', en: 'Excellence' }, { t: 'Inclusivity', en: 'Every Muslim welcome' }];
+    const trust = [
+      { t: 'Encrypted and protected', d: 'Encrypted at rest and in transit, on secure servers.' },
+      { t: 'Only your therapist', d: 'Database rules stop anyone else reading your notes.' },
+      { t: 'You stay in control', d: 'Download or delete your data any time.' },
+      { t: 'Discreet by design', d: 'Neutral name on bank statements and emails.' },
+      { t: 'Secure payments', d: 'Handled by a certified payment provider; we never see your card details.' },
+      { t: 'Grievance officer', d: 'A named contact who answers privacy requests.' }
+    ];
+    const FAQ = [
+      ['How are sessions conducted?', 'All sessions are conducted securely online through video or audio calls, ensuring your privacy and convenience. You can connect from anywhere in the world.'],
+      ['Is my information kept private?', 'Absolutely. We adhere to strict confidentiality standards. Your personal information and session details are encrypted and securely stored.'],
+      ['How do payments work?', 'Payments are one-time, per session, with no interest or hidden charges. Prices are shown in your local currency, and you can pay by card or a local payment method through our secure checkout.'],
+      ["What does 'spiritual integration' mean?", 'It means our therapists are trained to incorporate Islamic principles, values, and concepts like Sabr (patience), Tawakkul (trust in God), and Shukr (gratitude) into their therapeutic methods, if you are comfortable with it.'],
+      ['Can I choose my therapist?', 'Yes. You can browse our directory of licensed therapists, read their profiles, and choose someone who you feel is the right fit for you. We also provide recommendations based on your intake form.']
+    ];
+    const faqs = FAQ.map((f, i) => { const o = S.faq === i; return { q: f[0], a: f[1], isOpen: o, open: o ? 'true' : 'false', sign: o ? '−' : '+', toggle: () => this.setState({ faq: o ? -1 : i }) }; });
+    const partner = [
+      { t: 'Purpose-driven practice', d: 'Connect with clients specifically seeking faith-sensitive care, allowing you to practice in a way that deeply aligns with your values.' },
+      { t: 'Seamless & secure platform', d: 'We handle the marketing, secure payments, and scheduling, so you can focus on what you do best: providing quality therapy.' },
+      { t: 'Flexible & autonomous', d: 'Set your own hours, manage your availability, and build your practice on your terms, from anywhere.' },
+      { t: 'Professional community', d: 'Join a supportive network of like-minded Muslim mental health professionals for collaboration, support, and growth.' }
+    ];
+    const voiceDots = [P[0], P[1], P[3], P[4]];
+    // ---- Calm Corner tools ----
+    const LS = { get: (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+    const CT = S.calmTool || '';
+    const ct = { check: CT === 'check', quiz: CT === 'quiz', goals: CT === 'goals' };
+    const GROW = [
+      ['check', '3 minutes · private', 'Faith-coping self-check', 'A short reflection on how you lean on faith in hard times: your strengths, and where you may be struggling. Not a diagnosis.', 'Start the check'],
+      ['quiz', 'Seeds of knowledge', 'Prophets’ stories quiz', 'Every correct answer plants a flower in your garden: one new thing learnt from the Qur’an.', 'Play the quiz'],
+      ['goals', 'Small daily steps', 'Goal tracker', 'Morning adhkār, a short walk, sleep before midnight. Tick off small steps and watch your week grow.', 'Open my goals']
+    ];
+    const grow = GROW.map(([id, k, tt, d, cta]) => ({ k, t: tt, d, cta: CT === id ? 'Close' : cta, exp: CT === id ? 'true' : 'false', ring: CT === id ? t.accent : 'transparent', open: () => this.setState({ calmTool: CT === id ? '' : id }) }));
+    const optLook = (on, good, bad) => ({ bg: good ? 'rgba(111,154,107,.22)' : bad ? 'rgba(201,118,94,.2)' : on ? t.chipBg : 'transparent', ink: t.ink, border: good ? '#6F9A6B' : bad ? '#C9765E' : t.line2 });
+    // self-check
+    const FCQ = [['I turn to Allah for strength when things get hard.', 'p'], ['I wonder whether Allah has abandoned me.', 'n'], ['I try to see my difficulties as part of a wider plan I can trust.', 'p'], ['I feel I am being punished for my sins.', 'n'], ['Prayer or dhikr helps me feel calmer.', 'p'], ['I question whether my prayers are heard.', 'n'], ['I look for forgiveness and try to let go of anger.', 'p'], ['I feel too ashamed or distant to turn to my faith.', 'n']];
+    const FCO = ['Not at all', 'A little', 'Quite a bit', 'A great deal'];
+    const fa = S.fcA || [];
+    const fcDone = fa.length >= FCQ.length;
+    const sum = (k) => fa.reduce((a, v, i) => a + (FCQ[i][1] === k ? v : 0), 0);
+    const pos = sum('p'), neg = sum('n');
+    const fc = {
+      asking: !fcDone, done: fcDone, num: 'Question ' + Math.min(fa.length + 1, FCQ.length) + ' of ' + FCQ.length, pct: Math.round(fa.length / FCQ.length * 100) + '%',
+      q: fcDone ? '' : FCQ[fa.length][0], canBack: fa.length > 0 && !fcDone,
+      opts: FCO.map((o, v) => Object.assign({ t: o, pick: () => this.setState({ fcA: fa.concat(v) }) }, optLook(false))),
+      back: () => this.setState({ fcA: fa.slice(0, -1) }), again: () => this.setState({ fcA: [] }),
+      bars: [
+        { name: 'Leaning on faith', pct: Math.round(pos / 12 * 100) + '%', col: '#6F9A6B', score: pos + ' of 12', say: pos >= 8 ? 'Your faith is a real source of strength for you right now. Hold on to the practices that help.' : pos >= 4 ? 'You draw on your faith some of the time. Small, steady practices can make it easier to lean on.' : 'Faith may feel hard to reach at the moment. That is more common than people think, and it can change.' },
+        { name: 'Struggles with faith', pct: Math.round(neg / 12 * 100) + '%', col: '#C9965E', score: neg + ' of 12', say: neg >= 6 ? 'You are carrying some heavy questions about your faith. Talking them through with a faith-aware therapist can really help.' : neg >= 3 ? 'Some spiritual struggles are showing up. Notice them gently; you don’t have to resolve them alone.' : 'There are few signs of spiritual struggle for you right now.' }
+      ]
+    };
+    // quiz
+    const PQ = [
+      ['Which prophet was swallowed by a great fish, and called on Allah from the darkness?', ['Yunus', 'Nuh', 'Musa', 'Lut'], 0, 'Yunus (peace be upon him) turned to Allah in the darkness, and Allah rescued him. No situation is beyond Allah’s mercy.', 'As-Saffat 37:139–148'],
+      ['Which prophet was told to build the Ark?', ['Ibrahim', 'Nuh', 'Hud', 'Salih'], 1, 'Nuh (peace be upon him) kept building and calling people to Allah for many years, even when he was mocked.', 'Hud 11:37–38'],
+      ['For which prophet did Allah make the fire cool and safe?', ['Ibrahim', 'Ismail', 'Yusuf', 'Isa'], 0, 'Ibrahim (peace be upon him) trusted Allah completely, and Allah said: “O fire, be coolness and safety.”', 'Al-Anbiya 21:69'],
+      ['Which prophet is remembered for his patience through illness and loss?', ['Dawud', 'Sulayman', 'Ayyub', 'Zakariya'], 2, 'Ayyub (peace be upon him) called on his Lord with patience, and Allah relieved his suffering and restored his family.', 'Al-Anbiya 21:83–84'],
+      ['Which prophet interpreted the king’s dream and was put in charge of Egypt’s storehouses?', ['Yaqub', 'Yusuf', 'Musa', 'Harun'], 1, 'Yusuf (peace be upon him) went from the well to prison to high office, without losing his trust or his good character.', 'Yusuf 12:47–55'],
+      ['Which prophet understood the speech of the ants?', ['Sulayman', 'Dawud', 'Idris', 'Yahya'], 0, 'Sulayman (peace be upon him) smiled at the ant’s words and thanked Allah for His favours.', 'An-Naml 27:18–19'],
+      ['Which two prophets raised the foundations of the Kaaba together?', ['Musa and Harun', 'Ibrahim and Ismail', 'Dawud and Sulayman', 'Zakariya and Yahya'], 1, 'Ibrahim and Ismail (peace be upon them) prayed as they built: “Our Lord, accept this from us.”', 'Al-Baqarah 2:127'],
+      ['Which prophet spoke as a baby in the cradle?', ['Yahya', 'Isa', 'Ismail', 'Yusuf'], 1, 'Isa (peace be upon him) spoke from the cradle to defend his mother Maryam.', 'Maryam 19:29–30']
+    ];
+    const seeds = LS.get('shura.garden', 0);
+    const qi = S.pqI || 0, qp = S.pqPick, qs = S.pqScore || 0;
+    const qfin = qi >= PQ.length;
+    const pqCur = PQ[Math.min(qi, PQ.length - 1)];
+    const answered = qp !== undefined && qp !== null;
+    const PAL = ['#E8A0A8', '#EDB766', '#B9A3E3', '#F2C1A0', '#9FC5E8', '#F4D06F'];
+    const pq = {
+      asking: !qfin, finished: qfin, num: 'Question ' + Math.min(qi + 1, PQ.length) + ' of ' + PQ.length, q: pqCur[0], answered,
+      opts: pqCur[1].map((o, i) => Object.assign({ t: o, on: qp === i ? 'true' : 'false', mark: answered && i === pqCur[2] ? '✓ ' : '', pick: () => { if (answered) return; const ok = i === pqCur[2]; if (ok) LS.set('shura.garden', seeds + 1); this.setState({ pqPick: i, pqScore: qs + (ok ? 1 : 0) }); } }, optLook(qp === i, answered && i === pqCur[2], answered && qp === i && i !== pqCur[2]))),
+      verdict: answered ? (qp === pqCur[2] ? 'Correct — a flower is planted.' : 'Not quite. The answer is ' + pqCur[1][pqCur[2]] + '.') : '', lesson: pqCur[3], ref: 'Qur’an · ' + pqCur[4],
+      fbBg: answered && qp === pqCur[2] ? 'rgba(111,154,107,.18)' : 'rgba(201,150,94,.16)',
+      next: () => this.setState({ pqI: qi + 1, pqPick: null }), nextLabel: qi + 1 >= PQ.length ? 'See my garden' : 'Next question',
+      summary: 'You answered ' + qs + ' of ' + PQ.length + ' correctly and planted ' + qs + (qs === 1 ? ' flower' : ' flowers') + ' this round. JazākAllāhu khayran for learning.',
+      again: () => this.setState({ pqI: 0, pqPick: null, pqScore: 0 }),
+      seedsLabel: seeds === 1 ? '1 flower in your garden' : seeds + ' flowers in your garden',
+      garden: Array.from({ length: Math.min(seeds, 40) }, (_, i) => ({ c: PAL[i % PAL.length], r: 4 + (i % 3) })),
+      emptyGarden: seeds === 0, gardenLabel: 'Your garden has ' + seeds + ' flowers', gardenBg: N ? 'rgba(111,154,107,.12)' : '#EEF3EA'
+    };
+    // goals
+    const dkey = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const now = new Date(), today = dkey(now);
+    const GL = LS.get('shura.goals', { list: ['Morning adhkār', 'A 10-minute walk', 'Read one page of Qur’an', 'Sleep before midnight'], done: {} });
+    const saveG = (g) => { LS.set('shura.goals', g); this.setState({ calmTick: (S.calmTick || 0) + 1 }); };
+    const last7 = Array.from({ length: 7 }, (_, i) => { const d = new Date(now); d.setDate(d.getDate() - (6 - i)); return d; });
+    const doneOn = (k) => GL.done[k] || [];
+    let streak = 0; for (let i = 0; i < 365; i++) { const d = new Date(now); d.setDate(d.getDate() - i); const k = dkey(d); if (doneOn(k).length) streak++; else if (i > 0 || doneOn(today).length) break; }
+    const tdone = doneOn(today);
+    const addGoal = () => { const v = (S.gtDraft || '').trim(); if (!v || GL.list.includes(v)) return; GL.list = GL.list.concat(v); LS.set('shura.goals', GL); this.setState({ gtDraft: '' }); };
+    const gt = {
+      today: now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }), doneCount: tdone.filter(x => GL.list.includes(x)).length + ' of ' + GL.list.length + ' done today',
+      streak: streak === 1 ? '1-day streak' : streak + '-day streak',
+      items: GL.list.map(g => { const on = tdone.includes(g); return { t: g, on: on ? 'true' : 'false', tick: on ? '✓' : '', bg: on ? '#6F9A6B' : 'transparent', ring: on ? '#6F9A6B' : t.line2, strike: on ? 'line-through' : 'none',
+        week: last7.map(d => ({ day: d.toDateString(), c: doneOn(dkey(d)).includes(g) ? '#6F9A6B' : t.chipBg })), weekLabel: 'Done on ' + last7.filter(d => doneOn(dkey(d)).includes(g)).length + ' of the last 7 days',
+        toggle: () => { const pqCur = doneOn(today); GL.done[today] = on ? pqCur.filter(x => x !== g) : pqCur.concat(g); saveG(GL); },
+        remove: () => { GL.list = GL.list.filter(x => x !== g); saveG(GL); } }; }),
+      draft: S.gtDraft || '', type: (e) => this.setState({ gtDraft: e && e.target ? e.target.value : '' }),
+      key: (e) => { if (e && e.key === 'Enter') { e.preventDefault(); addGoal(); } }, add: addGoal
+    };
+    const calmVals = { ct, fc, pq, gt, grow };
+    // ---- Signed-in user (demo store) ----
+    const userVals = { signedIn: !!U, notSignedIn: !U, userFirst: U ? (U.name || 'me').split(' ')[0] : '', signOut: () => { SHURA.signOut(); this.setState({ uTick: (S.uTick || 0) + 1 }); } };
+    // ---- Newsletter & social ----
+    const NLT = ['Reflections & verses', 'Wellbeing tips', 'Events & workshops', 'New therapists & services', 'For therapists'];
+    const nlTopics = NLT.map(x => { const on = (S.nlPick || []).includes(x); return { t: x, mark: on ? '✓ ' : '', on: on ? 'true' : 'false', bg: on ? t.ink : 'transparent', ink: on ? t.page2 : t.ink, border: on ? t.ink : t.line2, pick: () => this.setState({ nlPick: on ? S.nlPick.filter(y => y !== x) : (S.nlPick || []).concat(x) }) }; });
+    const nlOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((S.nlEmail || '').trim());
+    // Add each real profile link here when ready; an empty url shows "Coming soon".
+    const SOC = [
+      ['Instagram', '', '', '#C13584', 'M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM17.5 6.5v.01'],
+      ['Facebook', '', '', '#1877F2', 'M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3h2v9h3v-9h2.5l.5-3h-3V6.8c0-.5.3-.8.8-.8H15z'],
+      ['LinkedIn', '', '', '#0A66C2', 'M4 9h3.5v11H4zM5.75 4a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10 9h3.3v1.6c.5-.9 1.7-1.8 3.4-1.8 3.4 0 4.3 2 4.3 5V20h-3.5v-5.3c0-1.3-.2-2.6-1.8-2.6s-2.2 1.2-2.2 2.6V20H10z'],
+      ['YouTube', '', '', '#E1251B', 'M21.5 8.2a3 3 0 0 0-2.1-2.1C17.5 5.6 12 5.6 12 5.6s-5.5 0-7.4.5a3 3 0 0 0-2.1 2.1C2 10.1 2 12 2 12s0 1.9.5 3.8a3 3 0 0 0 2.1 2.1c1.9.5 7.4.5 7.4.5s5.5 0 7.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-3.8.5-3.8s0-1.9-.5-3.8zM10 15V9l5 3z'],
+      ['X', '', '', '#1F2522', 'M4 4l16 16M20 4L4 20'],
+      ['WhatsApp channel', '', '', '#25D366', 'M4 20l1.3-3.9A8 8 0 1 1 8 19zM9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8a4 4 0 0 1-2-2l.8-1-1-2z']
+    ];
+    const socials = SOC.map(([n, h, url, bg, icon]) => ({ n, h, url, bg, icon, live: !!url, soon: !url }));
+    const nlVals = {
+      nlForm: !S.nlSent, nlSent: !!S.nlSent, nlName: S.nlName || '', nlEmail: S.nlEmail || '', nlTopics, socials,
+      nlConsent: !!S.nlConsent, nlErr: S.nlErr || '', nlBad: S.nlErr ? 'true' : 'false',
+      nlThanksName: (S.nlName || '').trim() ? ', ' + S.nlName.trim() : '',
+      nlSetName: e => this.setState({ nlName: e && e.target ? e.target.value : '' }),
+      nlSetEmail: e => this.setState({ nlEmail: e && e.target ? e.target.value : '', nlErr: '' }),
+      nlToggleConsent: e => this.setState({ nlConsent: e && e.target ? !!e.target.checked : !S.nlConsent, nlErr: '' }),
+      nlSubmit: () => {
+        if (!nlOk) return this.setState({ nlErr: 'Please enter a valid email address, like name@example.com.' });
+        if (!S.nlConsent) return this.setState({ nlErr: 'Please tick the box to agree to receive the newsletter.' });
+        this.setState({ nlSent: true, nlErr: '' });
+      },
+      nlReset: () => this.setState({ nlSent: false, nlEmail: '', nlConsent: false })
+    };
+    const menuOpen = !!S.menu;
+    const DD = S.dd || null;
+    const ddMk = (k) => ({ cls: DD === k ? 'open' : (S.ddShut === k ? 'shut' : ''), exp: DD === k ? 'true' : 'false', toggle: () => this.setState({ dd: DD === k ? null : k, ddShut: null }) });
+    const V2P = (SHURA.hubPosts() || []).filter(p => p.status === 'Published' && p.type !== 'Verse');
+    const V2I = ['assets/img/hub-day.webp', 'assets/img/calm-day.webp', 'assets/img/signin-door.webp'];
+    this._v2m = this._v2m || {};
+    const posts = V2P.slice(0, 3).map((p, i) => { const im = (p.media || []).find(m => m.kind === 'image'); const u = im && typeof SHURA_MEDIA !== 'undefined' ? SHURA_MEDIA.cached(im.id) : ''; if (im && !u && !this._v2m[im.id]) { this._v2m[im.id] = 1; SHURA_MEDIA.load([im.id]).then(() => this.setState({ v2t: Date.now() })); } return { t: p.t, sum: p.sum, tag: p.type + (p.topic && p.topic !== 'General' ? ' · ' + p.topic : ''), img: u || V2I[i % 3], href: 'shura-hub.html' }; });
+    const V2F = [{ t: 'Breathe with dhikr', sum: 'A two-minute exercise that pairs each breath with the remembrance of Allah.', tag: 'Calm Corner', img: 'assets/img/calm-day.webp', href: 'calm-corner.html' }, { t: 'Verses for the heart', sum: 'Qur’anic verses on patience, hope and trust, each with a short reflection.', tag: 'Qur’anic verses', img: 'assets/img/hub-day.webp', href: 'shura-hub.html' }, { t: 'Your first step with Shura', sum: 'From sign-up to your free first session: what to expect, step by step.', tag: 'Getting started', img: 'assets/img/signin-door.webp', href: 'get-started.html' }];
+    while (posts.length < 3) posts.push(Object.assign({}, V2F[posts.length]));
+    { const pool = ['assets/img/hub-day.webp', 'assets/img/calm-day.webp', 'assets/img/signin-door.webp', 'assets/img/session-brother.webp']; const used = {}; posts.forEach(p => { if (!/^assets\//.test(p.img)) return; if (used[p.img]) p.img = pool.find(x => !used[x]) || p.img; used[p.img] = 1; }); }
+    const SVI = ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0', 'M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM16 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20a6 6 0 0 1 12 0M10 20a6 6 0 0 1 12 0', 'M3 11l9-7 9 7M5 10v10h14V10M12 17s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z', 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'];
+    const v2 = { ddSvc: ddMk('svc'), ddRes: ddMk('res'), ddKey: (e) => { if (!e) return; if (e.key === 'Escape') { const t = e.target && e.target.closest ? e.target.closest('.dd') : null; const k = DD || (t ? (t.querySelector('#dd-svc') ? 'svc' : 'res') : null); if (k) { this.setState({ dd: null, ddShut: k }); const btn = t && t.querySelector('button'); if (btn) btn.focus(); } } else if (S.ddShut) this.setState({ ddShut: null }); }, mOpen: !!S.menu, vidOff: !S.vidOn, posts, thCards: tlist, svCards: SV.map((x, i) => ({ t: x.t, d: x.d, icon: SVI[i % 4] })) };
+    return Object.assign(v2, nlVals, calmVals, userVals, { navCls: menuOpen ? 'mainnav open' : 'mainnav', menuExp: menuOpen ? 'true' : 'false', menuLabel: menuOpen ? 'Close' : 'Menu', menuIcon: menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 7h16M4 12h16M4 17h16', toggleMenu: () => this.setState({ menu: !S.menu }), t, img, isSukoon: N ? 'false' : 'true', isNoor: N ? 'true' : 'false', toSukoon: () => this.setSkin('light'), toNoor: () => this.setSkin('dark'), moods, reply, concerns, steps, approach, priceRange,
+      fchips, fpanel, tlist, tcount, tnone, anyFilter, clearFilters, svc, serviceTabs,
+      games, gameTitle, gBreathe: G === 'breathe', gPop: G === 'pop', gLantern: G === 'lantern', gSort: G === 'sort', gGround: G === 'ground', gTasbih: G === 'tasbih',
+      mBefore, mAfter, mNote, setBefore, setAfter, bScale, bText, bCount, bBtn, bToggle, bubbles, popNote, popReset,
+      lText, lWrite, lDone, lCant, lType, lRelease, lAgain, sText, sCant, sType, sMine, sAllah, mineList, allahList,
+      grActive, grDone, grNum: grCur[0], grPrompt: grCur[1], grDots, grTap, grReset, grLeft: grCur[0] - grN, tPhrase, tShown, tProgress, tTap, tReset, fq, setFq, matchOn, showAllT, need: S.need || '', setNeed: (e) => this.setState({ need: e && e.target ? e.target.value : '' }), needOn: !!(S.need || '').trim(), clearNeed: () => this.setState({ need: '' }), needNote, needCrisis: mapped.crisis, journeyImg: N ? 'assets/img/journey-dark.png' : 'assets/img/journey-light.png', vidOn: !!S.vidOn, playVid: () => this.setState({ vidOn: true }),
+      hubTabs, hubTopics, hubIsVerses, hubEmpty, hubHas, postsHas, postCards, hubWhat, hubCards, hubMore, hubLeft, hubShowMore, values, trust, faqs, partner, voiceDots });
+  }
+  setSkin(v) { this.setState({ skin: v }); try { localStorage.setItem('shura.skin', v); } catch (e) {} }
+  componentDidMount() { this._onStore = (e) => { if (e.key === 'shura.skin' && (e.newValue === 'light' || e.newValue === 'dark')) this.setState({ skin: e.newValue }); if (e.key === 'shura.admin.hub') this.setState({ hubTick: Date.now() }); }; try { window.addEventListener('storage', this._onStore); } catch (e) {} }
+  componentWillUnmount() { if (this._bt) clearInterval(this._bt); try { window.removeEventListener('storage', this._onStore); } catch (e) {} }
+}
+// sakina:start
+{ const __rv = Component.prototype.renderVals; Component.prototype.renderVals = function () { return Object.assign(__rv.call(this), sakinaVals(this)); }; }
+// sakina:end
+</script>
+</body>
+</html>
