@@ -10,20 +10,103 @@
 <meta property="og:title" content="Shura — Admin · Therapist onboarding">
 <meta property="og:description" content="Shura admin console.">
 <meta property="og:image" content="assets/img/video-cover.jpg">
-<meta name="theme-color" content="#1E2522">
+<meta name="theme-color" content="#1747A6">
 <link rel="icon" href="assets/img/icon.png">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Lora:wght@600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Nunito:wght@600;700;800;900&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap">
 <style>
 body{margin:0}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.45}
 </style>
-<style>:focus-visible{outline:3px solid #C98B2F!important;outline-offset:2px}.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
+<style>.demo-bar{position:sticky;top:0;z-index:50;background:#1747A6;color:#FFFFFF;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 <script src="assets/dc-lite.js" defer></script>
+<style>
+:root{--p:#1747A6;--p2:#3B67BF;--pk:#F291A3;--pk2:#F2BBC5;--pk3:#FBEAED;--ink:#191919;--mut:#555A66;--navy:#0F2A63;--grad:linear-gradient(45deg,#8BACEE,#F7D3DA);--soft:linear-gradient(120deg,#DCE6FB 0%,#EEE7F7 45%,#FBE3E8 100%)}
+*{box-sizing:border-box}
+body{margin:0;background:#FFFFFF;color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.hd img,.ft img{display:block}
+.sronly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--p);color:#FFF;padding:10px 16px;border-radius:30px}.skip:focus{left:12px}
+:focus-visible{outline:3px solid #F291A3!important;outline-offset:3px}
+.hd strong,.ft strong,.pbanner h1,.brand span,.btn,.nl,.eyebrow{font-family:Nunito,system-ui,sans-serif}
+.wrap{width:min(1240px,100% - 64px);margin:0 auto}
+.center{text-align:center}
+.eyebrow{margin:0 0 10px;font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p)}
+.eyebrow.dark{color:var(--navy)}
+.h2{margin:0;font-size:clamp(30px,3.4vw,48px);font-weight:900;line-height:1.12;letter-spacing:-.01em;color:var(--ink)}
+.body{margin:0;color:var(--mut);font-size:18px;line-height:1.7}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:30px;border:2px solid transparent;font-weight:800;font-size:16px;line-height:1.2;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(23,71,166,.18)}
+.btn.dark{background:#191919;color:#FFF}
+.btn.blue{background:var(--p);color:#FFF}
+.btn.blue:hover{background:#123a8a}
+.btn.ghost{border-color:var(--p);color:var(--p);background:#FFF}
+.btn.white{background:#FFF;color:var(--p)}
+.btn.line{border-color:#FFF;color:#FFF}
+.btn.sm{padding:10px 18px;font-size:15px}
+/* header */
+.hd{position:sticky;top:0;z-index:60;background:#FFF;box-shadow:0 1px 0 rgba(25,25,25,.08)}
+.hdrow{display:flex;align-items:center;justify-content:space-between;gap:20px;height:88px}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand span{font-size:22px;font-weight:900;letter-spacing:.16em;color:var(--p)}
+.nav{display:flex;align-items:center;gap:6px}
+.nl{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border:0;background:none;border-radius:20px;font-size:16px;font-weight:700;color:var(--ink)}
+.nl:hover,.nl.on{color:var(--p)}
+.nl.on{position:relative}.nl.on::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:var(--p)}
+.dd{position:relative}
+.ddm{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(6px);min-width:280px;padding:10px;border-radius:22px;background:#FFF;box-shadow:0 18px 50px rgba(15,42,99,.16);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.ddm::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.dd:hover .ddm,.dd:focus-within .ddm,.dd.open .ddm{opacity:1;visibility:visible;transform:translateX(-50%)}
+.dd.shut .ddm,.dd.shut:hover .ddm,.dd.shut:focus-within .ddm{opacity:0;visibility:hidden}
+.dd:hover .nl svg,.dd.open .nl svg{transform:rotate(180deg)}
+.nl svg{transition:transform .2s}
+.ddm a{display:flex;flex-direction:column;padding:10px 14px;border-radius:14px}
+.ddm a:hover,.ddm a:focus-visible{background:var(--pk3)}
+.ddm strong{font-size:15px;color:var(--ink)}
+.ddm span{font-size:14px;color:var(--mut)}
+.hdact{display:flex;align-items:center;gap:8px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(25,25,25,.15);background:#FFF;align-items:center;justify-content:center;color:var(--ink)}
+.mnav{display:flex;flex-direction:column;padding:8px 24px 22px;border-top:1px solid rgba(25,25,25,.08);max-height:calc(100vh - 88px);overflow:auto}
+.mnav a{padding:12px 4px;font-family:Nunito,sans-serif;font-weight:800;font-size:17px;border-bottom:1px solid rgba(25,25,25,.06)}
+.mnav a.sub{padding-left:18px;font-weight:600;font-size:16px;color:var(--mut)}
+.mnav .msign{padding:12px 4px;border:0;border-bottom:1px solid rgba(25,25,25,.06);background:none;text-align:left;font-family:Nunito,sans-serif;font-weight:800;font-size:17px;color:#8A2E45}
+.mnav .mh{padding:14px 4px 4px;font-family:Nunito,sans-serif;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--p)}
+.mnav .btn{margin-top:16px;justify-content:center;border-bottom:0}
+@media (max-width:1100px){.nav{display:none}.burger{display:inline-flex}.hdact .login{display:none}}
+@media (max-width:520px){.hdact .btn.dark{display:none}.hdrow{height:72px}}
+footer.ft{display:block;padding:64px 0 0;background:var(--pk3);color:#33384A}
+.ftgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px}
+@media (max-width:900px){.ftgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.ftgrid{grid-template-columns:1fr}}
+footer.ft h2{margin:0 0 12px;font-family:Nunito,sans-serif;font-weight:900;font-size:18px;color:var(--ink)}
+footer.ft .ftgrid>div{display:flex;flex-direction:column;gap:8px}
+footer.ft a:hover{color:var(--p)}
+footer.ft .small{font-size:15px;color:var(--mut)}
+.ftb p{margin:6px 0 0;max-width:360px}
+.ftbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:48px;padding:22px 0 28px;border-top:1px solid rgba(25,25,25,.1);font-size:15px;color:var(--mut)}
+
+#dc-root [style*="font-family: Inter"]{font-family:"Source Sans 3",system-ui,sans-serif!important}
+#dc-root [style*="font-family: Lora"]{font-family:Nunito,system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.005em}
+#dc-root h1,#dc-root h2,#dc-root h3{font-family:Nunito,system-ui,sans-serif}
+.mdet{display:none}.mdet summary{list-style:none}.mdet summary::-webkit-details-marker{display:none}
+.mdet[open] .mnav{position:absolute;left:0;right:0;top:100%;background:#FFF;box-shadow:0 20px 40px rgba(15,42,99,.15)}
+@media (max-width:1100px){.mdet{display:block}}
+.pbanner{position:relative;overflow:hidden;background:linear-gradient(120deg,#DCE6FB 0%,#EEE7F7 45%,#FBE3E8 100%);padding:clamp(40px,6vw,76px) 0 clamp(36px,5vw,64px);text-align:center}
+.pbanner .curves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pbanner .wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
+.pbanner h1{margin:0;font-family:Nunito,system-ui,sans-serif!important;font-size:clamp(34px,4.4vw,60px)!important;font-weight:900!important;line-height:1.08;letter-spacing:-.015em;color:#191919!important;max-width:900px}
+.crumbs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:0;padding:8px 18px;border-radius:30px;background:rgba(255,255,255,.75);font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:15px;color:#555A66;list-style:none}
+.crumbs a{color:#1747A6}.crumbs li+li::before{content:"›";margin-right:8px;color:#8A8FA0}
+.crumbs [aria-current]{color:#191919}
+.dd.here>.nl{color:var(--p)}
+.bnote{margin:0;padding:6px 14px;border-radius:20px;background:#FDE7EC;color:#7A2238;font-size:14px;font-weight:700}
+</style>
 </head>
 <body>
 <div class="demo-bar" role="note">Preview · everything works in your browser, but no real accounts, payments or video calls are created</div>
@@ -31,37 +114,37 @@ button:disabled{cursor:not-allowed;opacity:.45}
 <template id="dc">
 
 <sc-if value="{{locked}}" hint-placeholder-val="{{ false }}">
-<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; background: #1E2522; font-family: Inter, system-ui, sans-serif">
-  <section role="alert" style="width: 440px; max-width: 100%; padding: 30px; border-radius: 24px; background: #F4EFE8; color: #1F2522; display: flex; flex-direction: column; gap: 14px">
-    <span style="font-size: 13px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #9A7134">Staff only</span>
+<div style="min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 40px 20px; background: #1747A6; font-family: Inter, system-ui, sans-serif">
+  <section role="alert" style="width: 440px; max-width: 100%; padding: 30px; border-radius: 24px; background: #F6F8FE; color: #191919; display: flex; flex-direction: column; gap: 14px">
+    <span style="font-size: 13px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #1747A6">Staff only</span>
     <h1 style="margin: 0; font-family: Lora, serif; font-size: 28px">{{lockTitle}}</h1>
-    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #3E4642">{{lockText}}</p>
-    <div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="{{lockHref}}" style="padding: 13px 20px; border-radius: 14px; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">{{lockCta}}</a><a href="index.html" style="padding: 13px 20px; border-radius: 14px; border: 1px solid #D3C9B8; color: #1F2522; font-size: 15px; font-weight: 600; text-decoration: none">Shura website</a></div>
+    <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #33384A">{{lockText}}</p>
+    <div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="{{lockHref}}" style="padding: 13px 20px; border-radius: 14px; background: #1747A6; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">{{lockCta}}</a><a href="index.html" style="padding: 13px 20px; border-radius: 14px; border: 1px solid #C9D5F0; color: #191919; font-size: 15px; font-weight: 600; text-decoration: none">Shura website</a></div>
   </section>
 </div>
 </sc-if>
 <sc-if value="{{unlocked}}" hint-placeholder-val="{{ true }}">
-<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4EFE8">
-<div style="flex: 1 0 auto; background: #F4EFE8; color: #1F2522; font-family: Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap">
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F6F8FE">
+<div style="flex: 1 0 auto; background: #F6F8FE; color: #191919; font-family: Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap">
 
-  <aside style="flex: 1 1 240px; max-width: 260px; background: #1E2522; color: #E9E2D6; padding: 24px 18px; display: flex; flex-direction: column; gap: 22px">
+  <aside style="flex: 1 1 240px; max-width: 260px; background: #1747A6; color: #EEF2FB; padding: 24px 18px; display: flex; flex-direction: column; gap: 22px">
     <div style="display: flex; align-items: center; gap: 10px">
-      <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="Shura" width="52" height="35" style="display: block; width: 52px; height: 35px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 11px; font-weight: 600; letter-spacing: 4px; padding-left: 4px; color: #E9E2D6">SHURA</span></span>
-      <span style="font-size: 14px; font-weight: 700; letter-spacing: .5px; color: #EDB766">Admin</span>
+      <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="Shura" width="52" height="35" style="display: block; width: 52px; height: 35px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 11px; font-weight: 600; letter-spacing: 4px; padding-left: 4px; color: #EEF2FB">SHURA</span></span>
+      <span style="font-size: 14px; font-weight: 700; letter-spacing: .5px; color: #FFD0DA">Admin</span>
     </div>
     <nav aria-label="Admin" style="display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 500">
       <sc-for list="{{nav}}" as="n" hint-placeholder-count="8">
         <button type="button" onClick="{{n.go}}" aria-current="{{n.cur}}" style="text-align: left; cursor: pointer; border: 0; font: inherit; padding: 10px 12px; border-radius: 12px; display: flex; justify-content: space-between; background: {{n.bg}}; color: {{n.ink}}">{{n.t}}<span style="font-size: 12px; opacity: .85">{{n.badge}}</span></button>
       </sc-for>
-      <sc-if value="{{canSettings}}" hint-placeholder-val="{{ true }}"><a href="admin-team.html" style="padding: 10px 12px; border-radius: 12px; color: #E9E2D6">Settings &amp; team →</a></sc-if>
+      <sc-if value="{{canSettings}}" hint-placeholder-val="{{ true }}"><a href="admin-team.html" style="padding: 10px 12px; border-radius: 12px; color: #EEF2FB">Settings &amp; team →</a></sc-if>
     </nav>
     <div style="display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,.12)">
-      <span style="font-size: 12px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: #9FA79F">Signed in as</span>
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: .5px; text-transform: uppercase; color: #DCE4F6">Signed in as</span>
       <span style="font-size: 14px"><strong>{{staffName}}</strong><br><span style="opacity: .75; font-size: 13px">{{staffTitle}}</span></span>
-      <button type="button" onClick="{{staffOut}}" style="align-self: flex-start; cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: #E9E2D6; font-size: 12px; font-weight: 600">Sign out</button>
+      <button type="button" onClick="{{staffOut}}" style="align-self: flex-start; cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25); background: transparent; color: #EEF2FB; font-size: 12px; font-weight: 600">Sign out</button>
     </div>
-    <div style="margin-top: auto; padding: 14px; border-radius: 14px; background: rgba(255,255,255,.06); font-size: 12px; line-height: 1.55; color: #C9C2B5">
-      <strong style="color: #EDB766">Hidden admin area</strong><br>Not linked from the site, blocked from search engines, and allowed only for admin accounts with two-step sign-in.
+    <div style="margin-top: auto; padding: 14px; border-radius: 14px; background: rgba(255,255,255,.06); font-size: 12px; line-height: 1.55; color: #DCE4F6">
+      <strong style="color: #FFD0DA">Hidden admin area</strong><br>Not linked from the site, blocked from search engines, and allowed only for admin accounts with two-step sign-in.
     </div>
   </aside>
 
@@ -69,16 +152,16 @@ button:disabled{cursor:not-allowed;opacity:.45}
     <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center">
       <div style="display: flex; flex-direction: column; gap: 4px">
         <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">{{title}}</h1>
-        <span style="font-size: 14px; color: #5F6662">{{sub}}</span>
+        <span style="font-size: 14px; color: #555A66">{{sub}}</span>
       </div>
       <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
-        <span style="padding: 7px 12px; border-radius: 999px; background: #DCE8DF; color: #2F5D50; font-size: 12px; font-weight: 600">2-step sign-in verified · {{me}}</span>
+        <span style="padding: 7px 12px; border-radius: 999px; background: #E6ECFA; color: #1747A6; font-size: 12px; font-weight: 600">2-step sign-in verified · {{me}}</span>
         <sc-if value="{{is.onb}}" hint-placeholder-val="{{ true }}">
-          <a href="{{csv}}" download="shura-applicants.csv" onClick="{{logCsv}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 14px; font-weight: 600; text-decoration: none">Export CSV</a>
-          <button type="button" onClick="{{openInvite}}" style="cursor: pointer; padding: 10px 16px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 14px; font-weight: 600">Invite therapist</button>
+          <a href="{{csv}}" download="shura-applicants.csv" onClick="{{logCsv}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 14px; font-weight: 600; text-decoration: none">Export CSV</a>
+          <button type="button" onClick="{{openInvite}}" style="cursor: pointer; padding: 10px 16px; border-radius: 999px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 14px; font-weight: 600">Invite therapist</button>
         </sc-if>
-        <sc-if value="{{is.log}}" hint-placeholder-val="{{ false }}"><a href="{{logCsvUrl}}" download="shura-audit-log.csv" style="padding: 10px 16px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 14px; font-weight: 600; text-decoration: none">Export audit log</a></sc-if>
-        <button type="button" onClick="{{resetDemo}}" style="cursor: pointer; padding: 10px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: transparent; color: #5F6662; font-size: 13px; font-weight: 600">Reset demo data</button>
+        <sc-if value="{{is.log}}" hint-placeholder-val="{{ false }}"><a href="{{logCsvUrl}}" download="shura-audit-log.csv" style="padding: 10px 16px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 14px; font-weight: 600; text-decoration: none">Export audit log</a></sc-if>
+        <button type="button" onClick="{{resetDemo}}" style="cursor: pointer; padding: 10px 14px; border-radius: 999px; border: 1px solid #C9D5F0; background: transparent; color: #555A66; font-size: 13px; font-weight: 600">Reset demo data</button>
       </div>
     </div>
     <sc-if value="{{flash}}" hint-placeholder-val="{{ false }}"><div role="status" style="padding: 12px 16px; border-radius: 14px; background: {{flashBg}}; font-size: 14px; font-weight: 500">{{flash}}</div></sc-if>
@@ -90,79 +173,79 @@ button:disabled{cursor:not-allowed;opacity:.45}
         <section style="padding: 14px; border-radius: 20px; background: {{s.bg}}; display: flex; flex-direction: column; gap: 10px">
           <div style="display: flex; justify-content: space-between; align-items: center"><strong style="font-size: 14px">{{s.t}}</strong><span style="min-width: 24px; padding: 2px 8px; border-radius: 999px; background: #FFFFFF; font-size: 12px; font-weight: 700; text-align: center">{{s.count}}</span></div>
           <sc-for list="{{s.items}}" as="a" hint-placeholder-count="2">
-            <button type="button" onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="cursor: pointer; text-align: left; padding: 12px; border-radius: 14px; border: 2px solid {{a.ring}}; background: #FFFFFF; display: flex; flex-direction: column; gap: 4px; color: #1F2522; font: inherit">
+            <button type="button" onClick="{{a.pick}}" aria-pressed="{{a.on}}" style="cursor: pointer; text-align: left; padding: 12px; border-radius: 14px; border: 2px solid {{a.ring}}; background: #FFFFFF; display: flex; flex-direction: column; gap: 4px; color: #191919; font: inherit">
               <strong style="font-size: 14px">{{a.name}}</strong>
-              <span style="font-size: 12px; color: #5F6662">{{a.id}} · {{a.type}}</span>
+              <span style="font-size: 12px; color: #555A66">{{a.id}} · {{a.type}}</span>
               <span style="font-size: 12px; color: {{a.noteInk}}">{{a.days}}</span>
             </button>
           </sc-for>
         </section>
       </sc-for>
     </div>
-    <sc-if value="{{hasDeclined}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #5F6662">Declined: {{declinedList}}</span></sc-if>
+    <sc-if value="{{hasDeclined}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #555A66">Declined: {{declinedList}}</span></sc-if>
 
     <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
-      <section style="flex: 2 1 520px; min-width: 0; padding: 26px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(40,30,10,.04), 0 10px 28px rgba(40,30,10,.07); display: flex; flex-direction: column; gap: 18px">
+      <section style="flex: 2 1 520px; min-width: 0; padding: 26px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15,42,99,.04), 0 10px 28px rgba(15,42,99,.07); display: flex; flex-direction: column; gap: 18px">
         <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-start">
           <div style="display: flex; flex-direction: column; gap: 4px">
             <h2 style="margin: 0; font-size: 22px; font-weight: 700">{{sel.name}}</h2>
-            <span style="font-size: 14px; color: #5F6662">{{sel.id}} · applied {{sel.applied}} · stage: {{sel.stage}}</span>
+            <span style="font-size: 14px; color: #555A66">{{sel.id}} · applied {{sel.applied}} · stage: {{sel.stage}}</span>
           </div>
           <span style="padding: 6px 12px; border-radius: 999px; background: {{sel.stageBg}}; font-size: 12px; font-weight: 700">{{sel.progress}} checks done</span>
         </div>
         <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 20px; font-size: 14px">
           <sc-for list="{{sel.facts}}" as="f" hint-placeholder-count="8">
-            <div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-size: 12px; font-weight: 600; color: #5F6662">{{f.k}}</dt><dd style="margin: 0; font-weight: 500">{{f.v}}</dd></div>
+            <div style="display: flex; flex-direction: column; gap: 2px"><dt style="font-size: 12px; font-weight: 600; color: #555A66">{{f.k}}</dt><dd style="margin: 0; font-weight: 500">{{f.v}}</dd></div>
           </sc-for>
         </dl>
         <sc-if value="{{sel.feeWarn}}" hint-placeholder-val="{{ false }}">
-          <div style="padding: 12px 14px; border-radius: 12px; background: #F7DECF; font-size: 13px; color: #7A3A28; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">Proposed fee is outside the published range (₹800 – ₹2,000). Agree a fee before approving.<button type="button" onClick="{{sel.fixFee}}" style="cursor: pointer; padding: 6px 12px; border-radius: 999px; border: 1px solid #C9765E; background: #FFFFFF; font-size: 12px; font-weight: 600">Set agreed fee to ₹2,000</button></div>
+          <div style="padding: 12px 14px; border-radius: 12px; background: #FDE7EC; font-size: 13px; color: #7A3A28; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">Proposed fee is outside the published range (₹800 – ₹2,000). Agree a fee before approving.<button type="button" onClick="{{sel.fixFee}}" style="cursor: pointer; padding: 6px 12px; border-radius: 999px; border: 1px solid #C9765E; background: #FFFFFF; font-size: 12px; font-weight: 600">Set agreed fee to ₹2,000</button></div>
         </sc-if>
         <div style="display: flex; flex-direction: column; gap: 8px">
           <strong style="font-size: 15px">Documents</strong>
           <sc-for list="{{sel.docs}}" as="d" hint-placeholder-count="4">
-            <div style="padding: 11px 14px; border-radius: 12px; background: #FAF7F2; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; font-size: 14px">
+            <div style="padding: 11px 14px; border-radius: 12px; background: #F6F8FE; display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; font-size: 14px">
               <span>{{d.t}}</span>
-              <span style="display: flex; gap: 10px; align-items: center"><span style="padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{d.bg}}">{{d.s}}</span><button type="button" onClick="{{d.view}}" style="cursor: pointer; border: 0; background: transparent; padding: 8px 4px; min-height: 32px; font-size: 13px; font-weight: 600; color: #2F5D50">{{d.link}}</button></span>
+              <span style="display: flex; gap: 10px; align-items: center"><span style="padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{d.bg}}">{{d.s}}</span><button type="button" onClick="{{d.view}}" style="cursor: pointer; border: 0; background: transparent; padding: 8px 4px; min-height: 32px; font-size: 13px; font-weight: 600; color: #1747A6">{{d.link}}</button></span>
             </div>
           </sc-for>
-          <span style="font-size: 12px; color: #5F6662">Files open through short-lived links with a watermark of your name. Identity numbers are never stored: only the result of the identity check is kept.</span>
+          <span style="font-size: 12px; color: #555A66">Files open through short-lived links with a watermark of your name. Identity numbers are never stored: only the result of the identity check is kept.</span>
         </div>
         <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px">
           <legend style="font-size: 15px; font-weight: 700; margin-bottom: 8px">Verification checklist</legend>
           <sc-for list="{{sel.checks}}" as="c" hint-placeholder-count="8">
             <label style="padding: 10px 12px; border-radius: 12px; background: {{c.bg}}; display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 1.45; cursor: pointer">
-              <input type="checkbox" checked="{{c.done}}" onChange="{{c.toggle}}" disabled="{{sel.locked}}" style="margin-top: 2px; width: 18px; height: 18px; accent-color: #2F5D50">
-              <span><strong>{{c.t}}</strong><br><span style="color: #5F6662">{{c.d}}</span></span>
+              <input type="checkbox" checked="{{c.done}}" onChange="{{c.toggle}}" disabled="{{sel.locked}}" style="margin-top: 2px; width: 18px; height: 18px; accent-color: #1747A6">
+              <span><strong>{{c.t}}</strong><br><span style="color: #555A66">{{c.d}}</span></span>
             </label>
           </sc-for>
         </fieldset>
-        <label for="note" style="font-size: 13px; font-weight: 600; color: #5F6662">Reviewer note (saved to the audit log)</label>
-        <textarea id="note" rows="2" value="{{note}}" onInput="{{setNote}}" placeholder="e.g. Interview held on video; strong CBT background." style="padding: 12px 14px; border-radius: 12px; border: 1px solid #D3C9B8; background: #FAF7F2; font: inherit; font-size: 14px; resize: vertical"></textarea>
+        <label for="note" style="font-size: 13px; font-weight: 600; color: #555A66">Reviewer note (saved to the audit log)</label>
+        <textarea id="note" rows="2" value="{{note}}" onInput="{{setNote}}" placeholder="e.g. Interview held on video; strong CBT background." style="padding: 12px 14px; border-radius: 12px; border: 1px solid #C9D5F0; background: #F6F8FE; font: inherit; font-size: 14px; resize: vertical"></textarea>
         <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
-          <sc-if value="{{sel.canAdvance}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{sel.advance}}" style="cursor: pointer; padding: 12px 20px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 14px; font-weight: 600">{{sel.advanceLabel}}</button></sc-if>
-          <button type="button" disabled="{{cantApprove}}" onClick="{{approve}}" style="cursor: pointer; padding: 12px 20px; border-radius: 999px; border: 0; background: #2F5D50; color: #FFFFFF; font-size: 14px; font-weight: 600; opacity: {{approveOpacity}}">{{approveLabel}}</button>
-          <button type="button" onClick="{{requestChanges}}" disabled="{{sel.locked}}" style="cursor: pointer; padding: 12px 18px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 14px; font-weight: 600">Request changes</button>
+          <sc-if value="{{sel.canAdvance}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{sel.advance}}" style="cursor: pointer; padding: 12px 20px; border-radius: 999px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 14px; font-weight: 600">{{sel.advanceLabel}}</button></sc-if>
+          <button type="button" disabled="{{cantApprove}}" onClick="{{approve}}" style="cursor: pointer; padding: 12px 20px; border-radius: 999px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 14px; font-weight: 600; opacity: {{approveOpacity}}">{{approveLabel}}</button>
+          <button type="button" onClick="{{requestChanges}}" disabled="{{sel.locked}}" style="cursor: pointer; padding: 12px 18px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 14px; font-weight: 600">Request changes</button>
           <button type="button" onClick="{{decline}}" disabled="{{sel.locked}}" style="cursor: pointer; padding: 12px 18px; border-radius: 999px; border: 1px solid #E8B4A6; background: #FFFFFF; color: #9B3B2A; font-size: 14px; font-weight: 600">Decline with reason</button>
         </div>
-        <span style="font-size: 13px; color: #5F6662">{{approveHint}}</span>
+        <span style="font-size: 13px; color: #555A66">{{approveHint}}</span>
       </section>
       <aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-        <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(40,30,10,.04), 0 10px 28px rgba(40,30,10,.07); display: flex; flex-direction: column; gap: 12px">
+        <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15,42,99,.04), 0 10px 28px rgba(15,42,99,.07); display: flex; flex-direction: column; gap: 12px">
           <strong style="font-size: 15px">Profile preview</strong>
-          <div style="display: flex; gap: 14px; align-items: center"><img src="{{sel.img}}" alt="{{sel.alt}}" width="88" height="88" style="width: 88px; height: 88px; border-radius: 18px; object-fit: cover; background: #EFE8DC"><span style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><label style="cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 13px; font-weight: 600">{{sel.upLabel}}<input type="file" accept="image/jpeg,image/png,image/webp" onChange="{{sel.upload}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label><sc-if value="{{sel.hasPhoto}}" hint-placeholder-val="{{ false }}"><span style="display: flex; gap: 12px"><button type="button" onClick="{{sel.adjust}}" style="cursor: pointer; padding: 0; border: 0; background: transparent; color: #2F5D50; font-size: 12px; font-weight: 600">Adjust crop</button><button type="button" onClick="{{sel.removePhoto}}" style="cursor: pointer; padding: 0; border: 0; background: transparent; color: #9B3B2A; font-size: 12px; font-weight: 600">Remove photo</button></span></sc-if><span style="font-size: 11px; color: #5F6662">JPG, PNG or WebP · you crop it before saving</span></span></div>
-          <div style="padding: 16px; border-radius: 18px; background: #DCE8DF; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; gap: 14px; align-items: center"><img src="{{sel.img}}" alt="{{sel.alt}}" width="88" height="88" style="width: 88px; height: 88px; border-radius: 18px; object-fit: cover; background: #EEF2FB"><span style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><label style="cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 13px; font-weight: 600">{{sel.upLabel}}<input type="file" accept="image/jpeg,image/png,image/webp" onChange="{{sel.upload}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label><sc-if value="{{sel.hasPhoto}}" hint-placeholder-val="{{ false }}"><span style="display: flex; gap: 12px"><button type="button" onClick="{{sel.adjust}}" style="cursor: pointer; padding: 0; border: 0; background: transparent; color: #1747A6; font-size: 12px; font-weight: 600">Adjust crop</button><button type="button" onClick="{{sel.removePhoto}}" style="cursor: pointer; padding: 0; border: 0; background: transparent; color: #9B3B2A; font-size: 12px; font-weight: 600">Remove photo</button></span></sc-if><span style="font-size: 11px; color: #555A66">JPG, PNG or WebP · you crop it before saving</span></span></div>
+          <div style="padding: 16px; border-radius: 18px; background: #E6ECFA; display: flex; flex-direction: column; gap: 6px">
             <strong style="font-size: 16px">{{sel.name}}</strong>
-            <span style="font-size: 13px; color: #3E4642">{{sel.headline}}</span>
-            <span style="font-size: 13px; color: #3E4642">{{sel.tags}}</span>
+            <span style="font-size: 13px; color: #33384A">{{sel.headline}}</span>
+            <span style="font-size: 13px; color: #33384A">{{sel.tags}}</span>
           </div>
-          <span style="font-size: 12px; color: #5F6662">{{sel.approvals}}</span>
-          <span style="font-size: 11px; color: #5F6662">Use a clear, recent photo with the therapist’s written permission. It appears on the public profile once they’re live.</span>
+          <span style="font-size: 12px; color: #555A66">{{sel.approvals}}</span>
+          <span style="font-size: 11px; color: #555A66">Use a clear, recent photo with the therapist’s written permission. It appears on the public profile once they’re live.</span>
         </section>
-        <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(40,30,10,.04), 0 10px 28px rgba(40,30,10,.07); display: flex; flex-direction: column; gap: 12px">
-          <div style="display: flex; justify-content: space-between; align-items: center"><strong style="font-size: 15px">Activity on {{sel.id}}</strong><span style="font-size: 11px; font-weight: 600; color: #2F5D50">Tamper-evident</span></div>
+        <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15,42,99,.04), 0 10px 28px rgba(15,42,99,.07); display: flex; flex-direction: column; gap: 12px">
+          <div style="display: flex; justify-content: space-between; align-items: center"><strong style="font-size: 15px">Activity on {{sel.id}}</strong><span style="font-size: 11px; font-weight: 600; color: #1747A6">Tamper-evident</span></div>
           <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
-            <sc-for list="{{selLog}}" as="l" hint-placeholder-count="4"><li style="padding-left: 14px; border-left: 2px solid #D3C9B8; display: flex; flex-direction: column; gap: 2px; font-size: 13px"><strong>{{l.a}}</strong><span style="color: #5F6662">{{l.w}}</span></li></sc-for>
+            <sc-for list="{{selLog}}" as="l" hint-placeholder-count="4"><li style="padding-left: 14px; border-left: 2px solid #C9D5F0; display: flex; flex-direction: column; gap: 2px; font-size: 13px"><strong>{{l.a}}</strong><span style="color: #555A66">{{l.w}}</span></li></sc-for>
           </ol>
         </section>
       </aside>
@@ -173,42 +256,42 @@ button:disabled{cursor:not-allowed;opacity:.45}
     <sc-if value="{{is.ther}}" hint-placeholder-val="{{ false }}">
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px">
         <sc-for list="{{ther}}" as="t" hint-placeholder-count="3"><section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
-          <div style="display: flex; gap: 14px; align-items: center"><img src="{{t.img}}" alt="{{t.alt}}" width="88" height="88" style="width: 88px; height: 88px; border-radius: 18px; object-fit: cover; background: #EFE8DC"><span style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><label style="cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 13px; font-weight: 600">{{t.upLabel}}<input type="file" accept="image/jpeg,image/png,image/webp" onChange="{{t.upload}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label><sc-if value="{{t.hasPhoto}}" hint-placeholder-val="{{ false }}"><span style="display: flex; gap: 12px"><button type="button" onClick="{{t.adjust}}" style="cursor: pointer; padding: 0; border: 0; background: transparent; color: #2F5D50; font-size: 12px; font-weight: 600">Adjust crop</button><button type="button" onClick="{{t.removePhoto}}" style="cursor: pointer; padding: 0; border: 0; background: transparent; color: #9B3B2A; font-size: 12px; font-weight: 600">Remove photo</button></span></sc-if><span style="font-size: 11px; color: #5F6662">JPG, PNG or WebP · you crop it before saving</span></span></div>
+          <div style="display: flex; gap: 14px; align-items: center"><img src="{{t.img}}" alt="{{t.alt}}" width="88" height="88" style="width: 88px; height: 88px; border-radius: 18px; object-fit: cover; background: #EEF2FB"><span style="display: flex; flex-direction: column; gap: 6px; align-items: flex-start"><label style="cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 13px; font-weight: 600">{{t.upLabel}}<input type="file" accept="image/jpeg,image/png,image/webp" onChange="{{t.upload}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label><sc-if value="{{t.hasPhoto}}" hint-placeholder-val="{{ false }}"><span style="display: flex; gap: 12px"><button type="button" onClick="{{t.adjust}}" style="cursor: pointer; padding: 0; border: 0; background: transparent; color: #1747A6; font-size: 12px; font-weight: 600">Adjust crop</button><button type="button" onClick="{{t.removePhoto}}" style="cursor: pointer; padding: 0; border: 0; background: transparent; color: #9B3B2A; font-size: 12px; font-weight: 600">Remove photo</button></span></sc-if><span style="font-size: 11px; color: #555A66">JPG, PNG or WebP · you crop it before saving</span></span></div>
           <div style="display: flex; justify-content: space-between; gap: 10px; align-items: center"><strong style="font-size: 18px">{{t.name}}</strong><span style="padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: {{t.bg}}">{{t.status}}</span></div>
-          <span style="font-size: 14px; color: #5F6662">{{t.line}}</span>
-          <span style="font-size: 13px; color: #3E4642">{{t.meta}}</span>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" onClick="{{t.toggle}}" style="cursor: pointer; padding: 9px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 13px; font-weight: 600">{{t.toggleLabel}}</button><a href="therapists.html" style="padding: 9px 14px; border-radius: 999px; border: 1px solid #D3C9B8; color: #1F2522; font-size: 13px; font-weight: 600; text-decoration: none">View on site</a></div>
+          <span style="font-size: 14px; color: #555A66">{{t.line}}</span>
+          <span style="font-size: 13px; color: #33384A">{{t.meta}}</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap"><button type="button" onClick="{{t.toggle}}" style="cursor: pointer; padding: 9px 14px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 13px; font-weight: 600">{{t.toggleLabel}}</button><a href="therapists.html" style="padding: 9px 14px; border-radius: 999px; border: 1px solid #C9D5F0; color: #191919; font-size: 13px; font-weight: 600; text-decoration: none">View on site</a></div>
         </section></sc-for>
       </div>
-      <span style="font-size: 13px; color: #5F6662">Photos appear on the public Therapists page and the booking screen straight away. Upload only with the therapist’s written permission. Paused therapists are hidden from the public Therapists page and can’t take new bookings. Existing sessions stay booked.</span>
+      <span style="font-size: 13px; color: #555A66">Photos appear on the public Therapists page and the booking screen straight away. Upload only with the therapist’s written permission. Paused therapists are hidden from the public Therapists page and can’t take new bookings. Existing sessions stay booked.</span>
     </sc-if>
 
     <!-- BOOKINGS -->
     <sc-if value="{{is.book}}" hint-placeholder-val="{{ false }}">
       <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
         <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{bookTabs}}" as="b" hint-placeholder-count="3"><button type="button" onClick="{{b.pick}}" aria-pressed="{{b.on}}" style="cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid {{b.ring}}; background: {{b.bg}}; color: {{b.ink}}; font-size: 13px; font-weight: 600">{{b.t}}</button></sc-for></div>
-        <sc-if value="{{noBookings}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #5F6662">No bookings here yet. Book a session from the client side of the demo and it will appear here.</span></sc-if>
-        <sc-for list="{{bookings}}" as="b" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr .9fr auto; gap: 10px; align-items: center; padding: 12px 10px; border-top: 1px solid #EFE8DC; font-size: 14px">
-          <span><strong>{{b.when}}</strong><span style="display: block; font-size: 12px; color: #5F6662">{{b.id}}</span></span>
+        <sc-if value="{{noBookings}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #555A66">No bookings here yet. Book a session from the client side of the demo and it will appear here.</span></sc-if>
+        <sc-for list="{{bookings}}" as="b" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 1.3fr 1fr 1fr .9fr auto; gap: 10px; align-items: center; padding: 12px 10px; border-top: 1px solid #EEF2FB; font-size: 14px">
+          <span><strong>{{b.when}}</strong><span style="display: block; font-size: 12px; color: #555A66">{{b.id}}</span></span>
           <span>{{b.client}}</span><span>{{b.tname}}</span>
-          <span><span style="padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{b.bg}}">{{b.status}}</span><span style="display: block; font-size: 12px; color: #5F6662; margin-top: 4px">{{b.amount}}</span></span>
+          <span><span style="padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{b.bg}}">{{b.status}}</span><span style="display: block; font-size: 12px; color: #555A66; margin-top: 4px">{{b.amount}}</span></span>
           <sc-if value="{{b.canCancel}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{b.cancel}}" style="cursor: pointer; padding: 8px 12px; border-radius: 999px; border: 1px solid #E8B4A6; background: #FFFFFF; color: #9B3B2A; font-size: 12px; font-weight: 600">Cancel &amp; refund</button></sc-if>
         </div></sc-for>
       </section>
-      <span style="font-size: 13px; color: #5F6662">When Shura or the therapist cancels, the client always gets a full refund and a free rebooking. Admins can see who booked and when, never what is said in sessions.</span>
+      <span style="font-size: 13px; color: #555A66">When Shura or the therapist cancels, the client always gets a full refund and a free rebooking. Admins can see who booked and when, never what is said in sessions.</span>
     </sc-if>
 
     <!-- PAYMENTS -->
     <sc-if value="{{is.pay}}" hint-placeholder-val="{{ false }}">
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px">
-        <sc-for list="{{payTiles}}" as="p" hint-placeholder-count="4"><div style="padding: 18px; border-radius: 20px; background: {{p.bg}}; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600; color: #5F6662">{{p.k}}</span><strong style="font-size: 24px">{{p.v}}</strong><span style="font-size: 12px; color: #5F6662">{{p.n}}</span></div></sc-for>
+        <sc-for list="{{payTiles}}" as="p" hint-placeholder-count="4"><div style="padding: 18px; border-radius: 20px; background: {{p.bg}}; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; font-weight: 600; color: #555A66">{{p.k}}</span><strong style="font-size: 24px">{{p.v}}</strong><span style="font-size: 12px; color: #555A66">{{p.n}}</span></div></sc-for>
       </div>
       <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
         <strong style="font-size: 17px">Refunds</strong>
-        <sc-if value="{{noRefunds}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #5F6662">No refunds yet.</span></sc-if>
-        <sc-for list="{{refunds}}" as="r" hint-placeholder-count="2"><div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 12px 10px; border-top: 1px solid #EFE8DC; font-size: 14px">
-          <span><strong>{{r.amount}}</strong> · {{r.client}} · {{r.tname}}<span style="display: block; font-size: 12px; color: #5F6662">{{r.why}}</span></span>
-          <span style="display: flex; gap: 10px; align-items: center"><span style="padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{r.bg}}">{{r.status}}</span><sc-if value="{{r.pending}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{r.done}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 12px; font-weight: 600">Mark processed</button></sc-if></span>
+        <sc-if value="{{noRefunds}}" hint-placeholder-val="{{ false }}"><span style="font-size: 14px; color: #555A66">No refunds yet.</span></sc-if>
+        <sc-for list="{{refunds}}" as="r" hint-placeholder-count="2"><div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 12px 10px; border-top: 1px solid #EEF2FB; font-size: 14px">
+          <span><strong>{{r.amount}}</strong> · {{r.client}} · {{r.tname}}<span style="display: block; font-size: 12px; color: #555A66">{{r.why}}</span></span>
+          <span style="display: flex; gap: 10px; align-items: center"><span style="padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{r.bg}}">{{r.status}}</span><sc-if value="{{r.pending}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{r.done}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 12px; font-weight: 600">Mark processed</button></sc-if></span>
         </div></sc-for>
       </section>
     </sc-if>
@@ -217,116 +300,116 @@ button:disabled{cursor:not-allowed;opacity:.45}
     <sc-if value="{{is.hub}}" hint-placeholder-val="{{ false }}">
       <sc-if value="{{hubClosed}}" hint-placeholder-val="{{ true }}">
         <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 18px 22px; border-radius: 24px; background: #FFFFFF">
-          <span style="font-size: 14px; color: #3E4642">Write an article, add a podcast or video, or share a verse. Attach pictures, PDFs, videos or audio. Published posts appear on the Shura Hub straight away.</span>
-          <span style="display: flex; gap: 8px"><a href="shura-hub.html" style="cursor: pointer; padding: 9px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 13px; font-weight: 600; text-decoration: none">Open the Hub</a><button type="button" onClick="{{newPost}}" style="cursor: pointer; padding: 10px 16px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 14px; font-weight: 600">New post</button></span>
+          <span style="font-size: 14px; color: #33384A">Write an article, add a podcast or video, or share a verse. Attach pictures, PDFs, videos or audio. Published posts appear on the Shura Hub straight away.</span>
+          <span style="display: flex; gap: 8px"><a href="shura-hub.html" style="cursor: pointer; padding: 9px 14px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 13px; font-weight: 600; text-decoration: none">Open the Hub</a><button type="button" onClick="{{newPost}}" style="cursor: pointer; padding: 10px 16px; border-radius: 999px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 14px; font-weight: 600">New post</button></span>
         </div>
       </sc-if>
       <sc-if value="{{hubOpenEd}}" hint-placeholder-val="{{ false }}">
         <section aria-labelledby="hub-ed-t" style="padding: 24px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
           <h2 id="hub-ed-t" style="margin: 0; font-family: Lora, serif; font-size: 22px; font-weight: 600">{{edTitle}}</h2>
           <div role="group" aria-label="Type of post" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{edTypes}}" as="h" hint-placeholder-count="4"><button type="button" onClick="{{h.pick}}" aria-pressed="{{h.on}}" style="cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid {{h.ring}}; background: {{h.bg}}; color: {{h.ink}}; font-size: 13px; font-weight: 600">{{h.t}}</button></sc-for></div>
-          <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #5F6662">Title</span><input type="text" maxlength="140" value="{{hf.t}}" onInput="{{setHf.t}}" placeholder="e.g. Finding calm before exams" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 12px; border: 1px solid #D3C9B8; background: #FAF7F2; font-size: 14px; font-family: inherit"></label>
-          <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #5F6662">Topic</span><div role="group" aria-label="Topic" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{edTopics}}" as="h" hint-placeholder-count="6"><button type="button" onClick="{{h.pick}}" aria-pressed="{{h.on}}" style="cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid {{h.ring}}; background: {{h.bg}}; color: {{h.ink}}; font-size: 13px; font-weight: 600">{{h.t}}</button></sc-for></div></div>
+          <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #555A66">Title</span><input type="text" maxlength="140" value="{{hf.t}}" onInput="{{setHf.t}}" placeholder="e.g. Finding calm before exams" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 12px; border: 1px solid #C9D5F0; background: #F6F8FE; font-size: 14px; font-family: inherit"></label>
+          <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #555A66">Topic</span><div role="group" aria-label="Topic" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{edTopics}}" as="h" hint-placeholder-count="6"><button type="button" onClick="{{h.pick}}" aria-pressed="{{h.on}}" style="cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid {{h.ring}}; background: {{h.bg}}; color: {{h.ink}}; font-size: 13px; font-weight: 600">{{h.t}}</button></sc-for></div></div>
           <sc-if value="{{edVerse}}" hint-placeholder-val="{{ false }}">
-            <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #5F6662">Verse (translation)</span><textarea rows="3" maxlength="1200" onInput="{{setHf.verse}}" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 12px; border: 1px solid #D3C9B8; background: #FAF7F2; font-size: 14px; font-family: inherit; resize: vertical">{{hf.verse}}</textarea></label>
-            <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #5F6662">Reference</span><input type="text" maxlength="80" value="{{hf.ref}}" onInput="{{setHf.ref}}" placeholder="e.g. Al-Baqarah 2:153" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 12px; border: 1px solid #D3C9B8; background: #FAF7F2; font-size: 14px; font-family: inherit"></label>
+            <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #555A66">Verse (translation)</span><textarea rows="3" maxlength="1200" onInput="{{setHf.verse}}" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 12px; border: 1px solid #C9D5F0; background: #F6F8FE; font-size: 14px; font-family: inherit; resize: vertical">{{hf.verse}}</textarea></label>
+            <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #555A66">Reference</span><input type="text" maxlength="80" value="{{hf.ref}}" onInput="{{setHf.ref}}" placeholder="e.g. Al-Baqarah 2:153" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 12px; border: 1px solid #C9D5F0; background: #F6F8FE; font-size: 14px; font-family: inherit"></label>
           </sc-if>
-          <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #5F6662">{{sumLabel}}</span><textarea rows="2" maxlength="300" onInput="{{setHf.sum}}" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 12px; border: 1px solid #D3C9B8; background: #FAF7F2; font-size: 14px; font-family: inherit; resize: vertical">{{hf.sum}}</textarea></label>
-          <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #5F6662">Full text (shown when a reader opens the post; leave a blank line between paragraphs)</span><textarea rows="7" maxlength="20000" onInput="{{setHf.body}}" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 12px; border: 1px solid #D3C9B8; background: #FAF7F2; font-size: 14px; font-family: inherit; resize: vertical">{{hf.body}}</textarea></label>
-          <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 18px; border: 1.5px dashed #D3C9B8">
-            <span style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between"><strong style="font-size: 14px">Pictures, PDFs, videos and audio</strong><label style="cursor: pointer; position: relative; cursor: pointer; padding: 9px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 13px; font-weight: 600; text-decoration: none">Add files<input type="file" multiple accept="{{mediaAccept}}" onChange="{{addFiles}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label></span>
-            <span style="font-size: 12px; color: #5F6662">{{mediaLimits}}. The first picture becomes the cover. Up to 12 files per post.</span>
-            <sc-if value="{{hubBusy}}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 13px; font-weight: 600; color: #2F5D50">Uploading…</span></sc-if>
-            <sc-for list="{{edMedia}}" as="m" hint-placeholder-count="2"><div style="display: flex; gap: 12px; align-items: center; padding: 8px; border-radius: 12px; background: #FAF7F2">
-              <sc-if value="{{m.isImg}}" hint-placeholder-val="{{ false }}"><img src="{{m.url}}" alt="" width="56" height="42" style="width: 56px; height: 42px; object-fit: cover; border-radius: 8px; background: #EFE8DC"></sc-if>
-              <sc-if value="{{m.notImg}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 56px; height: 42px; border-radius: 8px; background: #E6E0F3; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">{{m.kind}}</span></sc-if>
+          <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #555A66">{{sumLabel}}</span><textarea rows="2" maxlength="300" onInput="{{setHf.sum}}" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 12px; border: 1px solid #C9D5F0; background: #F6F8FE; font-size: 14px; font-family: inherit; resize: vertical">{{hf.sum}}</textarea></label>
+          <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; color: #555A66">Full text (shown when a reader opens the post; leave a blank line between paragraphs)</span><textarea rows="7" maxlength="20000" onInput="{{setHf.body}}" style="width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 12px; border: 1px solid #C9D5F0; background: #F6F8FE; font-size: 14px; font-family: inherit; resize: vertical">{{hf.body}}</textarea></label>
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 18px; border: 1.5px dashed #C9D5F0">
+            <span style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between"><strong style="font-size: 14px">Pictures, PDFs, videos and audio</strong><label style="cursor: pointer; position: relative; cursor: pointer; padding: 9px 14px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 13px; font-weight: 600; text-decoration: none">Add files<input type="file" multiple accept="{{mediaAccept}}" onChange="{{addFiles}}" style="position: absolute; width: 1px; height: 1px; opacity: 0"></label></span>
+            <span style="font-size: 12px; color: #555A66">{{mediaLimits}}. The first picture becomes the cover. Up to 12 files per post.</span>
+            <sc-if value="{{hubBusy}}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 13px; font-weight: 600; color: #1747A6">Uploading…</span></sc-if>
+            <sc-for list="{{edMedia}}" as="m" hint-placeholder-count="2"><div style="display: flex; gap: 12px; align-items: center; padding: 8px; border-radius: 12px; background: #F6F8FE">
+              <sc-if value="{{m.isImg}}" hint-placeholder-val="{{ false }}"><img src="{{m.url}}" alt="" width="56" height="42" style="width: 56px; height: 42px; object-fit: cover; border-radius: 8px; background: #EEF2FB"></sc-if>
+              <sc-if value="{{m.notImg}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="width: 56px; height: 42px; border-radius: 8px; background: #EEE7F7; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700">{{m.kind}}</span></sc-if>
               <span style="flex: 1; min-width: 0; font-size: 13px"><strong style="display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{m.name}}</strong>{{m.kind}} · {{m.size}}{{m.cover}}</span>
               <button type="button" onClick="{{m.remove}}" aria-label="{{m.rmLabel}}" style="cursor: pointer; padding: 6px 10px; border-radius: 999px; border: 1px solid #E8B4A6; background: #FFFFFF; color: #9B3B2A; font-size: 12px; font-weight: 600">Remove</button>
             </div></sc-for>
           </div>
           <sc-if value="{{hubErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 13px; font-weight: 600; color: #9B3B2A">{{hubErr}}</span></sc-if>
-          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><button type="button" onClick="{{saveEd}}" style="cursor: pointer; padding: 10px 16px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 14px; font-weight: 600">{{saveLabel}}</button><button type="button" onClick="{{cancelEd}}" style="cursor: pointer; padding: 9px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 13px; font-weight: 600; text-decoration: none">Cancel</button><span style="font-size: 12px; color: #5F6662">{{edNote}}</span></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><button type="button" onClick="{{saveEd}}" style="cursor: pointer; padding: 10px 16px; border-radius: 999px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 14px; font-weight: 600">{{saveLabel}}</button><button type="button" onClick="{{cancelEd}}" style="cursor: pointer; padding: 9px 14px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 13px; font-weight: 600; text-decoration: none">Cancel</button><span style="font-size: 12px; color: #555A66">{{edNote}}</span></div>
         </section>
       </sc-if>
       <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px">
-        <sc-for list="{{hub}}" as="h" hint-placeholder-count="3"><div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 12px 6px; border-top: 1px solid #EFE8DC; font-size: 14px">
+        <sc-for list="{{hub}}" as="h" hint-placeholder-count="3"><div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 12px 6px; border-top: 1px solid #EEF2FB; font-size: 14px">
           <span style="display: flex; gap: 12px; align-items: center; min-width: 0; flex: 1 1 280px">
             <sc-if value="{{h.hasCover}}" hint-placeholder-val="{{ false }}"><img src="{{h.cover}}" alt="" width="64" height="48" style="flex: none; width: 64px; height: 48px; object-fit: cover; border-radius: 10px"></sc-if>
-            <span style="min-width: 0"><strong>{{h.t}}</strong><span style="display: block; font-size: 12px; color: #5F6662">{{h.meta}}</span></span>
+            <span style="min-width: 0"><strong>{{h.t}}</strong><span style="display: block; font-size: 12px; color: #555A66">{{h.meta}}</span></span>
           </span>
           <span style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{h.bg}}">{{h.status}}</span>
-            <button type="button" onClick="{{h.edit}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 12px; font-weight: 600; text-decoration: none">Edit</button>
-            <sc-if value="{{h.canPublish}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{h.publish}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 0; background: #2F5D50; color: #FFFFFF; font-size: 12px; font-weight: 600">{{h.pubLabel}}</button></sc-if>
-            <sc-if value="{{h.canUnpublish}}" hint-placeholder-val="{{ false }}"><a href="shura-hub.html" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 12px; font-weight: 600; text-decoration: none">View on Hub</a><button type="button" onClick="{{h.unpublish}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 12px; font-weight: 600; text-decoration: none">Unpublish</button></sc-if>
+            <button type="button" onClick="{{h.edit}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 12px; font-weight: 600; text-decoration: none">Edit</button>
+            <sc-if value="{{h.canPublish}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{h.publish}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 12px; font-weight: 600">{{h.pubLabel}}</button></sc-if>
+            <sc-if value="{{h.canUnpublish}}" hint-placeholder-val="{{ false }}"><a href="shura-hub.html" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 12px; font-weight: 600; text-decoration: none">View on Hub</a><button type="button" onClick="{{h.unpublish}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 12px; font-weight: 600; text-decoration: none">Unpublish</button></sc-if>
             <button type="button" onClick="{{h.del}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #E8B4A6; background: {{h.delBg}}; color: {{h.delInk}}; font-size: 12px; font-weight: 600">{{h.delLabel}}</button>
           </span>
         </div></sc-for>
       </section>
-      <span style="font-size: 13px; color: #5F6662">Qur’an verses and hadith need a second admin to check the wording and reference before they go live. Upload pictures and recordings only if Shura owns them or has permission to use them.</span>
+      <span style="font-size: 13px; color: #555A66">Qur’an verses and hadith need a second admin to check the wording and reference before they go live. Upload pictures and recordings only if Shura owns them or has permission to use them.</span>
     </sc-if>
 
     <!-- WEBSITE -->
     <sc-if value="{{is.site}}" hint-placeholder-val="{{ false }}">
       <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 14px">
         <strong style="font-size: 17px">Choose a page to edit</strong>
-        <span style="font-size: 14px; line-height: 1.55; color: #3E4642">The page opens in edit mode. Click any words to change them, click a picture to replace it, or remove text, pictures or whole blocks. Changes go live as soon as you save, and each one is recorded in the audit log.</span>
+        <span style="font-size: 14px; line-height: 1.55; color: #33384A">The page opens in edit mode. Click any words to change them, click a picture to replace it, or remove text, pictures or whole blocks. Changes go live as soon as you save, and each one is recorded in the audit log.</span>
         <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px">
-          <sc-for list="{{sitePages}}" as="p" hint-placeholder-count="8"><a href="{{p.href}}" style="padding: 14px 16px; border-radius: 16px; border: 1px solid #E5DCCB; background: #FAF7F2; color: #1F2522; text-decoration: none; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">Edit {{p.n}} →</strong><span style="font-size: 12px; color: #5F6662">{{p.count}}</span></a></sc-for>
+          <sc-for list="{{sitePages}}" as="p" hint-placeholder-count="8"><a href="{{p.href}}" style="padding: 14px 16px; border-radius: 16px; border: 1px solid #DCE4F6; background: #F6F8FE; color: #191919; text-decoration: none; display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 15px">Edit {{p.n}} →</strong><span style="font-size: 12px; color: #555A66">{{p.count}}</span></a></sc-for>
         </div>
       </section>
       <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px">
         <span style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center"><strong style="font-size: 17px">Changes on the website · {{siteCount}}</strong><sc-if value="{{siteHas}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{siteResetAll}}" style="cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid #E8B4A6; background: {{siteResetBg}}; color: {{siteResetInk}}; font-size: 13px; font-weight: 600">{{siteResetLabel}}</button></sc-if></span>
-        <sc-if value="{{siteNone}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; color: #5F6662">No changes yet. The website shows the original wording and pictures.</span></sc-if>
-        <sc-for list="{{siteList}}" as="c" hint-placeholder-count="3"><div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 12px 6px; border-top: 1px solid #EFE8DC; font-size: 14px">
-          <span style="min-width: 0; flex: 1 1 320px"><strong>{{c.where}}</strong> · {{c.what}}<span style="display: block; font-size: 12px; color: #5F6662">{{c.by}} · {{c.when}}</span></span>
-          <span style="display: flex; gap: 8px"><a href="{{c.href}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 12px; font-weight: 600; text-decoration: none">View</a><button type="button" onClick="{{c.undo}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 12px; font-weight: 600; text-decoration: none">Undo</button></span>
+        <sc-if value="{{siteNone}}" hint-placeholder-val="{{ true }}"><span style="font-size: 14px; color: #555A66">No changes yet. The website shows the original wording and pictures.</span></sc-if>
+        <sc-for list="{{siteList}}" as="c" hint-placeholder-count="3"><div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 12px 6px; border-top: 1px solid #EEF2FB; font-size: 14px">
+          <span style="min-width: 0; flex: 1 1 320px"><strong>{{c.where}}</strong> · {{c.what}}<span style="display: block; font-size: 12px; color: #555A66">{{c.by}} · {{c.when}}</span></span>
+          <span style="display: flex; gap: 8px"><a href="{{c.href}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 12px; font-weight: 600; text-decoration: none">View</a><button type="button" onClick="{{c.undo}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 12px; font-weight: 600; text-decoration: none">Undo</button></span>
         </div></sc-for>
       </section>
-      <span style="font-size: 13px; color: #5F6662">In this preview, changes are saved in this browser only. On the live site they’ll be saved to the content database with full version history, and only the Super admin and Content editor can make them.</span>
+      <span style="font-size: 13px; color: #555A66">In this preview, changes are saved in this browser only. On the live site they’ll be saved to the content database with full version history, and only the Super admin and Content editor can make them.</span>
     </sc-if>
 
     <!-- DATA REQUESTS -->
     <sc-if value="{{is.data}}" hint-placeholder-val="{{ false }}">
       <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px">
-        <sc-for list="{{dataReqs}}" as="d" hint-placeholder-count="3"><div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 12px 6px; border-top: 1px solid #EFE8DC; font-size: 14px">
-          <span><strong>{{d.kind}}</strong> · {{d.who}}<span style="display: block; font-size: 12px; color: #5F6662">Received {{d.got}} · answer by {{d.due}}</span></span>
-          <span style="display: flex; gap: 8px; align-items: center"><span style="padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{d.bg}}">{{d.status}}</span><sc-if value="{{d.open}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{d.complete}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 0; background: #2F5D50; color: #FFFFFF; font-size: 12px; font-weight: 600">{{d.doLabel}}</button></sc-if></span>
+        <sc-for list="{{dataReqs}}" as="d" hint-placeholder-count="3"><div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; padding: 12px 6px; border-top: 1px solid #EEF2FB; font-size: 14px">
+          <span><strong>{{d.kind}}</strong> · {{d.who}}<span style="display: block; font-size: 12px; color: #555A66">Received {{d.got}} · answer by {{d.due}}</span></span>
+          <span style="display: flex; gap: 8px; align-items: center"><span style="padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; background: {{d.bg}}">{{d.status}}</span><sc-if value="{{d.open}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{d.complete}}" style="cursor: pointer; padding: 7px 12px; border-radius: 999px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 12px; font-weight: 600">{{d.doLabel}}</button></sc-if></span>
         </div></sc-for>
       </section>
-      <span style="font-size: 13px; color: #5F6662">Requests to see, correct or delete personal data must be answered within 30 days. Deletion keeps only what the law requires, such as payment records.</span>
+      <span style="font-size: 13px; color: #555A66">Requests to see, correct or delete personal data must be answered within 30 days. Deletion keeps only what the law requires, such as payment records.</span>
     </sc-if>
 
     <!-- AUDIT LOG -->
     <sc-if value="{{is.log}}" hint-placeholder-val="{{ false }}">
       <section style="padding: 22px; border-radius: 24px; background: #FFFFFF; display: flex; flex-direction: column; gap: 6px">
-        <sc-for list="{{fullLog}}" as="l" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 150px 170px 1fr; gap: 12px; padding: 10px 6px; border-top: 1px solid #EFE8DC; font-size: 14px"><span style="color: #5F6662">{{l.when}}</span><strong>{{l.who}}</strong><span>{{l.a}}</span></div></sc-for>
+        <sc-for list="{{fullLog}}" as="l" hint-placeholder-count="5"><div style="display: grid; grid-template-columns: 150px 170px 1fr; gap: 12px; padding: 10px 6px; border-top: 1px solid #EEF2FB; font-size: 14px"><span style="color: #555A66">{{l.when}}</span><strong>{{l.who}}</strong><span>{{l.a}}</span></div></sc-for>
       </section>
-      <span style="font-size: 13px; color: #5F6662">Every admin action is recorded with who did it and when. Entries can’t be edited or deleted.</span>
+      <span style="font-size: 13px; color: #555A66">Every admin action is recorded with who did it and when. Entries can’t be edited or deleted.</span>
     </sc-if>
   </main>
 </div>
 
 <sc-if value="{{inviteOpen}}" hint-placeholder-val="{{ false }}">
   <div role="dialog" aria-modal="true" aria-labelledby="inv-t" style="position: fixed; inset: 0; z-index: 90; background: rgba(20,26,24,.55); display: flex; align-items: center; justify-content: center; padding: 20px">
-    <div style="width: 440px; max-width: 100%; padding: 26px; border-radius: 22px; background: #FBF8F3; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.3)">
+    <div style="width: 440px; max-width: 100%; padding: 26px; border-radius: 22px; background: #F6F8FE; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 24px 60px rgba(0,0,0,.3)">
       <h2 id="inv-t" style="margin: 0; font-family: Lora, serif; font-size: 24px">Invite a therapist</h2>
-      <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #3E4642">They get a private link to apply and upload documents. Demo: no email is sent.</p>
+      <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #33384A">They get a private link to apply and upload documents. Demo: no email is sent.</p>
       <label for="inv-n" style="font-size: 14px; font-weight: 600">Name</label>
-      <input id="inv-n" type="text" value="{{invName}}" onInput="{{setInvName}}" style="padding: 12px 14px; border-radius: 12px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 15px">
+      <input id="inv-n" type="text" value="{{invName}}" onInput="{{setInvName}}" style="padding: 12px 14px; border-radius: 12px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 15px">
       <label for="inv-e" style="font-size: 14px; font-weight: 600">Email</label>
-      <input id="inv-e" type="email" value="{{invEmail}}" onInput="{{setInvEmail}}" style="padding: 12px 14px; border-radius: 12px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 15px">
+      <input id="inv-e" type="email" value="{{invEmail}}" onInput="{{setInvEmail}}" style="padding: 12px 14px; border-radius: 12px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 15px">
       <span style="font-size: 14px; font-weight: 600">Works with</span>
       <div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{invGender}}" as="g" hint-placeholder-count="2"><button type="button" onClick="{{g.pick}}" aria-pressed="{{g.on}}" style="cursor: pointer; padding: 8px 14px; border-radius: 999px; border: 1px solid {{g.ring}}; background: {{g.bg}}; color: {{g.ink}}; font-size: 13px; font-weight: 600">{{g.t}}</button></sc-for></div>
       <span role="alert" style="font-size: 13px; font-weight: 600; color: #B3462F">{{invErr}}</span>
-      <div style="display: flex; gap: 10px"><button type="button" onClick="{{closeInvite}}" style="cursor: pointer; padding: 12px 18px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 14px; font-weight: 600">Cancel</button><button type="button" onClick="{{sendInvite}}" style="cursor: pointer; flex: 1; padding: 12px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 14px; font-weight: 600">Send invite</button></div>
+      <div style="display: flex; gap: 10px"><button type="button" onClick="{{closeInvite}}" style="cursor: pointer; padding: 12px 18px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 14px; font-weight: 600">Cancel</button><button type="button" onClick="{{sendInvite}}" style="cursor: pointer; flex: 1; padding: 12px; border-radius: 14px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 14px; font-weight: 600">Send invite</button></div>
     </div>
   </div>
 </sc-if>
 
-<footer style="background: #1E2522; color: #C9C2B6; font-family: Inter, system-ui, sans-serif">
+<footer style="background: #1747A6; color: #C9C2B6; font-family: Inter, system-ui, sans-serif">
   <div style="max-width: 1240px; margin: 0 auto; padding: 16px 28px; display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; justify-content: space-between; font-size: 13px">
-    <span><strong style="color: #E9E2D6">Shura admin console</strong> · Confidential. Every action is recorded in the audit log.</span>
-    <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 20px"><a href="help.html" style="color: #E9E2D6">Help</a><a href="help.html" style="color: #E9E2D6">Privacy</a><span>security@shura.health</span><span>© 2026 Shura</span></nav>
+    <span><strong style="color: #EEF2FB">Shura admin console</strong> · Confidential. Every action is recorded in the audit log.</span>
+    <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 20px"><a href="help.html" style="color: #EEF2FB">Help</a><a href="help.html" style="color: #EEF2FB">Privacy</a><span>security@shura.health</span><span>© 2026 Shura</span></nav>
   </div>
 </footer>
 </div>
@@ -446,19 +529,19 @@ const SHURA_CROP = (() => {
         const back = document.activeElement;
         const wrap = mk('div', 'position:fixed;inset:0;z-index:2147483000;background:rgba(20,26,24,.62);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Inter,system-ui,sans-serif');
         wrap.setAttribute('data-shura-ui', '1');
-        const card = mk('div', 'width:' + (V + 48) + 'px;max-width:100%;background:#FFFFFF;color:#1F2522;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3)');
+        const card = mk('div', 'width:' + (V + 48) + 'px;max-width:100%;background:#FFFFFF;color:#191919;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3)');
         card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-labelledby', 'shura-crop-t');
         const h = mk('h2', 'margin:0;font-family:Lora,serif;font-size:22px;font-weight:600', opts.title || 'Crop the photo'); h.id = 'shura-crop-t';
-        const p = mk('p', 'margin:0;font-size:13px;line-height:1.5;color:#5F6662', 'Drag the photo to centre the face in the circle. Zoom with the slider. Arrow keys move it; + and − zoom.');
-        const cv = mk('canvas', 'width:' + V + 'px;height:' + V + 'px;border-radius:16px;background:#EFE8DC;cursor:grab;touch-action:none;align-self:center');
+        const p = mk('p', 'margin:0;font-size:13px;line-height:1.5;color:#555A66', 'Drag the photo to centre the face in the circle. Zoom with the slider. Arrow keys move it; + and − zoom.');
+        const cv = mk('canvas', 'width:' + V + 'px;height:' + V + 'px;border-radius:16px;background:#EEF2FB;cursor:grab;touch-action:none;align-self:center');
         const dpr = window.devicePixelRatio || 1; cv.width = V * dpr; cv.height = V * dpr; cv.tabIndex = 0; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Crop area. Use arrow keys to move and plus or minus to zoom.');
         const zl = mk('label', 'display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600', 'Zoom');
-        const zr = mk('input', 'flex:1;accent-color:#2F5D50'); zr.type = 'range'; zr.min = '1'; zr.max = '4'; zr.step = '0.01'; zr.value = '1'; zl.appendChild(zr);
+        const zr = mk('input', 'flex:1;accent-color:#1747A6'); zr.type = 'range'; zr.min = '1'; zr.max = '4'; zr.step = '0.01'; zr.value = '1'; zl.appendChild(zr);
         const row = mk('div', 'display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center');
-        const bR = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #D3C9B8;background:#FFFFFF;font-size:13px;font-weight:600', 'Rotate ↻'); bR.type = 'button';
+        const bR = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #C9D5F0;background:#FFFFFF;font-size:13px;font-weight:600', 'Rotate ↻'); bR.type = 'button';
         const right = mk('span', 'display:flex;gap:8px');
-        const bC = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #D3C9B8;background:#FFFFFF;font-size:13px;font-weight:600', 'Cancel'); bC.type = 'button';
-        const bS = mk('button', 'cursor:pointer;padding:9px 16px;border-radius:999px;border:0;background:#1E2522;color:#FFFFFF;font-size:13px;font-weight:600', 'Save photo'); bS.type = 'button';
+        const bC = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #C9D5F0;background:#FFFFFF;font-size:13px;font-weight:600', 'Cancel'); bC.type = 'button';
+        const bS = mk('button', 'cursor:pointer;padding:9px 16px;border-radius:999px;border:0;background:#1747A6;color:#FFFFFF;font-size:13px;font-weight:600', 'Save photo'); bS.type = 'button';
         right.append(bC, bS); row.append(bR, right); card.append(h, p, cv, zl, row); wrap.appendChild(card); document.body.appendChild(wrap);
         const ctx = cv.getContext('2d');
         const dims = () => { const w = pic.width, hh = pic.height; const base = Math.max(V / w, V / hh); return { w, h: hh, s: base * zoom }; };
@@ -566,26 +649,26 @@ const SHURA_EDIT = (() => {
   // ---- editing UI ----
   const B = 'cursor:pointer;padding:8px 14px;border-radius:999px;font:600 13px Inter,system-ui,sans-serif;';
   const mk = (tag, s, txt) => { const e = document.createElement(tag); if (s) e.setAttribute('style', s); if (txt !== undefined) e.textContent = txt; return e; };
-  const btn = (txt, primary, danger) => { const b = mk('button', B + (primary ? 'border:0;background:#1E2522;color:#FFFFFF' : danger ? 'border:1px solid #E8B4A6;background:#FFFFFF;color:#9B3B2A' : 'border:1px solid #D3C9B8;background:#FFFFFF;color:#1F2522'), txt); b.type = 'button'; return b; };
+  const btn = (txt, primary, danger) => { const b = mk('button', B + (primary ? 'border:0;background:#1747A6;color:#FFFFFF' : danger ? 'border:1px solid #E8B4A6;background:#FFFFFF;color:#9B3B2A' : 'border:1px solid #C9D5F0;background:#FFFFFF;color:#191919'), txt); b.type = 'button'; return b; };
   let barMsg = null;
   const alertBar = (m) => { if (barMsg) { barMsg.textContent = m; barMsg.style.color = '#F7C9B8'; } };
   function updateBar() { if (!ui) return; const n = index().length; ui.querySelector('[data-n]').textContent = n === 1 ? '1 change on this page' : n + ' changes on this page'; }
   function bar() {
-    ui = mk('div', 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147482000;width:min(860px,calc(100% - 24px));background:#1E2522;color:#F3EEE4;border-radius:20px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 12px 40px rgba(0,0,0,.35);font:500 13px/1.45 Inter,system-ui,sans-serif');
+    ui = mk('div', 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147482000;width:min(860px,calc(100% - 24px));background:#1747A6;color:#FFFFFF;border-radius:20px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 12px 40px rgba(0,0,0,.35);font:500 13px/1.45 Inter,system-ui,sans-serif');
     ui.setAttribute('data-shura-ui', '1'); ui.setAttribute('role', 'region'); ui.setAttribute('aria-label', 'Website editor');
     const left = mk('span', 'display:flex;flex-direction:column;gap:2px;min-width:0');
-    const t = mk('strong', 'color:#EDB766;font-size:14px', 'Editing ' + (NAMES[page()] || page()) + ' as ' + who());
+    const t = mk('strong', 'color:#F291A3;font-size:14px', 'Editing ' + (NAMES[page()] || page()) + ' as ' + who());
     barMsg = mk('span', '', 'Click any words or picture to change or remove them. Links and buttons don’t open while you edit.');
     barMsg.setAttribute('role', 'status');
     left.append(t, barMsg);
     const right = mk('span', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center');
     const n = mk('span', 'font-size:12px;opacity:.8'); n.setAttribute('data-n', '1');
     const undo = btn('Undo last'); undo.addEventListener('click', () => { const L = index(); if (!L.length) return alertBar('Nothing to undo on this page.'); const last = L.slice().sort((a, b) => b.when < a.when ? -1 : 1)[0]; remove(x => x.id === last.id, 'Undid a website change on ' + (NAMES[last.page] || last.page)); alertBar('Last change undone.'); });
-    const adm = mk('a', B + 'border:1px solid rgba(255,255,255,.25);color:#F3EEE4;text-decoration:none', 'All changes'); adm.href = 'admin.html#site';
-    const done = btn('Finish editing', true); done.style.background = '#EDB766'; done.style.color = '#1E2522';
+    const adm = mk('a', B + 'border:1px solid rgba(255,255,255,.25);color:#FFFFFF;text-decoration:none', 'All changes'); adm.href = 'admin.html#site';
+    const done = btn('Finish editing', true); done.style.background = '#F291A3'; done.style.color = '#1747A6';
     done.addEventListener('click', () => stop());
     right.append(n, undo, adm, done); ui.append(left, right); document.body.appendChild(ui);
-    hl = mk('div', 'position:fixed;z-index:2147481000;pointer-events:none;border:2px solid #C98B2F;border-radius:6px;background:rgba(237,183,102,.12);display:none'); hl.setAttribute('data-shura-ui', '1'); document.body.appendChild(hl);
+    hl = mk('div', 'position:fixed;z-index:2147481000;pointer-events:none;border:2px solid #F291A3;border-radius:6px;background:rgba(242,145,163,.12);display:none'); hl.setAttribute('data-shura-ui', '1'); document.body.appendChild(hl);
     updateBar();
   }
   const target = (n) => { if (!n || isUI(n)) return null; if (n.nodeType === 1 && n.tagName === 'IMG') return n; let el = n.nodeType === 1 ? n : n.parentElement; while (el && el !== document.body) { if (el.tagName === 'IMG') return el; if (isLeaf(el)) return el; el = el.parentElement; } return null; };
@@ -603,7 +686,7 @@ const SHURA_EDIT = (() => {
     const inChrome = !!el.closest('header, footer, nav');
     const o = isImg ? imgOrig(el) : origOf(el); const occ = occOf(el, isImg);
     const mine = all().filter(x => (x.page === pk || x.page === '*') && x.orig === o && (x.occ === -1 || x.occ === occ));
-    pop = mk('div', 'position:fixed;z-index:2147482500;width:min(440px,calc(100% - 24px));background:#FFFFFF;color:#1F2522;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 16px 50px rgba(0,0,0,.3);font:400 14px/1.5 Inter,system-ui,sans-serif');
+    pop = mk('div', 'position:fixed;z-index:2147482500;width:min(440px,calc(100% - 24px));background:#FFFFFF;color:#191919;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 16px 50px rgba(0,0,0,.3);font:400 14px/1.5 Inter,system-ui,sans-serif');
     pop.setAttribute('data-shura-ui', '1'); pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', isImg ? 'Change picture' : 'Change text');
     const r = el.getBoundingClientRect(); const top = r.bottom + 10 + 330 < window.innerHeight ? r.bottom + 10 : Math.max(12, r.top - 340); pop.style.top = Math.max(12, top) + 'px'; pop.style.left = Math.max(12, Math.min(window.innerWidth - 452, r.left)) + 'px';
     const h = mk('strong', 'font-size:15px', isImg ? 'Picture' : 'Text'); pop.appendChild(h);
@@ -612,14 +695,14 @@ const SHURA_EDIT = (() => {
     const where = () => cb.checked ? 'every page' : (NAMES[pk] || pk);
     const msg = mk('span', 'font-size:12px;color:#9B3B2A'); msg.setAttribute('role', 'alert');
     const row = mk('div', 'display:flex;gap:8px;flex-wrap:wrap');
-    const row2 = mk('div', 'display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid #EFE8DC');
+    const row2 = mk('div', 'display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid #EEF2FB');
     const cancel = btn('Close'); cancel.addEventListener('click', closePop);
     if (!isImg) {
-      const lab = mk('label', 'font-size:12px;font-weight:600;color:#5F6662', 'Words'); const ta = mk('textarea', 'width:100%;min-height:90px;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid #D3C9B8;background:#FAF7F2;font:400 14px/1.5 Inter,system-ui,sans-serif;resize:vertical'); ta.maxLength = 2000; ta.value = norm(el.textContent); ta.id = 'shura-ed-ta'; lab.htmlFor = 'shura-ed-ta';
+      const lab = mk('label', 'font-size:12px;font-weight:600;color:#555A66', 'Words'); const ta = mk('textarea', 'width:100%;min-height:90px;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid #C9D5F0;background:#F6F8FE;font:400 14px/1.5 Inter,system-ui,sans-serif;resize:vertical'); ta.maxLength = 2000; ta.value = norm(el.textContent); ta.id = 'shura-ed-ta'; lab.htmlFor = 'shura-ed-ta';
       const sv = btn('Save', true); sv.addEventListener('click', () => { const v = norm(ta.value); if (!v) return (msg.textContent = 'Type the new words, or use “Remove this text”.'); if (v === o) { remove(x => x.kind === 'text' && x.orig === o && mine.includes(x), 'Restored original text on ' + where()); return closePop(); } add(Object.assign({ kind: 'text', orig: o, val: v }, scopeOf()), 'Changed text on ' + where() + ': “' + short(o) + '” → “' + short(v) + '”'); closePop(); });
       row.append(sv, cancel);
       const rm = btn('Remove this text', false, true); rm.addEventListener('click', () => { add(Object.assign({ kind: 'hide', scope: 'self', orig: o }, scopeOf()), 'Removed text on ' + where() + ': “' + short(o) + '”'); closePop(); });
-      const hov = (b, getEl) => { b.addEventListener('mouseenter', () => { const t = getEl(); if (!t) return; const r2 = t.getBoundingClientRect(); Object.assign(hl.style, { display: 'block', left: r2.left + 'px', top: r2.top + 'px', width: r2.width + 'px', height: r2.height + 'px', borderColor: '#9B3B2A', background: 'rgba(155,59,42,.08)' }); }); b.addEventListener('mouseleave', () => { hl.style.display = 'none'; hl.style.borderColor = '#C98B2F'; hl.style.background = 'rgba(237,183,102,.12)'; }); };
+      const hov = (b, getEl) => { b.addEventListener('mouseenter', () => { const t = getEl(); if (!t) return; const r2 = t.getBoundingClientRect(); Object.assign(hl.style, { display: 'block', left: r2.left + 'px', top: r2.top + 'px', width: r2.width + 'px', height: r2.height + 'px', borderColor: '#9B3B2A', background: 'rgba(155,59,42,.08)' }); }); b.addEventListener('mouseleave', () => { hl.style.display = 'none'; hl.style.borderColor = '#F291A3'; hl.style.background = 'rgba(242,145,163,.12)'; }); };
       const card = cardOf(el);
       const rc = btn('Remove this card', false, true); hov(rc, () => card);
       rc.addEventListener('click', () => { add(Object.assign({ kind: 'hide', scope: 'card', orig: o }, scopeOf()), 'Removed a card on ' + where() + ' (with “' + short(o) + '”)'); hl.style.display = 'none'; closePop(); });
@@ -628,17 +711,17 @@ const SHURA_EDIT = (() => {
       row2.append(rm); if (card) row2.append(rc); row2.append(rb);
       pop.append(lab, ta, every, row, row2);
     } else {
-      const pv = mk('img', 'width:100%;max-height:160px;object-fit:contain;border-radius:12px;background:#EFE8DC'); pv.src = el.getAttribute('src'); pv.alt = '';
-      const al = mk('label', 'font-size:12px;font-weight:600;color:#5F6662', 'Describe the picture for people using screen readers'); const ai = mk('input', 'padding:9px 12px;border-radius:12px;border:1px solid #D3C9B8;background:#FAF7F2;font-size:14px'); ai.id = 'shura-ed-alt'; al.htmlFor = 'shura-ed-alt'; ai.value = el.getAttribute('alt') || ''; ai.maxLength = 200;
-      const up = mk('label', B + 'border:0;background:#1E2522;color:#FFFFFF;position:relative', 'Choose a new picture'); const fi = mk('input', 'position:absolute;width:1px;height:1px;opacity:0'); fi.type = 'file'; fi.accept = 'image/jpeg,image/png,image/webp'; up.appendChild(fi);
-      fi.addEventListener('change', () => { const f = fi.files && fi.files[0]; if (!f) return; if (!/^image\//.test(f.type)) return (msg.textContent = 'Please choose a JPG, PNG or WebP picture.'); msg.style.color = '#5F6662'; msg.textContent = 'Saving…'; SHURA_MEDIA.accept(f).then(m => { const id = 'site-' + Date.now().toString(36); return SHURA_MEDIA.put(id, m.blob).then(() => SHURA_MEDIA.url(id)).then(() => { add(Object.assign({ kind: 'img', orig: o, media: id, alt: norm(ai.value) || el.getAttribute('alt') || '' }, scopeOf()), 'Replaced a picture on ' + where()); closePop(); }); }).catch(err => { msg.style.color = '#9B3B2A'; msg.textContent = err.message || 'That picture could not be saved.'; }); });
+      const pv = mk('img', 'width:100%;max-height:160px;object-fit:contain;border-radius:12px;background:#EEF2FB'); pv.src = el.getAttribute('src'); pv.alt = '';
+      const al = mk('label', 'font-size:12px;font-weight:600;color:#555A66', 'Describe the picture for people using screen readers'); const ai = mk('input', 'padding:9px 12px;border-radius:12px;border:1px solid #C9D5F0;background:#F6F8FE;font-size:14px'); ai.id = 'shura-ed-alt'; al.htmlFor = 'shura-ed-alt'; ai.value = el.getAttribute('alt') || ''; ai.maxLength = 200;
+      const up = mk('label', B + 'border:0;background:#1747A6;color:#FFFFFF;position:relative', 'Choose a new picture'); const fi = mk('input', 'position:absolute;width:1px;height:1px;opacity:0'); fi.type = 'file'; fi.accept = 'image/jpeg,image/png,image/webp'; up.appendChild(fi);
+      fi.addEventListener('change', () => { const f = fi.files && fi.files[0]; if (!f) return; if (!/^image\//.test(f.type)) return (msg.textContent = 'Please choose a JPG, PNG or WebP picture.'); msg.style.color = '#555A66'; msg.textContent = 'Saving…'; SHURA_MEDIA.accept(f).then(m => { const id = 'site-' + Date.now().toString(36); return SHURA_MEDIA.put(id, m.blob).then(() => SHURA_MEDIA.url(id)).then(() => { add(Object.assign({ kind: 'img', orig: o, media: id, alt: norm(ai.value) || el.getAttribute('alt') || '' }, scopeOf()), 'Replaced a picture on ' + where()); closePop(); }); }).catch(err => { msg.style.color = '#9B3B2A'; msg.textContent = err.message || 'That picture could not be saved.'; }); });
       const sa = btn('Save description'); sa.addEventListener('click', () => { const ex = mine.find(x => x.kind === 'img'); if (!ex) { msg.textContent = 'Choose a new picture first; the description is saved with it.'; return; } add(Object.assign({}, ex, { alt: norm(ai.value) }), 'Changed a picture description on ' + where()); closePop(); });
       row.append(up, sa, cancel);
       const rm = btn('Remove this picture', false, true); rm.addEventListener('click', () => { add(Object.assign({ kind: 'hideimg', scope: 'self', orig: o }, scopeOf()), 'Removed a picture on ' + where()); closePop(); });
       row2.append(rm);
       pop.append(pv, al, ai, every, row, row2);
     }
-    if (mine.length) { const rs = btn('Restore original'); rs.addEventListener('click', () => { remove(x => mine.includes(x), 'Restored the original on ' + (NAMES[pk] || pk)); closePop(); }); row2.append(rs); const note = mk('span', 'font-size:12px;color:#5F6662', 'Changed by ' + (mine[0].by || 'staff') + '.'); pop.append(note); }
+    if (mine.length) { const rs = btn('Restore original'); rs.addEventListener('click', () => { remove(x => mine.includes(x), 'Restored the original on ' + (NAMES[pk] || pk)); closePop(); }); row2.append(rs); const note = mk('span', 'font-size:12px;color:#555A66', 'Changed by ' + (mine[0].by || 'staff') + '.'); pop.append(note); }
     pop.append(msg); document.body.appendChild(pop);
     const first = pop.querySelector('textarea, input[type=text], input:not([type])') || pop.querySelector('button'); if (first) first.focus();
   }
@@ -719,7 +802,7 @@ class Component extends DCLogic {
     this.logPhoto = (a) => log(a);
     const commit = (msg, bad) => { save('shura.admin.apps', apps); this.setState({ tick: S.tick + 1, flash: msg || '', flashBad: !!bad, note: '' }); };
     const STAGES = ['Applied', 'Documents', 'Interview', 'Approved', 'Live'];
-    const BG = ['#E6E8EC', '#F3E6CF', '#E6E0F3', '#DAE6F4', '#DCE8DF'];
+    const BG = ['#E6E8EC', '#FBEAED', '#EEE7F7', '#DAE6F4', '#E6ECFA'];
     const CHECKS = [
       ['id', 'Identity verified', 'Video ID check. Keep only the result, never the ID number.'],
       ['qual', 'Qualification verified', 'Degree certificate matches the university record.'],
@@ -734,7 +817,7 @@ class Component extends DCLogic {
     const active = apps.filter(a => a.stage !== 'Declined');
     const selId = S.sel && active.find(a => a.id === S.sel) ? S.sel : (active.find(a => a.stage === 'Documents') || active[0] || {}).id;
     const A = active.find(a => a.id === selId) || null;
-    const stages = STAGES.map((st, i) => { const items = active.filter(a => a.stage === st).map(a => ({ name: a.name, id: a.id, type: a.type, days: a.flag || (a.stage === 'Approved' ? 'Waiting for 2nd approval' : a.stage === 'Live' ? 'Live on site' : 'Applied ' + a.applied), noteInk: a.flag ? '#9B3B2A' : '#5F6662', on: selId === a.id ? 'true' : 'false', ring: selId === a.id ? '#2F5D50' : 'transparent', pick: () => this.setState({ sel: a.id, note: '', flash: '' }) })); if (st === 'Live') ['Touseef', 'Sister therapist (sample)'].forEach(n => items.push({ name: n, id: 'LIVE', type: 'Individual', days: 'Live on site', noteInk: '#5F6662', on: 'false', ring: 'transparent', pick: () => this.setState({ sec: 'ther' }) })); return { t: st, bg: BG[i], items, count: String(items.length) }; });
+    const stages = STAGES.map((st, i) => { const items = active.filter(a => a.stage === st).map(a => ({ name: a.name, id: a.id, type: a.type, days: a.flag || (a.stage === 'Approved' ? 'Waiting for 2nd approval' : a.stage === 'Live' ? 'Live on site' : 'Applied ' + a.applied), noteInk: a.flag ? '#9B3B2A' : '#555A66', on: selId === a.id ? 'true' : 'false', ring: selId === a.id ? '#1747A6' : 'transparent', pick: () => this.setState({ sel: a.id, note: '', flash: '' }) })); if (st === 'Live') ['Touseef', 'Sister therapist (sample)'].forEach(n => items.push({ name: n, id: 'LIVE', type: 'Individual', days: 'Live on site', noteInk: '#555A66', on: 'false', ring: 'transparent', pick: () => this.setState({ sec: 'ther' }) })); return { t: st, bg: BG[i], items, count: String(items.length) }; });
     const declined = apps.filter(a => a.stage === 'Declined');
     let sel = { img: PLACE.Sister, alt: '', hasPhoto: false, upLabel: 'Upload photo', upload: () => {}, adjust: () => {}, removePhoto: () => {}, name: 'No applicant selected', id: '', applied: '', stage: '', stageBg: '#EEE', progress: '0 of 8', facts: [], feeWarn: false, docs: [], checks: [], headline: '', tags: '', approvals: '', locked: true, canAdvance: false };
     let cantApprove = true, approveLabel = 'Approve', approveHint = '', approve = () => {};
@@ -751,8 +834,8 @@ class Component extends DCLogic {
         facts: [{ k: 'Therapy type', v: A.type }, { k: 'Qualification', v: A.qual }, { k: 'Registration', v: A.reg }, { k: 'Specialities', v: A.spec }, { k: 'Languages', v: A.langs }, { k: 'Sessions', v: A.mode }, { k: 'Matches clients asking for', v: A.gender + ' therapist' }, { k: 'Proposed fee', v: '₹' + A.fee.toLocaleString('en-IN') + ' per session' }],
         feeWarn: !feeOk, fixFee: () => { A.fee = 2000; log('Agreed fee set to ₹2,000 for ' + A.id, A.id); commit('Fee updated to ₹2,000.'); },
         locked: isLive,
-        docs: [['Degree certificate (PDF)', D.qual ? 'Verified' : 'To check', D.qual], ['Registration / licence', D.reg ? 'Verified' : 'To check', D.reg], ['CV and supervision history', 'Received', 1], ['Signed agreement', D.agree ? 'Signed' : 'Not yet', D.agree]].map(([t, s, ok]) => ({ t, s, bg: ok ? '#DCE8DF' : '#F3E6CF', link: S.docLink === A.id + t ? 'Private link ready · expires in 15 min' : 'View (15-min link)', view: () => { log('Opened “' + t + '” for ' + A.id, A.id); this.setState({ docLink: A.id + t, tick: S.tick + 1 }); } })),
-        checks: CHECKS.map(c => ({ t: c[1], d: c[2], done: !!D[c[0]], bg: D[c[0]] ? '#EEF4EF' : '#FAF7F2', toggle: () => { A.done = Object.assign({}, D, { [c[0]]: !D[c[0]] }); log((A.done[c[0]] ? 'Ticked “' : 'Unticked “') + c[1] + '” for ' + A.id, A.id); commit(''); } })),
+        docs: [['Degree certificate (PDF)', D.qual ? 'Verified' : 'To check', D.qual], ['Registration / licence', D.reg ? 'Verified' : 'To check', D.reg], ['CV and supervision history', 'Received', 1], ['Signed agreement', D.agree ? 'Signed' : 'Not yet', D.agree]].map(([t, s, ok]) => ({ t, s, bg: ok ? '#E6ECFA' : '#FBEAED', link: S.docLink === A.id + t ? 'Private link ready · expires in 15 min' : 'View (15-min link)', view: () => { log('Opened “' + t + '” for ' + A.id, A.id); this.setState({ docLink: A.id + t, tick: S.tick + 1 }); } })),
+        checks: CHECKS.map(c => ({ t: c[1], d: c[2], done: !!D[c[0]], bg: D[c[0]] ? '#EEF4EF' : '#F6F8FE', toggle: () => { A.done = Object.assign({}, D, { [c[0]]: !D[c[0]] }); log((A.done[c[0]] ? 'Ticked “' : 'Unticked “') + c[1] + '” for ' + A.id, A.id); commit(''); } })),
         headline: 'Licensed therapist · ' + A.spec, tags: A.langs + ' · ' + A.mode,
         ...photoUI(A.id, A.name, A.gender),
         approvals: ap.length ? 'Approved by: ' + ap.join(', ') + (ap.length < 2 ? '. Needs a second, different admin.' : '.') : 'Goes live on the Therapists page only after approval by two different admins.',
@@ -781,7 +864,7 @@ class Component extends DCLogic {
     // therapists
     const paused = ST.get('shura.paused', []);
     const allT = [{ id: 'touseef', name: 'Touseef', gender: 'Brother', line: 'CBT · Individual and couples · English', meta: 'Brother · ₹1,200 per session · Video' }, { id: 'sister', name: 'Sister therapist (sample)', gender: 'Sister', line: 'Family, child and couple support · English, Arabic', meta: 'Sister · ₹1,500 per session · Video, Audio' }].concat(live.map(x => ({ id: x.id, name: x.name, gender: x.gender, line: x.concern.join(', ') + ' · ' + x.langs.join(', '), meta: x.gender + ' · ₹' + x.fee.toLocaleString('en-IN') + ' per session · ' + x.mode.join(', ') })));
-    const ther = allT.map(x => { const p = paused.includes(x.id); return Object.assign(photoUI(x.id, x.name, x.gender), { name: x.name, line: x.line, meta: x.meta, status: p ? 'Paused' : 'Active', bg: p ? '#F3E6CF' : '#DCE8DF', toggleLabel: p ? 'Resume profile' : 'Pause profile', toggle: () => { const np = p ? paused.filter(i => i !== x.id) : paused.concat(x.id); save('shura.paused', np); log((p ? 'Resumed ' : 'Paused ') + x.name + '’s profile'); this.setState({ tick: S.tick + 1, flash: x.name + (p ? ' is visible again on the Therapists page.' : ' is hidden from the Therapists page.'), flashBad: false }); } }); });
+    const ther = allT.map(x => { const p = paused.includes(x.id); return Object.assign(photoUI(x.id, x.name, x.gender), { name: x.name, line: x.line, meta: x.meta, status: p ? 'Paused' : 'Active', bg: p ? '#FBEAED' : '#E6ECFA', toggleLabel: p ? 'Resume profile' : 'Pause profile', toggle: () => { const np = p ? paused.filter(i => i !== x.id) : paused.concat(x.id); save('shura.paused', np); log((p ? 'Resumed ' : 'Paused ') + x.name + '’s profile'); this.setState({ tick: S.tick + 1, flash: x.name + (p ? ' is visible again on the Therapists page.' : ' is hidden from the Therapists page.'), flashBad: false }); } }); });
     // bookings
     const users = ST.get('shura.user', null);
     const clientName = users ? (users.name || users.email) : 'Client';
@@ -794,14 +877,14 @@ class Component extends DCLogic {
     const allB = real.concat(SAMPLE);
     const isUp = (b) => b.status === 'booked' && new Date(b.start).getTime() > now.getTime();
     const BT = [['all', 'All'], ['up', 'Upcoming'], ['cx', 'Cancelled']];
-    const bookTabs = BT.map(([k, t]) => { const on = S.bookTab === k; return { t: t + ' (' + allB.filter(b => k === 'all' || (k === 'up' ? isUp(b) : b.status === 'cancelled')).length + ')', on: on ? 'true' : 'false', bg: on ? '#1E2522' : '#FFFFFF', ink: on ? '#FFFFFF' : '#1F2522', ring: on ? '#1E2522' : '#D3C9B8', pick: () => this.setState({ bookTab: k }) }; });
+    const bookTabs = BT.map(([k, t]) => { const on = S.bookTab === k; return { t: t + ' (' + allB.filter(b => k === 'all' || (k === 'up' ? isUp(b) : b.status === 'cancelled')).length + ')', on: on ? 'true' : 'false', bg: on ? '#1747A6' : '#FFFFFF', ink: on ? '#FFFFFF' : '#191919', ring: on ? '#1747A6' : '#C9D5F0', pick: () => this.setState({ bookTab: k }) }; });
     const shown = allB.filter(b => S.bookTab === 'all' || (S.bookTab === 'up' ? isUp(b) : b.status === 'cancelled'));
     const cancelB = (b) => {
       if (String(b.id).indexOf('S-') === 0) { const smp = SAMPLE.map(x => x.id === b.id ? Object.assign({}, x, { status: 'cancelled', refunded: !x.free, why: 'Cancelled by Shura · full refund' }) : x); save('shura.admin.sampleBookings', smp); }
       else { ST.saveBookings(ST.bookings().map(x => x.id === b.id ? Object.assign({}, x, { status: 'cancelled', refunded: !x.free, byShura: true, why: 'Cancelled by Shura · full refund' }) : x)); }
       log('Cancelled booking ' + b.id + ' with full refund'); this.setState({ tick: S.tick + 1, flash: 'Booking ' + b.id + ' cancelled. The client gets a full refund and a free rebooking.', flashBad: false });
     };
-    const bookings = shown.map(b => ({ id: b.id, when: fmt(b.start), client: b.client, tname: b.tname, status: b.status === 'booked' ? (isUp(b) ? 'Upcoming' : 'Completed') : b.status === 'rescheduled' ? 'Rescheduled' : 'Cancelled', bg: b.status === 'cancelled' ? '#F7DECF' : isUp(b) ? '#DCE8DF' : '#E6E8EC', amount: b.free ? 'First session · free' : b.feeText, canCancel: isUp(b), cancel: () => cancelB(b) }));
+    const bookings = shown.map(b => ({ id: b.id, when: fmt(b.start), client: b.client, tname: b.tname, status: b.status === 'booked' ? (isUp(b) ? 'Upcoming' : 'Completed') : b.status === 'rescheduled' ? 'Rescheduled' : 'Cancelled', bg: b.status === 'cancelled' ? '#FDE7EC' : isUp(b) ? '#E6ECFA' : '#E6E8EC', amount: b.free ? 'First session · free' : b.feeText, canCancel: isUp(b), cancel: () => cancelB(b) }));
     // payments
     const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
     const paidB = allB.filter(b => !b.free && b.fee > 0);
@@ -812,8 +895,8 @@ class Component extends DCLogic {
     const net = collected - refunded;
     const cs = (ST.get('shura.admin.settings', {})['Shura commission'] || {}).v || '30%';
     const cp = Math.min(100, Math.max(0, parseFloat(cs) || 30)) / 100;
-    const payTiles = [{ k: 'Collected', v: inr(collected), n: paidB.length + ' paid sessions', bg: '#FFFFFF' }, { k: 'Refunded', v: inr(refunded), n: refundList.length + ' refunds', bg: '#F7DECF' }, { k: 'Shura commission (' + Math.round(cp * 100) + '%)', v: inr(net * cp), n: 'Gateway fee paid from this share', bg: '#F3E6CF' }, { k: 'Therapist payouts (' + Math.round((1 - cp) * 100) + '%)', v: inr(net * (1 - cp)), n: 'Paid weekly on Monday', bg: '#DCE8DF' }];
-    const refunds = refundList.map(b => { const done = doneR.includes(b.id); return { amount: inr(b.fee), client: b.client, tname: b.tname, why: b.why || (b.byShura ? 'Cancelled by Shura' : 'Client cancelled more than 4 hours before'), status: done ? 'Processed · 5–7 business days' : 'Pending', bg: done ? '#DCE8DF' : '#F3E6CF', pending: !done, done: () => { save('shura.admin.refundsDone', doneR.concat(b.id)); log('Marked refund for ' + b.id + ' as processed (' + inr(b.fee) + ')'); this.setState({ tick: S.tick + 1, flash: 'Refund marked as processed.', flashBad: false }); } }; });
+    const payTiles = [{ k: 'Collected', v: inr(collected), n: paidB.length + ' paid sessions', bg: '#FFFFFF' }, { k: 'Refunded', v: inr(refunded), n: refundList.length + ' refunds', bg: '#FDE7EC' }, { k: 'Shura commission (' + Math.round(cp * 100) + '%)', v: inr(net * cp), n: 'Gateway fee paid from this share', bg: '#FBEAED' }, { k: 'Therapist payouts (' + Math.round((1 - cp) * 100) + '%)', v: inr(net * (1 - cp)), n: 'Paid weekly on Monday', bg: '#E6ECFA' }];
+    const refunds = refundList.map(b => { const done = doneR.includes(b.id); return { amount: inr(b.fee), client: b.client, tname: b.tname, why: b.why || (b.byShura ? 'Cancelled by Shura' : 'Client cancelled more than 4 hours before'), status: done ? 'Processed · 5–7 business days' : 'Pending', bg: done ? '#E6ECFA' : '#FBEAED', pending: !done, done: () => { save('shura.admin.refundsDone', doneR.concat(b.id)); log('Marked refund for ' + b.id + ' as processed (' + inr(b.fee) + ')'); this.setState({ tick: S.tick + 1, flash: 'Refund marked as processed.', flashBad: false }); } }; });
     // hub
     const hubAll = ST.hubPosts();
     const TOPICS = ['General', 'Strength', 'Forgiveness', 'Patience', 'Depression', 'Anxiety'];
@@ -822,11 +905,11 @@ class Component extends DCLogic {
     const want = []; this._mtried = this._mtried || {};
     const murl = (id) => { const u = SHURA_MEDIA.cached(id); if (!u && !this._mtried[id]) { this._mtried[id] = 1; want.push(id); } return u; };
     const saveHub = (m, extra) => { save('shura.admin.hub', hubAll); log(m); this.setState(Object.assign({ tick: S.tick + 1, flash: m + '.', flashBad: false, hubDel: null }, extra || {})); };
-    const pill = (on, t, pick) => ({ t, on: on ? 'true' : 'false', bg: on ? '#1E2522' : '#FFFFFF', ink: on ? '#FFFFFF' : '#1F2522', ring: on ? '#1E2522' : '#D3C9B8', pick });
+    const pill = (on, t, pick) => ({ t, on: on ? 'true' : 'false', bg: on ? '#1747A6' : '#FFFFFF', ink: on ? '#FFFFFF' : '#191919', ring: on ? '#1747A6' : '#C9D5F0', pick });
     const blank = () => ({ t: '', type: 'Article', topic: 'General', sum: '', body: '', verse: '', ref: '', media: [] });
     const openEd = (h) => this.setState({ hubEd: h ? h.id : 'new', hubErr: '', hubDel: null, flash: '', hf: h ? { t: h.t || '', type: h.type || 'Article', topic: h.topic || 'General', sum: h.sum || '', body: h.body || '', verse: h.verse || '', ref: h.ref || '', media: (h.media || []).slice() } : blank() });
     const hub = hubAll.map(h => { const verse = h.type === 'Verse'; const pub = h.status === 'Published'; const checked = (h.checks || []).includes(me); const cover = (() => { const m = (h.media || []).find(x => x.kind === 'image'); return m ? murl(m.id) : ''; })(); const nm = (h.media || []).length; const delArm = S.hubDel === h.id;
-      return { t: h.t, meta: h.type + (h.topic && h.topic !== 'General' ? ' · ' + h.topic : '') + ' · by ' + h.by + (nm ? ' · ' + nm + (nm === 1 ? ' file' : ' files') : '') + (verse && (h.checks || []).length ? ' · checked by ' + h.checks.join(', ') : ''), status: h.status, bg: pub ? '#DCE8DF' : '#F3E6CF', cover, hasCover: !!cover, canPublish: !pub && !(verse && checked && (h.checks || []).length < 2), pubLabel: verse && (h.checks || []).length < 1 ? 'Check wording & reference' : 'Publish', canUnpublish: pub,
+      return { t: h.t, meta: h.type + (h.topic && h.topic !== 'General' ? ' · ' + h.topic : '') + ' · by ' + h.by + (nm ? ' · ' + nm + (nm === 1 ? ' file' : ' files') : '') + (verse && (h.checks || []).length ? ' · checked by ' + h.checks.join(', ') : ''), status: h.status, bg: pub ? '#E6ECFA' : '#FBEAED', cover, hasCover: !!cover, canPublish: !pub && !(verse && checked && (h.checks || []).length < 2), pubLabel: verse && (h.checks || []).length < 1 ? 'Check wording & reference' : 'Publish', canUnpublish: pub,
       edit: () => openEd(h),
       delLabel: delArm ? 'Confirm delete' : 'Delete', delBg: delArm ? '#9B3B2A' : '#FFFFFF', delInk: delArm ? '#FFFFFF' : '#9B3B2A',
       del: () => { if (!delArm) return this.setState({ hubDel: h.id, flash: 'Press “Confirm delete” to remove “' + h.t + '” and its files for good.', flashBad: true }); (h.media || []).forEach(m => SHURA_MEDIA.del(m.id)); hubAll.splice(hubAll.indexOf(h), 1); saveHub('Deleted “' + h.t + '” from Shura Hub', S.hubEd === h.id ? { hubEd: null, hf: null } : null); },
@@ -871,7 +954,7 @@ class Component extends DCLogic {
     if (want.length) SHURA_MEDIA.load(want).then(() => this.setState({ tick: (this.state.tick || 0) + 1 }));
     // data requests
     const dr = ST.get('shura.admin.data', null) || [{ id: 'D1', kind: 'Download my data', who: 'Client A.K.', got: '27 Nov', due: '27 Dec', status: 'Open' }, { id: 'D2', kind: 'Delete my account', who: 'Client Z.H.', got: '24 Nov', due: '24 Dec', status: 'Open' }, { id: 'D3', kind: 'Correct my name', who: 'Client R.S.', got: '15 Nov', due: '15 Dec', status: 'Completed' }];
-    const dataReqs = dr.map(d => { const open = d.status === 'Open'; return { kind: d.kind, who: d.who, got: d.got, due: d.due, status: d.status, bg: open ? '#F3E6CF' : '#DCE8DF', open, doLabel: d.kind.indexOf('Delete') === 0 ? 'Delete & confirm' : d.kind.indexOf('Download') === 0 ? 'Send secure download link' : 'Mark corrected', complete: () => { d.status = 'Completed'; save('shura.admin.data', dr); log('Completed data request ' + d.id + ' (' + d.kind + ', ' + d.who + ')'); this.setState({ tick: S.tick + 1, flash: 'Request completed and the client notified (demo: no email sent).', flashBad: false }); } }; });
+    const dataReqs = dr.map(d => { const open = d.status === 'Open'; return { kind: d.kind, who: d.who, got: d.got, due: d.due, status: d.status, bg: open ? '#FBEAED' : '#E6ECFA', open, doLabel: d.kind.indexOf('Delete') === 0 ? 'Delete & confirm' : d.kind.indexOf('Download') === 0 ? 'Send secure download link' : 'Mark corrected', complete: () => { d.status = 'Completed'; save('shura.admin.data', dr); log('Completed data request ' + d.id + ' (' + d.kind + ', ' + d.who + ')'); this.setState({ tick: S.tick + 1, flash: 'Request completed and the client notified (demo: no email sent).', flashBad: false }); } }; });
     // audit
     const fullLog = audit.slice(0, 80).map(l => ({ when: fmt(l.when), who: l.who, a: l.a }));
     const logCsvUrl = 'data:text/csv;charset=utf-8,' + encodeURIComponent(['When,Who,Action'].concat(audit.map(l => [l.when, l.who, l.a].map(esc).join(','))).join('\n'));
@@ -881,13 +964,13 @@ class Component extends DCLogic {
     const TITLES = { onb: ['Therapist onboarding', 'Review applications, verify credentials and publish profiles. Every action is recorded in the audit log.'], ther: ['Therapists', 'Live profiles on the site. Pause a profile to hide it from new bookings.'], book: ['Bookings', 'Every session booked on Shura. Admins see who and when, never what is said.'], pay: ['Payments & refunds', 'Money in, refunds out, and the split with therapists set in Settings.'], hub: ['Hub content', 'Write, check and publish articles, podcasts, videos and verses, with pictures, PDFs, video and audio.'], site: ['Edit website', 'Change words, swap pictures or remove parts of the public website. Changes go live straight away.'], data: ['Data requests', 'Requests to see, correct or delete personal data.'], log: ['Audit log', 'Who did what, and when.'] };
     const SECS2 = SECS.filter(([k]) => MYP.includes(k));
     const SEC = MYP.includes(S.sec) ? S.sec : (SECS2[0] || ['onb'])[0];
-    const nav = SECS2.map(([k, t, badge]) => { const on = SEC === k; return { t, badge, cur: on ? 'page' : 'false', bg: on ? 'rgba(237,183,102,.16)' : 'transparent', ink: on ? '#EDB766' : '#E9E2D6', go: () => { this.setState({ sec: k, flash: '', siteConfirm: false, hubDel: null }); try { history.replaceState(null, '', location.pathname); } catch (e) {} } }; });
-    const admins = ADM.map(a => { const on = a.n === me; return { n: a.n, r: a.r, on: on ? 'true' : 'false', bg: on ? 'rgba(237,183,102,.16)' : 'transparent', ring: on ? '#EDB766' : 'rgba(255,255,255,.15)', pick: () => { save('shura.admin.me', a.n); log('Switched acting admin to ' + a.n); this.setState({ tick: S.tick + 1, flash: 'Now acting as ' + a.n + '.', flashBad: false }); } }; });
+    const nav = SECS2.map(([k, t, badge]) => { const on = SEC === k; return { t, badge, cur: on ? 'page' : 'false', bg: on ? 'rgba(255,255,255,.18)' : 'transparent', ink: on ? '#FFFFFF' : '#EEF2FB', go: () => { this.setState({ sec: k, flash: '', siteConfirm: false, hubDel: null }); try { history.replaceState(null, '', location.pathname); } catch (e) {} } }; });
+    const admins = ADM.map(a => { const on = a.n === me; return { n: a.n, r: a.r, on: on ? 'true' : 'false', bg: on ? 'rgba(255,255,255,.18)' : 'transparent', ring: on ? '#F291A3' : 'rgba(255,255,255,.15)', pick: () => { save('shura.admin.me', a.n); log('Switched acting admin to ' + a.n); this.setState({ tick: S.tick + 1, flash: 'Now acting as ' + a.n + '.', flashBad: false }); } }; });
     const is = {}; SECS.forEach(([k]) => { is[k] = SEC === k; });
     const val = (e) => (e && e.target ? e.target.value : '');
-    const invGender = ['Sister', 'Brother'].map(t => { const on = S.invG === t; return { t, on: on ? 'true' : 'false', bg: on ? '#1E2522' : '#FFFFFF', ink: on ? '#FFFFFF' : '#1F2522', ring: on ? '#1E2522' : '#D3C9B8', pick: () => this.setState({ invG: t }) }; });
+    const invGender = ['Sister', 'Brother'].map(t => { const on = S.invG === t; return { t, on: on ? 'true' : 'false', bg: on ? '#1747A6' : '#FFFFFF', ink: on ? '#FFFFFF' : '#191919', ring: on ? '#1747A6' : '#C9D5F0', pick: () => this.setState({ invG: t }) }; });
     return {
-      ...guard, canSettings: MYP.includes('settings'), is, nav, admins, me, title: TITLES[SEC][0], sub: TITLES[SEC][1], flash: S.flash, flashBg: S.flashBad ? '#F7DECF' : '#DCE8DF',
+      ...guard, canSettings: MYP.includes('settings'), is, nav, admins, me, title: TITLES[SEC][0], sub: TITLES[SEC][1], flash: S.flash, flashBg: S.flashBad ? '#FDE7EC' : '#E6ECFA',
       stages, sel, selLog, cantApprove, approveOpacity: cantApprove ? .45 : 1, approveLabel, approveHint, approve, requestChanges, decline,
       note: S.note, setNote: (e) => this.setState({ note: val(e) }),
       hasDeclined: declined.length > 0, declinedList: declined.map(a => a.name + ' (' + a.id + ')').join(', '),

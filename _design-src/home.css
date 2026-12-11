@@ -134,7 +134,7 @@ img{max-width:100%;height:auto;display:block}
 .feat .ftx span{color:var(--mut)}
 .feat .ftx .more{color:var(--p)}
 .values{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:40px 0 0;padding:0;list-style:none}
-.values li{display:flex;align-items:baseline;gap:8px;padding:12px 22px;border-radius:30px;background:rgba(255,255,255,.72)}
+.values li{display:flex;align-items:baseline;gap:8px;padding:12px 22px;border-radius:30px;background:#FFFFFF}
 .values strong{font-weight:900;color:var(--p)}.values span{color:#22304F}
 .halfgrad{background:linear-gradient(180deg,#FFF 0%,#FFF 55%,#F8DAE0 100%)}
 .halfgrad .cards4{margin-top:44px}
@@ -152,7 +152,7 @@ img{max-width:100%;height:auto;display:block}
 .th.join{align-items:flex-start;justify-content:center;gap:12px;padding:32px;background:var(--pk3);border-color:var(--pk2)}
 .th.join strong{font-size:24px;font-weight:900}
 .th.join span{color:#3A3F4C}
-.ctacard{position:relative;overflow:hidden;padding:clamp(44px,6vw,80px) clamp(24px,5vw,80px);border-radius:40px;background:linear-gradient(120deg,#1747A6 0%,#3B67BF 55%,#C77A97 100%);color:#FFF;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.ctacard{position:relative;overflow:hidden;padding:clamp(44px,6vw,80px) clamp(24px,5vw,80px);border-radius:40px;background:linear-gradient(120deg,#1747A6 0%,#3B67BF 55%,#A4506F 100%);color:#FFF;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
 .ctacard .ar{margin:0;font-family:"Amiri Quran",serif;font-size:clamp(26px,3vw,40px);line-height:1.9;direction:rtl}
 .ctacard .en{margin:0;max-width:720px;font-size:19px;line-height:1.6}
 .ctacard .en span{display:block;margin-top:4px;font-size:15px;opacity:.9}

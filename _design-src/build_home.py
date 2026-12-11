@@ -1,6 +1,6 @@
 import re
 D='/home/claude/shura-demo/'
-src=open(D+'index.html').read()
+src=open('/home/claude/orig/index.html').read()
 tpl=open('/home/claude/v2/home_tpl.html').read().strip()
 assert tpl.endswith('</div>'); tpl=tpl[:-len('</div>')].rstrip()+'\n'
 css=open('/home/claude/v2/home.css').read()
@@ -37,5 +37,5 @@ V2='''    const DD = S.dd || null;
 anchor='    return Object.assign(nlVals, calmVals, userVals, {'
 assert s.count(anchor)==1
 s=s.replace(anchor, V2+'    return Object.assign(v2, nlVals, calmVals, userVals, {')
-open(D+'home-v2.html','w').write(s)
+open(D+'index.html','w').write(s)
 print('written', len(s))

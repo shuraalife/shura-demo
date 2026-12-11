@@ -10,52 +10,187 @@
 <meta property="og:title" content="Shura — Book a session">
 <meta property="og:description" content="Book a session with your Shura therapist in your local time zone.">
 <meta property="og:image" content="assets/img/video-cover.jpg">
-<meta name="theme-color" content="#1E2522">
+<meta name="theme-color" content="#1747A6">
 <link rel="icon" href="assets/img/icon.png">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Inter:wght@400;500;600;700&amp;family=Lora:ital,wght@0,600;1,500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Nunito:wght@600;700;800;900&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap">
 <style>
 body{margin:0}
-a{color:#2F5D50}
+a{color:#1747A6}
 button{font:inherit;cursor:pointer}
 button:disabled{cursor:not-allowed}
 .ar{font-family:"Amiri Quran",serif;direction:rtl}
 </style>
-<style>:focus-visible{outline:3px solid #C98B2F!important;outline-offset:2px}.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
+<style>.demo-bar{position:sticky;top:0;z-index:50;background:#1747A6;color:#FFFFFF;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 <script src="assets/dc-lite.js" defer></script>
+<style>
+:root{--p:#1747A6;--p2:#3B67BF;--pk:#F291A3;--pk2:#F2BBC5;--pk3:#FBEAED;--ink:#191919;--mut:#555A66;--navy:#0F2A63;--grad:linear-gradient(45deg,#8BACEE,#F7D3DA);--soft:linear-gradient(120deg,#DCE6FB 0%,#EEE7F7 45%,#FBE3E8 100%)}
+*{box-sizing:border-box}
+body{margin:0;background:#FFFFFF;color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.hd img,.ft img{display:block}
+.sronly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--p);color:#FFF;padding:10px 16px;border-radius:30px}.skip:focus{left:12px}
+:focus-visible{outline:3px solid #F291A3!important;outline-offset:3px}
+.hd strong,.ft strong,.pbanner h1,.brand span,.btn,.nl,.eyebrow{font-family:Nunito,system-ui,sans-serif}
+.wrap{width:min(1240px,100% - 64px);margin:0 auto}
+.center{text-align:center}
+.eyebrow{margin:0 0 10px;font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p)}
+.eyebrow.dark{color:var(--navy)}
+.h2{margin:0;font-size:clamp(30px,3.4vw,48px);font-weight:900;line-height:1.12;letter-spacing:-.01em;color:var(--ink)}
+.body{margin:0;color:var(--mut);font-size:18px;line-height:1.7}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:30px;border:2px solid transparent;font-weight:800;font-size:16px;line-height:1.2;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(23,71,166,.18)}
+.btn.dark{background:#191919;color:#FFF}
+.btn.blue{background:var(--p);color:#FFF}
+.btn.blue:hover{background:#123a8a}
+.btn.ghost{border-color:var(--p);color:var(--p);background:#FFF}
+.btn.white{background:#FFF;color:var(--p)}
+.btn.line{border-color:#FFF;color:#FFF}
+.btn.sm{padding:10px 18px;font-size:15px}
+/* header */
+.hd{position:sticky;top:0;z-index:60;background:#FFF;box-shadow:0 1px 0 rgba(25,25,25,.08)}
+.hdrow{display:flex;align-items:center;justify-content:space-between;gap:20px;height:88px}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand span{font-size:22px;font-weight:900;letter-spacing:.16em;color:var(--p)}
+.nav{display:flex;align-items:center;gap:6px}
+.nl{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border:0;background:none;border-radius:20px;font-size:16px;font-weight:700;color:var(--ink)}
+.nl:hover,.nl.on{color:var(--p)}
+.nl.on{position:relative}.nl.on::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:var(--p)}
+.dd{position:relative}
+.ddm{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(6px);min-width:280px;padding:10px;border-radius:22px;background:#FFF;box-shadow:0 18px 50px rgba(15,42,99,.16);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.ddm::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.dd:hover .ddm,.dd:focus-within .ddm,.dd.open .ddm{opacity:1;visibility:visible;transform:translateX(-50%)}
+.dd.shut .ddm,.dd.shut:hover .ddm,.dd.shut:focus-within .ddm{opacity:0;visibility:hidden}
+.dd:hover .nl svg,.dd.open .nl svg{transform:rotate(180deg)}
+.nl svg{transition:transform .2s}
+.ddm a{display:flex;flex-direction:column;padding:10px 14px;border-radius:14px}
+.ddm a:hover,.ddm a:focus-visible{background:var(--pk3)}
+.ddm strong{font-size:15px;color:var(--ink)}
+.ddm span{font-size:14px;color:var(--mut)}
+.hdact{display:flex;align-items:center;gap:8px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(25,25,25,.15);background:#FFF;align-items:center;justify-content:center;color:var(--ink)}
+.mnav{display:flex;flex-direction:column;padding:8px 24px 22px;border-top:1px solid rgba(25,25,25,.08);max-height:calc(100vh - 88px);overflow:auto}
+.mnav a{padding:12px 4px;font-family:Nunito,sans-serif;font-weight:800;font-size:17px;border-bottom:1px solid rgba(25,25,25,.06)}
+.mnav a.sub{padding-left:18px;font-weight:600;font-size:16px;color:var(--mut)}
+.mnav .msign{padding:12px 4px;border:0;border-bottom:1px solid rgba(25,25,25,.06);background:none;text-align:left;font-family:Nunito,sans-serif;font-weight:800;font-size:17px;color:#8A2E45}
+.mnav .mh{padding:14px 4px 4px;font-family:Nunito,sans-serif;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--p)}
+.mnav .btn{margin-top:16px;justify-content:center;border-bottom:0}
+@media (max-width:1100px){.nav{display:none}.burger{display:inline-flex}.hdact .login{display:none}}
+@media (max-width:520px){.hdact .btn.dark{display:none}.hdrow{height:72px}}
+footer.ft{display:block;padding:64px 0 0;background:var(--pk3);color:#33384A}
+.ftgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px}
+@media (max-width:900px){.ftgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.ftgrid{grid-template-columns:1fr}}
+footer.ft h2{margin:0 0 12px;font-family:Nunito,sans-serif;font-weight:900;font-size:18px;color:var(--ink)}
+footer.ft .ftgrid>div{display:flex;flex-direction:column;gap:8px}
+footer.ft a:hover{color:var(--p)}
+footer.ft .small{font-size:15px;color:var(--mut)}
+.ftb p{margin:6px 0 0;max-width:360px}
+.ftbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:48px;padding:22px 0 28px;border-top:1px solid rgba(25,25,25,.1);font-size:15px;color:var(--mut)}
+
+#dc-root [style*="font-family: Inter"]{font-family:"Source Sans 3",system-ui,sans-serif!important}
+#dc-root [style*="font-family: Lora"]{font-family:Nunito,system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.005em}
+#dc-root h1,#dc-root h2,#dc-root h3{font-family:Nunito,system-ui,sans-serif}
+.mdet{display:none}.mdet summary{list-style:none}.mdet summary::-webkit-details-marker{display:none}
+.mdet[open] .mnav{position:absolute;left:0;right:0;top:100%;background:#FFF;box-shadow:0 20px 40px rgba(15,42,99,.15)}
+@media (max-width:1100px){.mdet{display:block}}
+.pbanner{position:relative;overflow:hidden;background:linear-gradient(120deg,#DCE6FB 0%,#EEE7F7 45%,#FBE3E8 100%);padding:clamp(40px,6vw,76px) 0 clamp(36px,5vw,64px);text-align:center}
+.pbanner .curves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pbanner .wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
+.pbanner h1{margin:0;font-family:Nunito,system-ui,sans-serif!important;font-size:clamp(34px,4.4vw,60px)!important;font-weight:900!important;line-height:1.08;letter-spacing:-.015em;color:#191919!important;max-width:900px}
+.crumbs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:0;padding:8px 18px;border-radius:30px;background:rgba(255,255,255,.75);font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:15px;color:#555A66;list-style:none}
+.crumbs a{color:#1747A6}.crumbs li+li::before{content:"›";margin-right:8px;color:#8A8FA0}
+.crumbs [aria-current]{color:#191919}
+.dd.here>.nl{color:var(--p)}
+.bnote{margin:0;padding:6px 14px;border-radius:20px;background:#FDE7EC;color:#7A2238;font-size:14px;font-weight:700}
+</style>
 </head>
 <body>
 <div class="demo-bar" role="note">Preview · everything works in your browser, but no real accounts, payments or video calls are created</div>
 <div id="dc-root"></div>
 <template id="dc">
 
-<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4EFE8">
-<div style="flex: 1 0 auto; background: #F4EFE8; color: #1F2522; font-family: Inter, system-ui, sans-serif">
-  <header style="max-width: 1200px; margin: 0 auto; padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px">
-    <a href="index.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1F2522"><span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="Shura" width="52" height="35" style="display: block; width: 52px; height: 35px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 11px; font-weight: 600; letter-spacing: 4px; padding-left: 4px; color: #1F2522">SHURA</span></span></a>
-    <span style="padding: 6px 12px; border-radius: 8px; background: #F7DECF; color: #7A3A28; font-size: 12px; font-weight: 700">Payments in test mode until the company is registered</span>
-  </header>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F6F8FE">
+<div style="flex: 1 0 auto; background: #F6F8FE; color: #191919; font-family: Inter, system-ui, sans-serif">
+  <header class="hd">
+  <div class="wrap hdrow">
+    <a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.png" alt="" width="46" height="31"><span>SHURA</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" class="nl">Home</a>
+      <a href="about.html" class="nl">About us</a>
+      <div class="dd">
+        <button type="button" class="nl" aria-controls="dd-svc">Services <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <div class="ddm" id="dd-svc">
+          <a href="services.html"><strong>Individual therapy</strong><span>One-to-one support for you</span></a>
+          <a href="services.html"><strong>Couple therapy</strong><span>Marriage and pre-marriage</span></a>
+          <a href="services.html"><strong>Family therapy</strong><span>Healing together at home</span></a>
+          <a href="services.html"><strong>Child therapy</strong><span>Children and teenagers</span></a>
+          <a href="get-started.html"><strong>How it works</strong><span>From sign-up to first session</span></a>
+        </div>
+      </div>
+      <a href="therapists.html" aria-current="page" class="nl on">Therapists</a>
+      <div class="dd">
+        <button type="button" class="nl" aria-controls="dd-res">Resources <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <div class="ddm" id="dd-res">
+          <a href="shura-hub.html"><strong>Shura Hub</strong><span>Articles, podcasts, videos, verses</span></a>
+          <a href="calm-corner.html"><strong>Calm Corner</strong><span>Breathing, dhikr and calm tools</span></a>
+          <a href="newsletter.html"><strong>Newsletter</strong><span>Stay close to Shura</span></a>
+          <a href="for-therapists.html"><strong>For therapists</strong><span>Join our team</span></a>
+        </div>
+      </div>
+      <a href="help.html" class="nl">Help</a>
+    </nav>
+    <div class="hdact">
+      
+      <a href="my-space.html" class="nl login">My space</a>
+      <a href="book-a-session.html" class="btn dark">Book a session</a>
+      <details class="mdet"><summary class="burger" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></summary><nav id="mnav" class="mnav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About us</a>
+      <span class="mh">Services</span>
+      <a href="services.html" class="sub">Individual, couple, family and child therapy</a>
+      <a href="get-started.html" class="sub">How it works</a>
+      <a href="therapists.html">Therapists</a>
+      <span class="mh">Resources</span>
+      <a href="shura-hub.html" class="sub">Shura Hub</a>
+      <a href="calm-corner.html" class="sub">Calm Corner</a>
+      <a href="newsletter.html" class="sub">Newsletter</a>
+      <a href="for-therapists.html" class="sub">For therapists</a>
+      <a href="help.html">Help</a>
+      
+      <a href="my-space.html">My space</a>
+      <a href="book-a-session.html" class="btn dark">Book a session</a>
+    </nav></details>
+      
+    </div>
+  </div>
+  
+</header>
+<section class="pbanner"><svg class="curves" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 300 C 260 200, 420 420, 760 320 S 1240 140, 1500 240" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2"></path><path d="M980 -20 C 1080 80, 1320 60, 1460 150" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="2"></path></svg><div class="wrap"><nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="index.html">Home</a></li><li><a href="therapists.html">Therapists</a></li><li><span aria-current="page">Book a session</span></li></ol></nav><h1>Book a session</h1><p class="bnote">Payments are in test mode until the company is registered</p></div></section>
+
 
   <div style="max-width: 1200px; margin: 0 auto; padding: 8px 28px 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-    <aside style="flex: 1 1 300px; max-width: 380px; padding: 22px; border-radius: 26px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(40,30,10,.04), 0 10px 28px rgba(40,30,10,.07); display: flex; flex-direction: column; gap: 14px">
+    <aside style="flex: 1 1 300px; max-width: 380px; padding: 22px; border-radius: 26px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15,42,99,.04), 0 10px 28px rgba(15,42,99,.07); display: flex; flex-direction: column; gap: 14px">
       <img src="{{th.img}}" alt="Placeholder portrait of {{th.name}}" style="width: 100%; height: 220px; object-fit: cover; object-position: center 20%; border-radius: 20px">
-      <div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-size: 22px; font-weight: 700">{{th.name}}</h2><span style="font-size: 14px; color: #5F6662">{{th.role}}</span></div>
-      <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3E4642">{{th.line}}</p>
-      <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{th.chips}}" as="c" hint-placeholder-count="3"><span style="padding: 5px 10px; border-radius: 999px; background: #E4EDE6; font-size: 12px; font-weight: 600">{{c}}</span></sc-for></div>
-      <div style="padding: 14px; border-radius: 16px; background: #FAF7F2; display: flex; justify-content: space-between; font-size: 15px"><span>Session fee</span><strong>{{fee}}</strong></div>
-      <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 600; color: #5F6662">Change therapist</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{tPick}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="padding: 8px 14px; border-radius: 999px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.ink}}; font-size: 13px; font-weight: 600; cursor: pointer">{{o.name}}</button></sc-for></div><a href="therapists.html" style="font-size: 13px; font-weight: 600">Browse all therapists</a></div>
+      <div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-size: 22px; font-weight: 700">{{th.name}}</h2><span style="font-size: 14px; color: #555A66">{{th.role}}</span></div>
+      <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #33384A">{{th.line}}</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{th.chips}}" as="c" hint-placeholder-count="3"><span style="padding: 5px 10px; border-radius: 999px; background: #EEF2FB; font-size: 12px; font-weight: 600">{{c}}</span></sc-for></div>
+      <div style="padding: 14px; border-radius: 16px; background: #F6F8FE; display: flex; justify-content: space-between; font-size: 15px"><span>Session fee</span><strong>{{fee}}</strong></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13px; font-weight: 600; color: #555A66">Change therapist</span><div style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{tPick}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.on}}" style="padding: 8px 14px; border-radius: 999px; border: 1px solid {{o.border}}; background: {{o.bg}}; color: {{o.ink}}; font-size: 13px; font-weight: 600; cursor: pointer">{{o.name}}</button></sc-for></div><a href="therapists.html" style="font-size: 13px; font-weight: 600">Browse all therapists</a></div>
     </aside>
 
-    <main style="flex: 999 1 560px; min-width: 0; padding: 28px; border-radius: 26px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(40,30,10,.04), 0 10px 28px rgba(40,30,10,.07); display: flex; flex-direction: column; gap: 20px">
+    <main style="flex: 999 1 560px; min-width: 0; padding: 28px; border-radius: 26px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(15,42,99,.04), 0 10px 28px rgba(15,42,99,.07); display: flex; flex-direction: column; gap: 20px">
       <ol style="margin: 0; padding: 0; list-style: none; display: flex; gap: 8px; flex-wrap: wrap">
         <sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><li style="padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; background: {{s.bg}}; color: {{s.ink}}">{{s.t}}</li></sc-for>
       </ol>
 
       <sc-if value="{{is.time}}" hint-placeholder-val="{{ true }}">
         <section style="display: flex; flex-direction: column; gap: 16px">
-          <h1 style="margin: 0; font-family: Lora, serif; font-size: 30px; font-weight: 600">Choose a time</h1>
+          <h2 style="margin: 0; font-family: Lora, serif; font-size: 30px; font-weight: 600">Choose a time</h2>
           <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px">
             <sc-for list="{{days}}" as="d" hint-placeholder-count="7"><button type="button" onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="padding: 12px 4px; border-radius: 16px; border: 2px solid {{d.ring}}; background: {{d.bg}}; color: {{d.ink}}; display: flex; flex-direction: column; align-items: center; gap: 2px"><span style="font-size: 12px; font-weight: 600; opacity: .8">{{d.dow}}</span><strong style="font-size: 20px">{{d.n}}</strong></button></sc-for>
           </div>
@@ -64,46 +199,46 @@ button:disabled{cursor:not-allowed}
               <button type="button" disabled="{{s.off}}" onClick="{{s.pick}}" aria-pressed="{{s.on}}" style="padding: 12px 6px; border-radius: 14px; border: 1.5px solid {{s.border}}; background: {{s.bg}}; color: {{s.ink}}; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 15px; font-weight: 600">{{s.t}}<span style="font-size: 11px; font-weight: 600; color: {{s.noteInk}}">{{s.note}}</span></button>
             </sc-for>
           </div>
-          <p style="margin: 0; font-size: 13px; color: #5F6662">Times are shown in your local time zone. You can book any open slot your therapist has chosen. Prices are shown in your currency; the exact amount appears at checkout.</p>
-          <button type="button" disabled="{{noSlot}}" onClick="{{next}}" style="align-self: flex-start; padding: 14px 24px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600; opacity: {{slotOpacity}}">Continue</button>
+          <p style="margin: 0; font-size: 13px; color: #555A66">Times are shown in your local time zone. You can book any open slot your therapist has chosen. Prices are shown in your currency; the exact amount appears at checkout.</p>
+          <button type="button" disabled="{{noSlot}}" onClick="{{next}}" style="align-self: flex-start; padding: 14px 24px; border-radius: 999px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 15px; font-weight: 600; opacity: {{slotOpacity}}">Continue</button>
         </section>
       </sc-if>
 
       <sc-if value="{{is.review}}" hint-placeholder-val="{{ false }}">
         <section style="display: flex; flex-direction: column; gap: 16px">
-          <h1 style="margin: 0; font-family: Lora, serif; font-size: 30px; font-weight: 600">Review and pay</h1>
-          <div style="padding: 18px; border-radius: 18px; background: #FAF7F2; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
+          <h2 style="margin: 0; font-family: Lora, serif; font-size: 30px; font-weight: 600">Review and pay</h2>
+          <div style="padding: 18px; border-radius: 18px; background: #F6F8FE; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
             <div style="display: flex; justify-content: space-between"><span>Session with {{th.name}}</span><strong>{{when}}</strong></div>
             <div style="display: flex; justify-content: space-between"><span>Session fee</span><span>{{fee}}</span></div>
-            <sc-if value="{{free}}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between; color: #2F5D50"><span>First session free</span><span>{{feeLess}}</span></div></sc-if>
-            <div style="height: 1px; background: #E2D9CA"></div>
+            <sc-if value="{{free}}" hint-placeholder-val="{{ true }}"><div style="display: flex; justify-content: space-between; color: #1747A6"><span>First session free</span><span>{{feeLess}}</span></div></sc-if>
+            <div style="height: 1px; background: #DCE4F6"></div>
             <div style="display: flex; justify-content: space-between; font-size: 18px"><strong>To pay today</strong><strong>{{toPay}}</strong></div>
           </div>
-          <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.55; color: #3E4642">
+          <ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.55; color: #33384A">
             <li><strong>Free cancellation</strong> up to 4 hours before your session; full refund in 5–7 business days.</li>
             <li>Cancelling later than 4 hours, or not joining, is not refunded. A late-cancelled free session counts as used.</li>
             <li>If your therapist cancels, you always get a full refund and a free rebooking.</li>
             <li>Your bank statement shows a neutral name, not “therapy”.</li>
           </ul>
-          <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><input type="checkbox" checked="{{agree}}" onChange="{{tAgree}}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #2F5D50">I agree to the <a href="help.html">terms</a> and <a href="help.html">cancellation and refund policy</a>.</label>
+          <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><input type="checkbox" checked="{{agree}}" onChange="{{tAgree}}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #1747A6">I agree to the <a href="help.html">terms</a> and <a href="help.html">cancellation and refund policy</a>.</label>
           <span role="alert" style="font-size: 14px; font-weight: 600; color: #B3462F">{{payErr}}</span>
           <sc-if value="{{needSignIn}}" hint-placeholder-val="{{ false }}">
-            <div style="padding: 16px 18px; border-radius: 16px; background: #F3E6CF; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between"><span style="font-size: 15px"><strong>Sign in to book.</strong> It takes a minute, and we’ll bring you straight back here.</span><a href="sign-in.html" onClick="{{toSignIn}}" style="padding: 12px 20px; border-radius: 999px; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">Sign in or create account</a></div>
+            <div style="padding: 16px 18px; border-radius: 16px; background: #FBEAED; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between"><span style="font-size: 15px"><strong>Sign in to book.</strong> It takes a minute, and we’ll bring you straight back here.</span><a href="sign-in.html" onClick="{{toSignIn}}" style="padding: 12px 20px; border-radius: 999px; background: #1747A6; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">Sign in or create account</a></div>
           </sc-if>
           <div style="display: flex; gap: 10px; flex-wrap: wrap">
-            <button type="button" onClick="{{confirm}}" disabled="{{needSignIn}}" style="padding: 14px 24px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600; opacity: {{confirmOpacity}}">{{payLabel}}</button>
-            <button type="button" onClick="{{back}}" style="padding: 14px 20px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 15px; font-weight: 600">Change time</button>
+            <button type="button" onClick="{{confirm}}" disabled="{{needSignIn}}" style="padding: 14px 24px; border-radius: 999px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 15px; font-weight: 600; opacity: {{confirmOpacity}}">{{payLabel}}</button>
+            <button type="button" onClick="{{back}}" style="padding: 14px 20px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 15px; font-weight: 600">Change time</button>
           </div>
-          <span style="font-size: 13px; color: #5F6662">For paid sessions, this button opens our secure checkout (cards and local payment methods). Shura never sees your card details.</span>
+          <span style="font-size: 13px; color: #555A66">For paid sessions, this button opens our secure checkout (cards and local payment methods). Shura never sees your card details.</span>
         </section>
       </sc-if>
       <sc-if value="{{payDlg}}" hint-placeholder-val="{{ false }}">
         <div role="dialog" aria-modal="true" aria-labelledby="pay-title" style="position: fixed; inset: 0; z-index: 90; background: rgba(20,26,24,.55); display: flex; align-items: center; justify-content: center; padding: 20px">
-          <div style="width: 420px; max-width: 100%; padding: 26px; border-radius: 22px; background: #FBF8F3; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.3)">
-            <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #F3E6CF; color: #7A5A20; font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase">Demo checkout</span>
+          <div style="width: 420px; max-width: 100%; padding: 26px; border-radius: 22px; background: #F6F8FE; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.3)">
+            <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #FBEAED; color: #7A2238; font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase">Demo checkout</span>
             <h2 id="pay-title" style="margin: 0; font-family: Lora, serif; font-size: 24px">Pay {{toPay}}</h2>
-            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3E4642">On the live site, our payment partner’s secure checkout opens here for cards and local payment methods. This preview takes no money and asks for no card details.</p>
-            <div style="display: flex; gap: 10px"><button type="button" onClick="{{payCancel}}" style="padding: 13px 18px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 15px; font-weight: 600">Cancel</button><button type="button" onClick="{{payOk}}" style="flex: 1; padding: 13px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600">Simulate successful payment</button></div>
+            <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #33384A">On the live site, our payment partner’s secure checkout opens here for cards and local payment methods. This preview takes no money and asks for no card details.</p>
+            <div style="display: flex; gap: 10px"><button type="button" onClick="{{payCancel}}" style="padding: 13px 18px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 15px; font-weight: 600">Cancel</button><button type="button" onClick="{{payOk}}" style="flex: 1; padding: 13px; border-radius: 14px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 15px; font-weight: 600">Simulate successful payment</button></div>
           </div>
         </div>
       </sc-if>
@@ -112,54 +247,56 @@ button:disabled{cursor:not-allowed}
         <section style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
           <img src="assets/img/booking-confirmed.webp" alt="A calendar with a check mark beside a lantern and a cup of tea" style="flex: 0 0 220px; width: 220px; height: 216px; object-fit: cover; border-radius: 24px">
           <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
-            <h1 style="margin: 0; font-family: Lora, serif; font-size: 30px; font-weight: 600">Your session is booked</h1>
-            <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E4642">{{when}} with {{th.name}}. We’ve emailed you the details and will remind you a day before and an hour before.</p>
-            <figure style="margin: 0; padding: 16px 18px; border-radius: 18px; background: #DCE8DF; display: flex; flex-direction: column; gap: 6px">
-              <span style="font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #2F5D50">A duʿā before you begin</span>
+            <h2 style="margin: 0; font-family: Lora, serif; font-size: 30px; font-weight: 600">Your session is booked</h2>
+            <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #33384A">{{when}} with {{th.name}}. We’ve emailed you the details and will remind you a day before and an hour before.</p>
+            <figure style="margin: 0; padding: 16px 18px; border-radius: 18px; background: #E6ECFA; display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: #1747A6">A duʿā before you begin</span>
               <p class="ar" lang="ar" style="margin: 0; font-size: 22px; line-height: 1.9">قَالَ رَبِّ ٱشْرَحْ لِى صَدْرِى وَيَسِّرْ لِىٓ أَمْرِى وَٱحْلُلْ عُقْدَةً مِّن لِّسَانِى يَفْقَهُوا۟ قَوْلِى</p>
               <p style="margin: 0; font-family: Lora, serif; font-style: italic; font-size: 15px; line-height: 1.6">[Moses] said, “My Lord, expand [i.e., relax] for me my breast [with assurance] And ease for me my task And untie the knot from my tongue That they may understand my speech.”</p>
-              <figcaption style="font-size: 12px; font-weight: 600; color: #9A7134">Ṭā Hā 20:25–28 · Saheeh International</figcaption>
+              <figcaption style="font-size: 12px; font-weight: 600; color: #1747A6">Ṭā Hā 20:25–28 · Saheeh International</figcaption>
             </figure>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="my-space.html" style="padding: 13px 22px; border-radius: 999px; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">Go to My space</a><a href="{{ics}}" download="shura-session.ics" style="padding: 13px 18px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 15px; font-weight: 600; text-decoration: none">Add to calendar</a><button type="button" onClick="{{restart}}" style="padding: 13px 18px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 15px; font-weight: 600">Book another</button></div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap"><a href="my-space.html" style="padding: 13px 22px; border-radius: 999px; background: #1747A6; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">Go to My space</a><a href="{{ics}}" download="shura-session.ics" style="padding: 13px 18px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 15px; font-weight: 600; text-decoration: none">Add to calendar</a><button type="button" onClick="{{restart}}" style="padding: 13px 18px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 15px; font-weight: 600">Book another</button></div>
           </div>
         </section>
       </sc-if>
     </main>
   </div>
 </div>
-<footer style="border-top: 1px solid #E2D9CA; background: #FBF8F3; color: #3E4642; font-family: Inter, system-ui, sans-serif">
-  <div style="max-width: 1240px; margin: 0 auto; padding: 24px 28px 28px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; font-size: 14px">
-    <a href="index.html" aria-label="Shura home" style="color: #1F2522; text-decoration: none"><span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="" width="44" height="30" style="display: block; width: 44px; height: 30px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 10px; font-weight: 600; letter-spacing: 4px; padding-left: 4px">SHURA</span></span></a>
-    <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 22px"><a href="help.html" style="color: #3E4642">Help &amp; FAQ</a><a href="help.html" style="color: #3E4642">Privacy &amp; grievance</a><a href="help.html" style="color: #3E4642">Terms</a><a href="help.html" style="color: #3E4642">Cancellations &amp; refunds</a><a href="help.html" style="color: #3E4642">Crisis help</a></nav>
-    <span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><span>connect@shura.health</span><span>© 2026 Shura. All rights reserved.</span></span>
+<footer class="ft">
+  <div class="wrap ftgrid">
+    <div class="ftb"><a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.png" alt="" width="46" height="31"><span>SHURA</span></a><p>Where faith meets healing. Faith-centred online therapy with licensed Muslim therapists.</p><p class="small">“Unquestionably, by the remembrance of Allāh hearts are assured.” (13:28)</p></div>
+    <div><h2>Navigate</h2><a href="about.html">About us</a><a href="services.html">Services</a><a href="therapists.html">Our therapists</a><a href="shura-hub.html">Shura Hub</a><a href="calm-corner.html">Calm Corner</a></div>
+    <div><h2>Support</h2><a href="help.html">Help and FAQs</a><a href="help.html">Crisis help</a><a href="help.html">Privacy and grievance officer</a><a href="for-therapists.html">Join as a therapist</a><a href="staff-sign-in.html">Staff sign-in</a></div>
+    <div><h2>Stay in touch</h2><a href="newsletter.html">Newsletter</a><span>connect@shura.health</span><span class="small">Social media: coming soon</span></div>
   </div>
+  <div class="wrap ftbar"><span>© 2026 Shura. All rights reserved.</span><span>In an emergency, call your local emergency number.</span></div>
 </footer>
 <!-- sakina:start -->
 <!-- Sakina assistant -->
 <div class="sakina" style="position: fixed; right: 20px; bottom: 20px; z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; font-family: Inter, system-ui, sans-serif; max-width: calc(100vw - 40px)">
   <sc-if value="{{skOpen}}" hint-placeholder-val="{{ false }}">
-    <section role="dialog" aria-label="Sakina, Shura’s helper" style="width: 370px; max-width: 100%; height: min(560px, calc(100vh - 120px)); display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #F4EFE8; color: #1F2522; box-shadow: 0 18px 50px rgba(20,30,25,.28); border: 1px solid #E2D9CA">
-      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #1E2522; color: #F4EFE8">
-        <span aria-hidden="true" style="width: 38px; height: 38px; border-radius: 50%; background: #2F5D50; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EDB766" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path><path d="M17 3.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"></path></svg></span>
+    <section role="dialog" aria-label="Sakina, Shura’s helper" style="width: 370px; max-width: 100%; height: min(560px, calc(100vh - 120px)); display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #FFFFFF; color: #191919; box-shadow: 0 18px 50px rgba(20,30,25,.28); border: 1px solid #DCE4F6">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #1747A6; color: #FFFFFF">
+        <span aria-hidden="true" style="width: 38px; height: 38px; border-radius: 50%; background: #F291A3; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path><path d="M17 3.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"></path></svg></span>
         <span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-family: Lora, serif; font-size: 17px; font-weight: 600">Sakina</span><span style="font-size: 12px; opacity: .8">Quick answers about Shura</span></span>
-        <button type="button" onClick="{{skClose}}" aria-label="Close Sakina" style="width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #F4EFE8; font-size: 18px; line-height: 1; cursor: pointer">×</button>
+        <button type="button" onClick="{{skClose}}" aria-label="Close Sakina" style="width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #FFFFFF; font-size: 18px; line-height: 1; cursor: pointer">×</button>
       </div>
       <div id="sk-log" role="log" aria-live="polite" style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-        <sc-for list="{{skMsgs}}" as="m" hint-placeholder-count="2"><div style="align-self: {{m.align}}; max-width: 86%; display: flex; flex-direction: column; gap: 8px; padding: 11px 14px; border-radius: 16px; border: 1px solid {{m.bd}}; background: {{m.bg}}; color: {{m.ink}}; font-size: 14px; line-height: 1.55"><span class="skwho" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{m.who}}:</span><span>{{m.a}}</span><sc-if value="{{m.hasLinks}}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{m.links}}" as="lk" hint-placeholder-count="2"><a href="{{lk.h}}" style="padding: 6px 12px; border-radius: 999px; background: #EAF1EC; color: #2F5D50; font-size: 13px; font-weight: 600; text-decoration: none">{{lk.t}} →</a></sc-for></span></sc-if></div></sc-for>
+        <sc-for list="{{skMsgs}}" as="m" hint-placeholder-count="2"><div style="align-self: {{m.align}}; max-width: 86%; display: flex; flex-direction: column; gap: 8px; padding: 11px 14px; border-radius: 16px; border: 1px solid {{m.bd}}; background: {{m.bg}}; color: {{m.ink}}; font-size: 14px; line-height: 1.55"><span class="skwho" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{m.who}}:</span><span>{{m.a}}</span><sc-if value="{{m.hasLinks}}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{m.links}}" as="lk" hint-placeholder-count="2"><a href="{{lk.h}}" style="padding: 6px 12px; border-radius: 999px; background: #EEF2FB; color: #F291A3; font-size: 13px; font-weight: 600; text-decoration: none">{{lk.t}} →</a></sc-for></span></sc-if></div></sc-for>
       </div>
       <div style="display: flex; gap: 6px; overflow-x: auto; padding: 0 16px 10px">
-        <sc-for list="{{skQuick}}" as="qk" hint-placeholder-count="4"><button type="button" onClick="{{qk.go}}" style="flex: none; padding: 7px 12px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer">{{qk.q}}</button></sc-for>
+        <sc-for list="{{skQuick}}" as="qk" hint-placeholder-count="4"><button type="button" onClick="{{qk.go}}" style="flex: none; padding: 7px 12px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer">{{qk.q}}</button></sc-for>
       </div>
-      <div style="display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid #E2D9CA; background: #FBF8F3">
+      <div style="display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid #DCE4F6; background: #F6F8FE">
         <label for="sk-in" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask Sakina a question</label>
-        <input id="sk-in" type="text" autocomplete="off" value="{{skDraft}}" onInput="{{skType}}" onKeyDown="{{skKey}}" placeholder="Type a question…" style="flex: 1; min-width: 0; padding: 11px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 15px">
-        <button type="button" onClick="{{skSend}}" style="padding: 0 16px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">Send</button>
+        <input id="sk-in" type="text" autocomplete="off" value="{{skDraft}}" onInput="{{skType}}" onKeyDown="{{skKey}}" placeholder="Type a question…" style="flex: 1; min-width: 0; padding: 11px 14px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 15px">
+        <button type="button" onClick="{{skSend}}" style="padding: 0 16px; border-radius: 999px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">Send</button>
       </div>
-      <p style="margin: 0; padding: 8px 14px 12px; background: #FBF8F3; font-size: 11px; line-height: 1.45; color: #5F6662">Sakina gives general answers about Shura. It isn’t a therapist and can’t give medical advice. In an emergency, call your local emergency number.</p>
+      <p style="margin: 0; padding: 8px 14px 12px; background: #F6F8FE; font-size: 11px; line-height: 1.45; color: #555A66">Sakina gives general answers about Shura. It isn’t a therapist and can’t give medical advice. In an emergency, call your local emergency number.</p>
     </section>
   </sc-if>
-  <button type="button" onClick="{{skToggle}}" aria-expanded="{{skExp}}" aria-label="Ask Sakina, Shura’s helper" style="display: flex; align-items: center; gap: 10px; padding: 12px 18px 12px 12px; border-radius: 999px; border: 0; background: #1E2522; color: #F4EFE8; font-size: 15px; font-weight: 600; box-shadow: 0 10px 28px rgba(20,30,25,.3); cursor: pointer">
-    <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #2F5D50; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EDB766" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></span>
+  <button type="button" onClick="{{skToggle}}" aria-expanded="{{skExp}}" aria-label="Ask Sakina, Shura’s helper" style="display: flex; align-items: center; gap: 10px; padding: 12px 18px 12px 12px; border-radius: 999px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 15px; font-weight: 600; box-shadow: 0 10px 28px rgba(20,30,25,.3); cursor: pointer">
+    <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #F291A3; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></span>
     Ask Sakina
   </button>
 </div>
@@ -280,19 +417,19 @@ const SHURA_CROP = (() => {
         const back = document.activeElement;
         const wrap = mk('div', 'position:fixed;inset:0;z-index:2147483000;background:rgba(20,26,24,.62);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Inter,system-ui,sans-serif');
         wrap.setAttribute('data-shura-ui', '1');
-        const card = mk('div', 'width:' + (V + 48) + 'px;max-width:100%;background:#FFFFFF;color:#1F2522;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3)');
+        const card = mk('div', 'width:' + (V + 48) + 'px;max-width:100%;background:#FFFFFF;color:#191919;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3)');
         card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-labelledby', 'shura-crop-t');
         const h = mk('h2', 'margin:0;font-family:Lora,serif;font-size:22px;font-weight:600', opts.title || 'Crop the photo'); h.id = 'shura-crop-t';
-        const p = mk('p', 'margin:0;font-size:13px;line-height:1.5;color:#5F6662', 'Drag the photo to centre the face in the circle. Zoom with the slider. Arrow keys move it; + and − zoom.');
-        const cv = mk('canvas', 'width:' + V + 'px;height:' + V + 'px;border-radius:16px;background:#EFE8DC;cursor:grab;touch-action:none;align-self:center');
+        const p = mk('p', 'margin:0;font-size:13px;line-height:1.5;color:#555A66', 'Drag the photo to centre the face in the circle. Zoom with the slider. Arrow keys move it; + and − zoom.');
+        const cv = mk('canvas', 'width:' + V + 'px;height:' + V + 'px;border-radius:16px;background:#EEF2FB;cursor:grab;touch-action:none;align-self:center');
         const dpr = window.devicePixelRatio || 1; cv.width = V * dpr; cv.height = V * dpr; cv.tabIndex = 0; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Crop area. Use arrow keys to move and plus or minus to zoom.');
         const zl = mk('label', 'display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600', 'Zoom');
-        const zr = mk('input', 'flex:1;accent-color:#2F5D50'); zr.type = 'range'; zr.min = '1'; zr.max = '4'; zr.step = '0.01'; zr.value = '1'; zl.appendChild(zr);
+        const zr = mk('input', 'flex:1;accent-color:#1747A6'); zr.type = 'range'; zr.min = '1'; zr.max = '4'; zr.step = '0.01'; zr.value = '1'; zl.appendChild(zr);
         const row = mk('div', 'display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center');
-        const bR = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #D3C9B8;background:#FFFFFF;font-size:13px;font-weight:600', 'Rotate ↻'); bR.type = 'button';
+        const bR = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #C9D5F0;background:#FFFFFF;font-size:13px;font-weight:600', 'Rotate ↻'); bR.type = 'button';
         const right = mk('span', 'display:flex;gap:8px');
-        const bC = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #D3C9B8;background:#FFFFFF;font-size:13px;font-weight:600', 'Cancel'); bC.type = 'button';
-        const bS = mk('button', 'cursor:pointer;padding:9px 16px;border-radius:999px;border:0;background:#1E2522;color:#FFFFFF;font-size:13px;font-weight:600', 'Save photo'); bS.type = 'button';
+        const bC = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #C9D5F0;background:#FFFFFF;font-size:13px;font-weight:600', 'Cancel'); bC.type = 'button';
+        const bS = mk('button', 'cursor:pointer;padding:9px 16px;border-radius:999px;border:0;background:#1747A6;color:#FFFFFF;font-size:13px;font-weight:600', 'Save photo'); bS.type = 'button';
         right.append(bC, bS); row.append(bR, right); card.append(h, p, cv, zl, row); wrap.appendChild(card); document.body.appendChild(wrap);
         const ctx = cv.getContext('2d');
         const dims = () => { const w = pic.width, hh = pic.height; const base = Math.max(V / w, V / hh); return { w, h: hh, s: base * zoom }; };
@@ -400,26 +537,26 @@ const SHURA_EDIT = (() => {
   // ---- editing UI ----
   const B = 'cursor:pointer;padding:8px 14px;border-radius:999px;font:600 13px Inter,system-ui,sans-serif;';
   const mk = (tag, s, txt) => { const e = document.createElement(tag); if (s) e.setAttribute('style', s); if (txt !== undefined) e.textContent = txt; return e; };
-  const btn = (txt, primary, danger) => { const b = mk('button', B + (primary ? 'border:0;background:#1E2522;color:#FFFFFF' : danger ? 'border:1px solid #E8B4A6;background:#FFFFFF;color:#9B3B2A' : 'border:1px solid #D3C9B8;background:#FFFFFF;color:#1F2522'), txt); b.type = 'button'; return b; };
+  const btn = (txt, primary, danger) => { const b = mk('button', B + (primary ? 'border:0;background:#1747A6;color:#FFFFFF' : danger ? 'border:1px solid #E8B4A6;background:#FFFFFF;color:#9B3B2A' : 'border:1px solid #C9D5F0;background:#FFFFFF;color:#191919'), txt); b.type = 'button'; return b; };
   let barMsg = null;
   const alertBar = (m) => { if (barMsg) { barMsg.textContent = m; barMsg.style.color = '#F7C9B8'; } };
   function updateBar() { if (!ui) return; const n = index().length; ui.querySelector('[data-n]').textContent = n === 1 ? '1 change on this page' : n + ' changes on this page'; }
   function bar() {
-    ui = mk('div', 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147482000;width:min(860px,calc(100% - 24px));background:#1E2522;color:#F3EEE4;border-radius:20px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 12px 40px rgba(0,0,0,.35);font:500 13px/1.45 Inter,system-ui,sans-serif');
+    ui = mk('div', 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147482000;width:min(860px,calc(100% - 24px));background:#1747A6;color:#FFFFFF;border-radius:20px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 12px 40px rgba(0,0,0,.35);font:500 13px/1.45 Inter,system-ui,sans-serif');
     ui.setAttribute('data-shura-ui', '1'); ui.setAttribute('role', 'region'); ui.setAttribute('aria-label', 'Website editor');
     const left = mk('span', 'display:flex;flex-direction:column;gap:2px;min-width:0');
-    const t = mk('strong', 'color:#EDB766;font-size:14px', 'Editing ' + (NAMES[page()] || page()) + ' as ' + who());
+    const t = mk('strong', 'color:#F291A3;font-size:14px', 'Editing ' + (NAMES[page()] || page()) + ' as ' + who());
     barMsg = mk('span', '', 'Click any words or picture to change or remove them. Links and buttons don’t open while you edit.');
     barMsg.setAttribute('role', 'status');
     left.append(t, barMsg);
     const right = mk('span', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center');
     const n = mk('span', 'font-size:12px;opacity:.8'); n.setAttribute('data-n', '1');
     const undo = btn('Undo last'); undo.addEventListener('click', () => { const L = index(); if (!L.length) return alertBar('Nothing to undo on this page.'); const last = L.slice().sort((a, b) => b.when < a.when ? -1 : 1)[0]; remove(x => x.id === last.id, 'Undid a website change on ' + (NAMES[last.page] || last.page)); alertBar('Last change undone.'); });
-    const adm = mk('a', B + 'border:1px solid rgba(255,255,255,.25);color:#F3EEE4;text-decoration:none', 'All changes'); adm.href = 'admin.html#site';
-    const done = btn('Finish editing', true); done.style.background = '#EDB766'; done.style.color = '#1E2522';
+    const adm = mk('a', B + 'border:1px solid rgba(255,255,255,.25);color:#FFFFFF;text-decoration:none', 'All changes'); adm.href = 'admin.html#site';
+    const done = btn('Finish editing', true); done.style.background = '#F291A3'; done.style.color = '#1747A6';
     done.addEventListener('click', () => stop());
     right.append(n, undo, adm, done); ui.append(left, right); document.body.appendChild(ui);
-    hl = mk('div', 'position:fixed;z-index:2147481000;pointer-events:none;border:2px solid #C98B2F;border-radius:6px;background:rgba(237,183,102,.12);display:none'); hl.setAttribute('data-shura-ui', '1'); document.body.appendChild(hl);
+    hl = mk('div', 'position:fixed;z-index:2147481000;pointer-events:none;border:2px solid #F291A3;border-radius:6px;background:rgba(242,145,163,.12);display:none'); hl.setAttribute('data-shura-ui', '1'); document.body.appendChild(hl);
     updateBar();
   }
   const target = (n) => { if (!n || isUI(n)) return null; if (n.nodeType === 1 && n.tagName === 'IMG') return n; let el = n.nodeType === 1 ? n : n.parentElement; while (el && el !== document.body) { if (el.tagName === 'IMG') return el; if (isLeaf(el)) return el; el = el.parentElement; } return null; };
@@ -437,7 +574,7 @@ const SHURA_EDIT = (() => {
     const inChrome = !!el.closest('header, footer, nav');
     const o = isImg ? imgOrig(el) : origOf(el); const occ = occOf(el, isImg);
     const mine = all().filter(x => (x.page === pk || x.page === '*') && x.orig === o && (x.occ === -1 || x.occ === occ));
-    pop = mk('div', 'position:fixed;z-index:2147482500;width:min(440px,calc(100% - 24px));background:#FFFFFF;color:#1F2522;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 16px 50px rgba(0,0,0,.3);font:400 14px/1.5 Inter,system-ui,sans-serif');
+    pop = mk('div', 'position:fixed;z-index:2147482500;width:min(440px,calc(100% - 24px));background:#FFFFFF;color:#191919;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 16px 50px rgba(0,0,0,.3);font:400 14px/1.5 Inter,system-ui,sans-serif');
     pop.setAttribute('data-shura-ui', '1'); pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', isImg ? 'Change picture' : 'Change text');
     const r = el.getBoundingClientRect(); const top = r.bottom + 10 + 330 < window.innerHeight ? r.bottom + 10 : Math.max(12, r.top - 340); pop.style.top = Math.max(12, top) + 'px'; pop.style.left = Math.max(12, Math.min(window.innerWidth - 452, r.left)) + 'px';
     const h = mk('strong', 'font-size:15px', isImg ? 'Picture' : 'Text'); pop.appendChild(h);
@@ -446,14 +583,14 @@ const SHURA_EDIT = (() => {
     const where = () => cb.checked ? 'every page' : (NAMES[pk] || pk);
     const msg = mk('span', 'font-size:12px;color:#9B3B2A'); msg.setAttribute('role', 'alert');
     const row = mk('div', 'display:flex;gap:8px;flex-wrap:wrap');
-    const row2 = mk('div', 'display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid #EFE8DC');
+    const row2 = mk('div', 'display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid #EEF2FB');
     const cancel = btn('Close'); cancel.addEventListener('click', closePop);
     if (!isImg) {
-      const lab = mk('label', 'font-size:12px;font-weight:600;color:#5F6662', 'Words'); const ta = mk('textarea', 'width:100%;min-height:90px;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid #D3C9B8;background:#FAF7F2;font:400 14px/1.5 Inter,system-ui,sans-serif;resize:vertical'); ta.maxLength = 2000; ta.value = norm(el.textContent); ta.id = 'shura-ed-ta'; lab.htmlFor = 'shura-ed-ta';
+      const lab = mk('label', 'font-size:12px;font-weight:600;color:#555A66', 'Words'); const ta = mk('textarea', 'width:100%;min-height:90px;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid #C9D5F0;background:#F6F8FE;font:400 14px/1.5 Inter,system-ui,sans-serif;resize:vertical'); ta.maxLength = 2000; ta.value = norm(el.textContent); ta.id = 'shura-ed-ta'; lab.htmlFor = 'shura-ed-ta';
       const sv = btn('Save', true); sv.addEventListener('click', () => { const v = norm(ta.value); if (!v) return (msg.textContent = 'Type the new words, or use “Remove this text”.'); if (v === o) { remove(x => x.kind === 'text' && x.orig === o && mine.includes(x), 'Restored original text on ' + where()); return closePop(); } add(Object.assign({ kind: 'text', orig: o, val: v }, scopeOf()), 'Changed text on ' + where() + ': “' + short(o) + '” → “' + short(v) + '”'); closePop(); });
       row.append(sv, cancel);
       const rm = btn('Remove this text', false, true); rm.addEventListener('click', () => { add(Object.assign({ kind: 'hide', scope: 'self', orig: o }, scopeOf()), 'Removed text on ' + where() + ': “' + short(o) + '”'); closePop(); });
-      const hov = (b, getEl) => { b.addEventListener('mouseenter', () => { const t = getEl(); if (!t) return; const r2 = t.getBoundingClientRect(); Object.assign(hl.style, { display: 'block', left: r2.left + 'px', top: r2.top + 'px', width: r2.width + 'px', height: r2.height + 'px', borderColor: '#9B3B2A', background: 'rgba(155,59,42,.08)' }); }); b.addEventListener('mouseleave', () => { hl.style.display = 'none'; hl.style.borderColor = '#C98B2F'; hl.style.background = 'rgba(237,183,102,.12)'; }); };
+      const hov = (b, getEl) => { b.addEventListener('mouseenter', () => { const t = getEl(); if (!t) return; const r2 = t.getBoundingClientRect(); Object.assign(hl.style, { display: 'block', left: r2.left + 'px', top: r2.top + 'px', width: r2.width + 'px', height: r2.height + 'px', borderColor: '#9B3B2A', background: 'rgba(155,59,42,.08)' }); }); b.addEventListener('mouseleave', () => { hl.style.display = 'none'; hl.style.borderColor = '#F291A3'; hl.style.background = 'rgba(242,145,163,.12)'; }); };
       const card = cardOf(el);
       const rc = btn('Remove this card', false, true); hov(rc, () => card);
       rc.addEventListener('click', () => { add(Object.assign({ kind: 'hide', scope: 'card', orig: o }, scopeOf()), 'Removed a card on ' + where() + ' (with “' + short(o) + '”)'); hl.style.display = 'none'; closePop(); });
@@ -462,17 +599,17 @@ const SHURA_EDIT = (() => {
       row2.append(rm); if (card) row2.append(rc); row2.append(rb);
       pop.append(lab, ta, every, row, row2);
     } else {
-      const pv = mk('img', 'width:100%;max-height:160px;object-fit:contain;border-radius:12px;background:#EFE8DC'); pv.src = el.getAttribute('src'); pv.alt = '';
-      const al = mk('label', 'font-size:12px;font-weight:600;color:#5F6662', 'Describe the picture for people using screen readers'); const ai = mk('input', 'padding:9px 12px;border-radius:12px;border:1px solid #D3C9B8;background:#FAF7F2;font-size:14px'); ai.id = 'shura-ed-alt'; al.htmlFor = 'shura-ed-alt'; ai.value = el.getAttribute('alt') || ''; ai.maxLength = 200;
-      const up = mk('label', B + 'border:0;background:#1E2522;color:#FFFFFF;position:relative', 'Choose a new picture'); const fi = mk('input', 'position:absolute;width:1px;height:1px;opacity:0'); fi.type = 'file'; fi.accept = 'image/jpeg,image/png,image/webp'; up.appendChild(fi);
-      fi.addEventListener('change', () => { const f = fi.files && fi.files[0]; if (!f) return; if (!/^image\//.test(f.type)) return (msg.textContent = 'Please choose a JPG, PNG or WebP picture.'); msg.style.color = '#5F6662'; msg.textContent = 'Saving…'; SHURA_MEDIA.accept(f).then(m => { const id = 'site-' + Date.now().toString(36); return SHURA_MEDIA.put(id, m.blob).then(() => SHURA_MEDIA.url(id)).then(() => { add(Object.assign({ kind: 'img', orig: o, media: id, alt: norm(ai.value) || el.getAttribute('alt') || '' }, scopeOf()), 'Replaced a picture on ' + where()); closePop(); }); }).catch(err => { msg.style.color = '#9B3B2A'; msg.textContent = err.message || 'That picture could not be saved.'; }); });
+      const pv = mk('img', 'width:100%;max-height:160px;object-fit:contain;border-radius:12px;background:#EEF2FB'); pv.src = el.getAttribute('src'); pv.alt = '';
+      const al = mk('label', 'font-size:12px;font-weight:600;color:#555A66', 'Describe the picture for people using screen readers'); const ai = mk('input', 'padding:9px 12px;border-radius:12px;border:1px solid #C9D5F0;background:#F6F8FE;font-size:14px'); ai.id = 'shura-ed-alt'; al.htmlFor = 'shura-ed-alt'; ai.value = el.getAttribute('alt') || ''; ai.maxLength = 200;
+      const up = mk('label', B + 'border:0;background:#1747A6;color:#FFFFFF;position:relative', 'Choose a new picture'); const fi = mk('input', 'position:absolute;width:1px;height:1px;opacity:0'); fi.type = 'file'; fi.accept = 'image/jpeg,image/png,image/webp'; up.appendChild(fi);
+      fi.addEventListener('change', () => { const f = fi.files && fi.files[0]; if (!f) return; if (!/^image\//.test(f.type)) return (msg.textContent = 'Please choose a JPG, PNG or WebP picture.'); msg.style.color = '#555A66'; msg.textContent = 'Saving…'; SHURA_MEDIA.accept(f).then(m => { const id = 'site-' + Date.now().toString(36); return SHURA_MEDIA.put(id, m.blob).then(() => SHURA_MEDIA.url(id)).then(() => { add(Object.assign({ kind: 'img', orig: o, media: id, alt: norm(ai.value) || el.getAttribute('alt') || '' }, scopeOf()), 'Replaced a picture on ' + where()); closePop(); }); }).catch(err => { msg.style.color = '#9B3B2A'; msg.textContent = err.message || 'That picture could not be saved.'; }); });
       const sa = btn('Save description'); sa.addEventListener('click', () => { const ex = mine.find(x => x.kind === 'img'); if (!ex) { msg.textContent = 'Choose a new picture first; the description is saved with it.'; return; } add(Object.assign({}, ex, { alt: norm(ai.value) }), 'Changed a picture description on ' + where()); closePop(); });
       row.append(up, sa, cancel);
       const rm = btn('Remove this picture', false, true); rm.addEventListener('click', () => { add(Object.assign({ kind: 'hideimg', scope: 'self', orig: o }, scopeOf()), 'Removed a picture on ' + where()); closePop(); });
       row2.append(rm);
       pop.append(pv, al, ai, every, row, row2);
     }
-    if (mine.length) { const rs = btn('Restore original'); rs.addEventListener('click', () => { remove(x => mine.includes(x), 'Restored the original on ' + (NAMES[pk] || pk)); closePop(); }); row2.append(rs); const note = mk('span', 'font-size:12px;color:#5F6662', 'Changed by ' + (mine[0].by || 'staff') + '.'); pop.append(note); }
+    if (mine.length) { const rs = btn('Restore original'); rs.addEventListener('click', () => { remove(x => mine.includes(x), 'Restored the original on ' + (NAMES[pk] || pk)); closePop(); }); row2.append(rs); const note = mk('span', 'font-size:12px;color:#555A66', 'Changed by ' + (mine[0].by || 'staff') + '.'); pop.append(note); }
     pop.append(msg); document.body.appendChild(pop);
     const first = pop.querySelector('textarea, input[type=text], input:not([type])') || pop.querySelector('button'); if (first) first.focus();
   }
@@ -633,7 +770,7 @@ function sakinaVals(c) {
   const QUICK = ['How much does it cost?', 'How do I book?', 'Is it private?', 'Cancel or reschedule', 'Choose a sister or brother', 'I need help now'];
   const msgs = [{ me: false, a: 'As-salāmu ʿalaykum, I’m Sakina. Ask me anything about Shura, or tap a question below.' }].concat(sk.msgs).map(m => ({
     a: m.a, who: m.me ? 'You' : 'Sakina',
-    align: m.me ? 'flex-end' : 'flex-start', bg: m.me ? '#2F5D50' : (m.crisis ? '#FBE3DC' : '#FFFFFF'), ink: m.me ? '#FFFFFF' : '#1F2522', bd: m.me ? '#2F5D50' : (m.crisis ? '#E98A74' : '#E2D9CA'),
+    align: m.me ? 'flex-end' : 'flex-start', bg: m.me ? '#1747A6' : (m.crisis ? '#FBE3DC' : '#FFFFFF'), ink: m.me ? '#FFFFFF' : '#191919', bd: m.me ? '#1747A6' : (m.crisis ? '#E98A74' : '#DCE4F6'),
     links: (m.l || []).map(([t, h]) => ({ t, h })), hasLinks: !!(m.l && m.l.length)
   }));
   return {
@@ -668,15 +805,15 @@ class Component extends DCLogic {
     const free = !used;
     const fee = money(th.fee), feeLess = '− ' + money(th.fee), toPay = free ? money(0) : money(th.fee);
     const names = ['Time', 'Review & pay', 'Booked'];
-    const steps = names.map((t, i) => ({ t: (i + 1) + '. ' + t, bg: i === S.step ? '#1E2522' : i < S.step ? '#DCE8DF' : '#F1ECE3', ink: i === S.step ? '#FFFFFF' : '#3E4642' }));
+    const steps = names.map((t, i) => ({ t: (i + 1) + '. ' + t, bg: i === S.step ? '#1747A6' : i < S.step ? '#E6ECFA' : '#EEF2FB', ink: i === S.step ? '#FFFFFF' : '#33384A' }));
     const base = new Date(); base.setHours(0, 0, 0, 0); base.setDate(base.getDate() + 1);
     const dayAt = (i) => { const d = new Date(base); d.setDate(d.getDate() + i); return d; };
     const loc = (() => { try { return navigator.language || 'en-GB'; } catch (e) { return 'en-GB'; } })();
-    const days = Array.from({ length: 7 }, (_, i) => { const d = dayAt(i), on = S.day === i; return { dow: d.toLocaleDateString(loc, { weekday: 'short' }), n: String(d.getDate()), on: on ? 'true' : 'false', ring: on ? '#2F5D50' : 'transparent', bg: on ? '#DCE8DF' : '#FAF7F2', ink: '#1F2522', pick: () => this.setState({ day: i, slot: null }) }; });
+    const days = Array.from({ length: 7 }, (_, i) => { const d = dayAt(i), on = S.day === i; return { dow: d.toLocaleDateString(loc, { weekday: 'short' }), n: String(d.getDate()), on: on ? 'true' : 'false', ring: on ? '#1747A6' : 'transparent', bg: on ? '#E6ECFA' : '#F6F8FE', ink: '#191919', pick: () => this.setState({ day: i, slot: null }) }; });
     const TIMES = ['10:00', '11:00', '14:00', '15:00', '16:00', '19:00', '20:00'];
     const startOf = (dayI, t) => { const d = dayAt(dayI); const [h, m] = t.split(':').map(Number); d.setHours(h, m, 0, 0); return d; };
     const taken = (dayI, t) => { const st = startOf(dayI, t).getTime(); if ((dayI + TIMES.indexOf(t) + (th.id === 'sister' ? 1 : 0)) % 5 === 3) return 'Taken'; if (all.some(b => b.status === 'booked' && b.tid === th.id && new Date(b.start).getTime() === st)) return 'Yours'; return ''; };
-    const slots = TIMES.map(t => { const why = taken(S.day, t); const off = !!why; const on = S.slot === t; return { t: startOf(S.day, t).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }), off, on: on ? 'true' : 'false', note: why || (on ? 'Selected' : 'Available'), noteInk: off ? '#7A5520' : '#5F6662', bg: on ? '#1E2522' : off ? '#F4EFE8' : '#FFFFFF', ink: on ? '#FFFFFF' : off ? '#5F6662' : '#1F2522', border: on ? '#1E2522' : off ? '#E7E0D4' : '#D3C9B8', pick: () => this.setState({ slot: t }) }; });
+    const slots = TIMES.map(t => { const why = taken(S.day, t); const off = !!why; const on = S.slot === t; return { t: startOf(S.day, t).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }), off, on: on ? 'true' : 'false', note: why || (on ? 'Selected' : 'Available'), noteInk: off ? '#1747A6' : '#555A66', bg: on ? '#1747A6' : off ? '#F6F8FE' : '#FFFFFF', ink: on ? '#FFFFFF' : off ? '#555A66' : '#191919', border: on ? '#1747A6' : off ? '#E3E8F4' : '#C9D5F0', pick: () => this.setState({ slot: t }) }; });
     const startD = S.slot ? startOf(S.day, S.slot) : null;
     const whenOf = (d) => d.toLocaleDateString(loc, { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
     const lastB = S.last ? all.find(b => b.id === S.last) : null;
@@ -691,7 +828,7 @@ class Component extends DCLogic {
     const icsT = (d) => d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + '00Z';
     let ics = '#';
     if (lastB) { const st = new Date(lastB.start), en = new Date(st.getTime() + 50 * 60000); ics = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Shura//EN', 'BEGIN:VEVENT', 'UID:' + lastB.id + '@shura', 'DTSTAMP:' + icsT(new Date()), 'DTSTART:' + icsT(st), 'DTEND:' + icsT(en), 'SUMMARY:Shura session', 'DESCRIPTION:Join from My space on Shura.', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n')); }
-    const tPick = SHURA.therapists.map(x => { const on = x.id === th.id; return { name: x.name, on: on ? 'true' : 'false', bg: on ? '#1E2522' : '#FFFFFF', ink: on ? '#FFFFFF' : '#1F2522', border: on ? '#1E2522' : '#D3C9B8', pick: () => { SHURA.set('shura.pick', x.id); this.setState({ tid: x.id, slot: null, step: 0 }); } }; });
+    const tPick = SHURA.therapists.map(x => { const on = x.id === th.id; return { name: x.name, on: on ? 'true' : 'false', bg: on ? '#1747A6' : '#FFFFFF', ink: on ? '#FFFFFF' : '#191919', border: on ? '#1747A6' : '#C9D5F0', pick: () => { SHURA.set('shura.pick', x.id); this.setState({ tid: x.id, slot: null, step: 0 }); } }; });
     return { fee, feeLess, zero: money(0), toPay, free, th, tPick,
       steps, days, slots, is, when,
       noSlot: !S.slot, slotOpacity: S.slot ? 1 : .45,

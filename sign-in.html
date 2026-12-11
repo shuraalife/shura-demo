@@ -10,37 +10,120 @@
 <meta property="og:title" content="Shura — Sign in & create account">
 <meta property="og:description" content="Sign in or create your private Shura account.">
 <meta property="og:image" content="assets/img/video-cover.jpg">
-<meta name="theme-color" content="#1E2522">
+<meta name="theme-color" content="#1747A6">
 <link rel="icon" href="assets/img/icon.png">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Lora:ital,wght@0,600;1,500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Nunito:wght@600;700;800;900&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap">
 <style>
 body{margin:0}
-a{color:#2F5D50}
+a{color:#1747A6}
 button{font:inherit;cursor:pointer}
 input,select{font:inherit}
 </style>
-<style>:focus-visible{outline:3px solid #C98B2F!important;outline-offset:2px}.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
+<style>.demo-bar{position:sticky;top:0;z-index:50;background:#1747A6;color:#FFFFFF;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 <script src="assets/dc-lite.js" defer></script>
+<style>
+:root{--p:#1747A6;--p2:#3B67BF;--pk:#F291A3;--pk2:#F2BBC5;--pk3:#FBEAED;--ink:#191919;--mut:#555A66;--navy:#0F2A63;--grad:linear-gradient(45deg,#8BACEE,#F7D3DA);--soft:linear-gradient(120deg,#DCE6FB 0%,#EEE7F7 45%,#FBE3E8 100%)}
+*{box-sizing:border-box}
+body{margin:0;background:#FFFFFF;color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.hd img,.ft img{display:block}
+.sronly{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--p);color:#FFF;padding:10px 16px;border-radius:30px}.skip:focus{left:12px}
+:focus-visible{outline:3px solid #F291A3!important;outline-offset:3px}
+.hd strong,.ft strong,.pbanner h1,.brand span,.btn,.nl,.eyebrow{font-family:Nunito,system-ui,sans-serif}
+.wrap{width:min(1240px,100% - 64px);margin:0 auto}
+.center{text-align:center}
+.eyebrow{margin:0 0 10px;font-size:15px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p)}
+.eyebrow.dark{color:var(--navy)}
+.h2{margin:0;font-size:clamp(30px,3.4vw,48px);font-weight:900;line-height:1.12;letter-spacing:-.01em;color:var(--ink)}
+.body{margin:0;color:var(--mut);font-size:18px;line-height:1.7}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:30px;border:2px solid transparent;font-weight:800;font-size:16px;line-height:1.2;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(23,71,166,.18)}
+.btn.dark{background:#191919;color:#FFF}
+.btn.blue{background:var(--p);color:#FFF}
+.btn.blue:hover{background:#123a8a}
+.btn.ghost{border-color:var(--p);color:var(--p);background:#FFF}
+.btn.white{background:#FFF;color:var(--p)}
+.btn.line{border-color:#FFF;color:#FFF}
+.btn.sm{padding:10px 18px;font-size:15px}
+/* header */
+.hd{position:sticky;top:0;z-index:60;background:#FFF;box-shadow:0 1px 0 rgba(25,25,25,.08)}
+.hdrow{display:flex;align-items:center;justify-content:space-between;gap:20px;height:88px}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand span{font-size:22px;font-weight:900;letter-spacing:.16em;color:var(--p)}
+.nav{display:flex;align-items:center;gap:6px}
+.nl{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border:0;background:none;border-radius:20px;font-size:16px;font-weight:700;color:var(--ink)}
+.nl:hover,.nl.on{color:var(--p)}
+.nl.on{position:relative}.nl.on::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:2px;background:var(--p)}
+.dd{position:relative}
+.ddm{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(6px);min-width:280px;padding:10px;border-radius:22px;background:#FFF;box-shadow:0 18px 50px rgba(15,42,99,.16);display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility .18s}
+.ddm::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.dd:hover .ddm,.dd:focus-within .ddm,.dd.open .ddm{opacity:1;visibility:visible;transform:translateX(-50%)}
+.dd.shut .ddm,.dd.shut:hover .ddm,.dd.shut:focus-within .ddm{opacity:0;visibility:hidden}
+.dd:hover .nl svg,.dd.open .nl svg{transform:rotate(180deg)}
+.nl svg{transition:transform .2s}
+.ddm a{display:flex;flex-direction:column;padding:10px 14px;border-radius:14px}
+.ddm a:hover,.ddm a:focus-visible{background:var(--pk3)}
+.ddm strong{font-size:15px;color:var(--ink)}
+.ddm span{font-size:14px;color:var(--mut)}
+.hdact{display:flex;align-items:center;gap:8px}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(25,25,25,.15);background:#FFF;align-items:center;justify-content:center;color:var(--ink)}
+.mnav{display:flex;flex-direction:column;padding:8px 24px 22px;border-top:1px solid rgba(25,25,25,.08);max-height:calc(100vh - 88px);overflow:auto}
+.mnav a{padding:12px 4px;font-family:Nunito,sans-serif;font-weight:800;font-size:17px;border-bottom:1px solid rgba(25,25,25,.06)}
+.mnav a.sub{padding-left:18px;font-weight:600;font-size:16px;color:var(--mut)}
+.mnav .msign{padding:12px 4px;border:0;border-bottom:1px solid rgba(25,25,25,.06);background:none;text-align:left;font-family:Nunito,sans-serif;font-weight:800;font-size:17px;color:#8A2E45}
+.mnav .mh{padding:14px 4px 4px;font-family:Nunito,sans-serif;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--p)}
+.mnav .btn{margin-top:16px;justify-content:center;border-bottom:0}
+@media (max-width:1100px){.nav{display:none}.burger{display:inline-flex}.hdact .login{display:none}}
+@media (max-width:520px){.hdact .btn.dark{display:none}.hdrow{height:72px}}
+footer.ft{display:block;padding:64px 0 0;background:var(--pk3);color:#33384A}
+.ftgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px}
+@media (max-width:900px){.ftgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.ftgrid{grid-template-columns:1fr}}
+footer.ft h2{margin:0 0 12px;font-family:Nunito,sans-serif;font-weight:900;font-size:18px;color:var(--ink)}
+footer.ft .ftgrid>div{display:flex;flex-direction:column;gap:8px}
+footer.ft a:hover{color:var(--p)}
+footer.ft .small{font-size:15px;color:var(--mut)}
+.ftb p{margin:6px 0 0;max-width:360px}
+.ftbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:48px;padding:22px 0 28px;border-top:1px solid rgba(25,25,25,.1);font-size:15px;color:var(--mut)}
+
+#dc-root [style*="font-family: Inter"]{font-family:"Source Sans 3",system-ui,sans-serif!important}
+#dc-root [style*="font-family: Lora"]{font-family:Nunito,system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.005em}
+#dc-root h1,#dc-root h2,#dc-root h3{font-family:Nunito,system-ui,sans-serif}
+.mdet{display:none}.mdet summary{list-style:none}.mdet summary::-webkit-details-marker{display:none}
+.mdet[open] .mnav{position:absolute;left:0;right:0;top:100%;background:#FFF;box-shadow:0 20px 40px rgba(15,42,99,.15)}
+@media (max-width:1100px){.mdet{display:block}}
+.pbanner{position:relative;overflow:hidden;background:linear-gradient(120deg,#DCE6FB 0%,#EEE7F7 45%,#FBE3E8 100%);padding:clamp(40px,6vw,76px) 0 clamp(36px,5vw,64px);text-align:center}
+.pbanner .curves{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pbanner .wrap{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px}
+.pbanner h1{margin:0;font-family:Nunito,system-ui,sans-serif!important;font-size:clamp(34px,4.4vw,60px)!important;font-weight:900!important;line-height:1.08;letter-spacing:-.015em;color:#191919!important;max-width:900px}
+.crumbs{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin:0;padding:8px 18px;border-radius:30px;background:rgba(255,255,255,.75);font-family:Nunito,system-ui,sans-serif;font-weight:700;font-size:15px;color:#555A66;list-style:none}
+.crumbs a{color:#1747A6}.crumbs li+li::before{content:"›";margin-right:8px;color:#8A8FA0}
+.crumbs [aria-current]{color:#191919}
+.dd.here>.nl{color:var(--p)}
+.bnote{margin:0;padding:6px 14px;border-radius:20px;background:#FDE7EC;color:#7A2238;font-size:14px;font-weight:700}
+</style>
 </head>
 <body>
 <div class="demo-bar" role="note">Preview · everything works in your browser, but no real accounts, payments or video calls are created</div>
 <div id="dc-root"></div>
 <template id="dc">
 
-<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F4EFE8">
-<div style="flex: 1 0 auto; background: #F4EFE8; color: #1F2522; font-family: Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap">
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #F6F8FE">
+<div style="flex: 1 0 auto; background: #F6F8FE; color: #191919; font-family: Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap">
   <div style="flex: 1 1 520px; min-width: 0; position: relative; min-height: 420px">
     <img src="assets/img/signin-door.webp" alt="A carved wooden door stands open in an arched doorway, with warm lantern light inside" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%">
-    <a href="index.html" aria-label="Back to the Shura website" style="position: absolute; left: 28px; top: 24px; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 999px; background: rgba(244,239,232,.9); color: #1F2522; text-decoration: none">
-      <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="Shura" width="50" height="34" style="display: block; width: 50px; height: 34px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 11px; font-weight: 600; letter-spacing: 4px; padding-left: 4px; color: #1F2522">SHURA</span></span>
+    <a href="index.html" aria-label="Back to the Shura website" style="position: absolute; left: 28px; top: 24px; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 999px; background: rgba(244,239,232,.9); color: #191919; text-decoration: none">
+      <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="Shura" width="50" height="34" style="display: block; width: 50px; height: 34px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 11px; font-weight: 600; letter-spacing: 4px; padding-left: 4px; color: #191919">SHURA</span></span>
       <span style="font-size: 13px; font-weight: 600">← Back to website</span>
     </a>
-    <div style="position: absolute; left: 28px; right: 28px; bottom: 28px; padding: 22px 24px; border-radius: 22px; background: rgba(30,37,34,.72); color: #F4EFE8; display: flex; flex-direction: column; gap: 6px">
+    <div style="position: absolute; left: 28px; right: 28px; bottom: 28px; padding: 22px 24px; border-radius: 22px; background: rgba(30,37,34,.72); color: #F6F8FE; display: flex; flex-direction: column; gap: 6px">
       <span style="font-family: Lora, serif; font-style: italic; font-size: 18px; line-height: 1.5">“Unquestionably, by the remembrance of Allāh hearts are assured.”</span>
-      <span style="font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: #EDB766">Ar-Raʿd 13:28 · Saheeh International</span>
+      <span style="font-size: 12px; letter-spacing: .6px; text-transform: uppercase; color: #F291A3">Ar-Raʿd 13:28 · Saheeh International</span>
     </div>
   </div>
 
@@ -52,34 +135,34 @@ input,select{font:inherit}
     <sc-if value="{{is.signin}}" hint-placeholder-val="{{ true }}">
       <section style="display: flex; flex-direction: column; gap: 16px">
         <h1 style="margin: 0; font-family: Lora, serif; font-size: 36px; font-weight: 600">Assalāmu ʿalaykum</h1>
-        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E4642">Sign in or create your private account. It takes a minute.</p>
-        <button type="button" onClick="{{gOpen}}" style="padding: 15px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; display: flex; gap: 10px; justify-content: center; align-items: center; font-size: 16px; font-weight: 600; color: #1F2522"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"></path><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34A853"></path><path d="M6.4 14a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9z" fill="#FBBC05"></path><path d="M12 6c1.5 0 2.8.5 3.9 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5L6.4 10C7.2 7.8 9.4 6 12 6z" fill="#EA4335"></path></svg>Continue with Google</button>
-        <div style="display: flex; align-items: center; gap: 12px; color: #5F6662; font-size: 13px"><span style="flex: 1; height: 1px; background: #D3C9B8"></span>or use your email<span style="flex: 1; height: 1px; background: #D3C9B8"></span></div>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #33384A">Sign in or create your private account. It takes a minute.</p>
+        <button type="button" onClick="{{gOpen}}" style="padding: 15px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; display: flex; gap: 10px; justify-content: center; align-items: center; font-size: 16px; font-weight: 600; color: #191919"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285F4"></path><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0 0 12 22z" fill="#34A853"></path><path d="M6.4 14a6 6 0 0 1 0-3.9V7.5H3.1a10 10 0 0 0 0 9z" fill="#FBBC05"></path><path d="M12 6c1.5 0 2.8.5 3.9 1.5l2.9-2.9A10 10 0 0 0 3.1 7.5L6.4 10C7.2 7.8 9.4 6 12 6z" fill="#EA4335"></path></svg>Continue with Google</button>
+        <div style="display: flex; align-items: center; gap: 12px; color: #555A66; font-size: 13px"><span style="flex: 1; height: 1px; background: #C9D5F0"></span>or use your email<span style="flex: 1; height: 1px; background: #C9D5F0"></span></div>
         <label for="em" style="font-size: 14px; font-weight: 600">Email address</label>
-        <input id="em" type="email" autocomplete="email" placeholder="you@example.com" value="{{email}}" onInput="{{setEmail}}" onKeyDown="{{emailKey}}" aria-describedby="em-err" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+        <input id="em" type="email" autocomplete="email" placeholder="you@example.com" value="{{email}}" onInput="{{setEmail}}" onKeyDown="{{emailKey}}" aria-describedby="em-err" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 16px">
         <span id="em-err" role="alert" style="font-size: 14px; font-weight: 600; color: #B3462F">{{emErr}}</span>
-        <button type="button" onClick="{{sendCode}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Send me a sign-in code</button>
-        <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #5F6662">No passwords to remember. We’ll email a 6-digit code that works for 10 minutes. Therapist or Shura staff? Use <a href="staff-sign-in.html">staff sign-in</a>.</p>
+        <button type="button" onClick="{{sendCode}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 16px; font-weight: 600">Send me a sign-in code</button>
+        <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #555A66">No passwords to remember. We’ll email a 6-digit code that works for 10 minutes. Therapist or Shura staff? Use <a href="staff-sign-in.html">staff sign-in</a>.</p>
         <sc-if value="{{gDlg}}" hint-placeholder-val="{{ false }}">
           <div role="dialog" aria-modal="true" aria-labelledby="g-title" style="position: fixed; inset: 0; z-index: 90; background: rgba(20,26,24,.55); display: flex; align-items: center; justify-content: center; padding: 20px">
-            <div style="width: 420px; max-width: 100%; padding: 26px; border-radius: 22px; background: #FBF8F3; color: #1F2522; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.3)">
-              <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #F3E6CF; color: #7A5A20; font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase">Demo sign-in</span>
+            <div style="width: 420px; max-width: 100%; padding: 26px; border-radius: 22px; background: #F6F8FE; color: #191919; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.3)">
+              <span style="align-self: flex-start; padding: 4px 10px; border-radius: 999px; background: #FBEAED; color: #7A2238; font-size: 12px; font-weight: 700; letter-spacing: .4px; text-transform: uppercase">Demo sign-in</span>
               <h2 id="g-title" style="margin: 0; font-family: Lora, serif; font-size: 24px">Continue with your Google account</h2>
-              <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #3E4642">On the live site this opens Google’s own secure sign-in window, and Shura never sees your password. In this preview, type the name and Gmail address you’d like to use. Never enter a password here.</p>
+              <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #33384A">On the live site this opens Google’s own secure sign-in window, and Shura never sees your password. In this preview, type the name and Gmail address you’d like to use. Never enter a password here.</p>
               <label for="g-name" style="font-size: 14px; font-weight: 600">Name</label>
-              <input id="g-name" type="text" autocomplete="name" value="{{gName}}" onInput="{{setGName}}" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+              <input id="g-name" type="text" autocomplete="name" value="{{gName}}" onInput="{{setGName}}" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 16px">
               <label for="g-mail" style="font-size: 14px; font-weight: 600">Gmail address</label>
-              <input id="g-mail" type="email" autocomplete="email" placeholder="name@gmail.com" value="{{gMail}}" onInput="{{setGMail}}" onKeyDown="{{gKey}}" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+              <input id="g-mail" type="email" autocomplete="email" placeholder="name@gmail.com" value="{{gMail}}" onInput="{{setGMail}}" onKeyDown="{{gKey}}" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 16px">
               <span role="alert" style="font-size: 14px; font-weight: 600; color: #B3462F">{{gErr}}</span>
               <div style="display: flex; gap: 10px">
-                <button type="button" onClick="{{gCancel}}" style="padding: 13px 18px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 15px; font-weight: 600">Cancel</button>
-                <button type="button" onClick="{{gGo}}" style="flex: 1; padding: 13px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 15px; font-weight: 600">Continue</button>
+                <button type="button" onClick="{{gCancel}}" style="padding: 13px 18px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 15px; font-weight: 600">Cancel</button>
+                <button type="button" onClick="{{gGo}}" style="flex: 1; padding: 13px; border-radius: 14px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 15px; font-weight: 600">Continue</button>
               </div>
             </div>
           </div>
         </sc-if>
         <sc-if value="{{signedInAs}}" hint-placeholder-val="{{ false }}">
-          <div style="padding: 14px 16px; border-radius: 14px; background: #DCE8DF; font-size: 14px; line-height: 1.6">You’re already signed in as <strong>{{currentName}}</strong>. <a href="my-space.html" style="font-weight: 600">Go to My space</a> or <button type="button" onClick="{{signOutHere}}" style="padding: 0; border: 0; background: transparent; color: #2F5D50; font-weight: 600; text-decoration: underline; cursor: pointer">sign out</button>.</div>
+          <div style="padding: 14px 16px; border-radius: 14px; background: #E6ECFA; font-size: 14px; line-height: 1.6">You’re already signed in as <strong>{{currentName}}</strong>. <a href="my-space.html" style="font-weight: 600">Go to My space</a> or <button type="button" onClick="{{signOutHere}}" style="padding: 0; border: 0; background: transparent; color: #1747A6; font-weight: 600; text-decoration: underline; cursor: pointer">sign out</button>.</div>
         </sc-if>
       </section>
     </sc-if>
@@ -87,15 +170,15 @@ input,select{font:inherit}
     <sc-if value="{{is.code}}" hint-placeholder-val="{{ false }}">
       <section style="display: flex; flex-direction: column; gap: 16px">
         <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">Check your email</h1>
-        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E4642">We sent a 6-digit code to <strong>{{email}}</strong>. The email’s subject is just “Your Shura sign-in code”.</p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #33384A">We sent a 6-digit code to <strong>{{email}}</strong>. The email’s subject is just “Your Shura sign-in code”.</p>
         <fieldset style="margin: 0; padding: 0; border: 0; display: flex; gap: 10px">
           <legend style="font-size: 14px; font-weight: 600; margin-bottom: 10px">Sign-in code</legend>
-          <sc-for list="{{codeBoxes}}" as="c" hint-placeholder-count="6"><input aria-label="{{c.label}}" inputmode="numeric" maxlength="1" value="{{c.v}}" onInput="{{c.type}}" style="width: 52px; height: 60px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; text-align: center; font-size: 24px; font-weight: 600"></sc-for>
+          <sc-for list="{{codeBoxes}}" as="c" hint-placeholder-count="6"><input aria-label="{{c.label}}" inputmode="numeric" maxlength="1" value="{{c.v}}" onInput="{{c.type}}" style="width: 52px; height: 60px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; text-align: center; font-size: 24px; font-weight: 600"></sc-for>
         </fieldset>
-        <span style="font-size: 13px; padding: 10px 12px; border-radius: 12px; background: #F3E6CF; color: #5A4520">Demo: no email is sent. Type any 6 digits.</span>
+        <span style="font-size: 13px; padding: 10px 12px; border-radius: 12px; background: #FBEAED; color: #7A2238">Demo: no email is sent. Type any 6 digits.</span>
         <span role="alert" style="font-size: 14px; font-weight: 600; color: #B3462F">{{codeErr}}</span>
-        <button type="button" onClick="{{verify}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Verify and continue</button>
-        <span style="font-size: 13px; color: #5F6662">Didn’t get it? You can resend in 0:45. After 5 wrong tries, sign-in pauses for 15 minutes.</span>
+        <button type="button" onClick="{{verify}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 16px; font-weight: 600">Verify and continue</button>
+        <span style="font-size: 13px; color: #555A66">Didn’t get it? You can resend in 0:45. After 5 wrong tries, sign-in pauses for 15 minutes.</span>
       </section>
     </sc-if>
 
@@ -103,157 +186,157 @@ input,select{font:inherit}
       <section style="display: flex; flex-direction: column; gap: 14px">
         <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">A little about you</h1>
         <label for="nm" style="font-size: 14px; font-weight: 600">How should we call you?</label>
-        <input id="nm" type="text" autocomplete="nickname" placeholder="A first name or nickname is enough" value="{{name}}" onInput="{{setName}}" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+        <input id="nm" type="text" autocomplete="nickname" placeholder="A first name or nickname is enough" value="{{name}}" onInput="{{setName}}" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 16px">
         <span style="font-size: 14px; font-weight: 600">Date of birth</span>
         <div style="display: flex; gap: 10px; flex-wrap: wrap">
-          <button type="button" onClick="{{setAdult}}" aria-pressed="{{adultOn}}" style="flex: 1 1 160px; padding: 13px; border-radius: 14px; border: 2px solid {{adultRing}}; background: #FFFFFF; font-size: 15px; font-weight: 600; color: #1F2522">I am 18 or older</button>
-          <button type="button" onClick="{{setTeen}}" aria-pressed="{{teenOn}}" style="flex: 1 1 160px; padding: 13px; border-radius: 14px; border: 2px solid {{teenRing}}; background: #FFFFFF; font-size: 15px; font-weight: 600; color: #1F2522">I am under 18</button>
+          <button type="button" onClick="{{setAdult}}" aria-pressed="{{adultOn}}" style="flex: 1 1 160px; padding: 13px; border-radius: 14px; border: 2px solid {{adultRing}}; background: #FFFFFF; font-size: 15px; font-weight: 600; color: #191919">I am 18 or older</button>
+          <button type="button" onClick="{{setTeen}}" aria-pressed="{{teenOn}}" style="flex: 1 1 160px; padding: 13px; border-radius: 14px; border: 2px solid {{teenRing}}; background: #FFFFFF; font-size: 15px; font-weight: 600; color: #191919">I am under 18</button>
         </div>
-        <span style="font-size: 12px; color: #5F6662">In the real form you enter your date of birth; we only keep whether you are under 18.</span>
+        <span style="font-size: 12px; color: #555A66">In the real form you enter your date of birth; we only keep whether you are under 18.</span>
         <div style="display: flex; flex-direction: column; gap: 10px; padding: 16px; border-radius: 16px; background: #FFFFFF">
-          <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><input type="checkbox" checked="{{c1}}" onChange="{{tC1}}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #2F5D50"><span><strong>Privacy notice (required).</strong> I have read how Shura uses my data: encrypted, protected and never sold. <a href="help.html">Read it</a></span></label>
-          <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><input type="checkbox" checked="{{c2}}" onChange="{{tC2}}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #2F5D50"><span><strong>Online therapy consent (required).</strong> I understand sessions are online, Shura is not an emergency service, and my therapist may act if my safety is at risk. <a href="help.html">Read it</a></span></label>
+          <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><input type="checkbox" checked="{{c1}}" onChange="{{tC1}}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #1747A6"><span><strong>Privacy notice (required).</strong> I have read how Shura uses my data: encrypted, protected and never sold. <a href="help.html">Read it</a></span></label>
+          <label style="display: flex; gap: 10px; font-size: 14px; line-height: 1.5"><input type="checkbox" checked="{{c2}}" onChange="{{tC2}}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #1747A6"><span><strong>Online therapy consent (required).</strong> I understand sessions are online, Shura is not an emergency service, and my therapist may act if my safety is at risk. <a href="help.html">Read it</a></span></label>
         </div>
         <span role="alert" style="font-size: 14px; font-weight: 600; color: #B3462F">{{aboutErr}}</span>
-        <button type="button" onClick="{{afterAbout}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Continue</button>
+        <button type="button" onClick="{{afterAbout}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 16px; font-weight: 600">Continue</button>
       </section>
     </sc-if>
 
     <sc-if value="{{is.parent}}" hint-placeholder-val="{{ false }}">
       <section style="display: flex; flex-direction: column; gap: 14px">
         <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">A parent or guardian joins you</h1>
-        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E4642">Because you’re under 18, the law asks a parent or guardian to give consent first. They’ll get a message, confirm who they are, and then you can book.</p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #33384A">Because you’re under 18, the law asks a parent or guardian to give consent first. They’ll get a message, confirm who they are, and then you can book.</p>
         <label for="pn" style="font-size: 14px; font-weight: 600">Parent or guardian’s name</label>
-        <input id="pn" type="text" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+        <input id="pn" type="text" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 16px">
         <label for="pr" style="font-size: 14px; font-weight: 600">Relationship</label>
-        <select id="pr" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px"><option>Mother</option><option>Father</option><option>Legal guardian</option></select>
+        <select id="pr" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 16px"><option>Mother</option><option>Father</option><option>Legal guardian</option></select>
         <label for="pc" style="font-size: 14px; font-weight: 600">Their mobile number or email</label>
-        <input id="pc" type="text" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
-        <div style="padding: 16px; border-radius: 16px; background: #DCE8DF; font-size: 14px; line-height: 1.6">
+        <input id="pc" type="text" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 16px">
+        <div style="padding: 16px; border-radius: 16px; background: #E6ECFA; font-size: 14px; line-height: 1.6">
           <strong>What your parent will and won’t see</strong><br>They will see bookings, payments and your therapist’s name. They <strong>won’t</strong> see your chats or what you talk about, unless your therapist believes you are at serious risk.
         </div>
-        <button type="button" onClick="{{next}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Send consent request</button>
+        <button type="button" onClick="{{next}}" style="padding: 15px; border-radius: 14px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 16px; font-weight: 600">Send consent request</button>
       </section>
     </sc-if>
 
     <sc-if value="{{is.concerns}}" hint-placeholder-val="{{ false }}">
       <section style="display: flex; flex-direction: column; gap: 14px">
-        <span style="font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #2F5D50">{{stepLabel}}</span>
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #1747A6">{{stepLabel}}</span>
         <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">What brings you to Shura?</h1>
-        <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.6; color: #3E4642">Choose as many as you like. This helps us suggest the right therapist. Only you and your therapist will see it.</p>
+        <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.6; color: #33384A">Choose as many as you like. This helps us suggest the right therapist. Only you and your therapist will see it.</p>
         <span style="font-size: 15px; font-weight: 600">Things on my mind</span>
         <div role="group" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{topics}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600">{{c.mark}}{{c.t}}</button></sc-for></div>
-        <label for="oth" style="font-size: 15px; font-weight: 600">Something else? <span style="font-weight: 400; color: #5F6662">(optional)</span></label>
-        <input id="oth" type="text" value="{{other}}" onInput="{{setOther}}" placeholder="In a few words" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
-        <sc-if value="{{otherCrisis}}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding: 14px 16px; border-radius: 14px; background: #F7DECF; font-size: 14px; line-height: 1.55; color: #5A2A1E"><strong>You don’t have to carry this alone.</strong> If you might act on these thoughts, please call your local emergency number now, or reach a free helpline. <a href="help.html" style="font-weight: 600; text-decoration: underline">Helplines by country</a></div></sc-if>
+        <label for="oth" style="font-size: 15px; font-weight: 600">Something else? <span style="font-weight: 400; color: #555A66">(optional)</span></label>
+        <input id="oth" type="text" value="{{other}}" onInput="{{setOther}}" placeholder="In a few words" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 16px">
+        <sc-if value="{{otherCrisis}}" hint-placeholder-val="{{ false }}"><div role="alert" style="padding: 14px 16px; border-radius: 14px; background: #FDE7EC; font-size: 14px; line-height: 1.55; color: #5A2A1E"><strong>You don’t have to carry this alone.</strong> If you might act on these thoughts, please call your local emergency number now, or reach a free helpline. <a href="help.html" style="font-weight: 600; text-decoration: underline">Helplines by country</a></div></sc-if>
         <span style="font-size: 15px; font-weight: 600">Have you spoken with a therapist or counsellor before?</span>
         <div role="group" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{before}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600">{{c.mark}}{{c.t}}</button></sc-for></div>
-        <label for="hope" style="font-size: 15px; font-weight: 600">What would you like to feel or change? <span style="font-weight: 400; color: #5F6662">(optional)</span></label>
-        <textarea id="hope" rows="2" value="{{hope}}" onInput="{{setHope}}" placeholder="For example: sleep better, argue less at home, feel closer to Allah" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px; font-family: inherit; resize: vertical"></textarea>
+        <label for="hope" style="font-size: 15px; font-weight: 600">What would you like to feel or change? <span style="font-weight: 400; color: #555A66">(optional)</span></label>
+        <textarea id="hope" rows="2" value="{{hope}}" onInput="{{setHope}}" placeholder="For example: sleep better, argue less at home, feel closer to Allah" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 16px; font-family: inherit; resize: vertical"></textarea>
         <div style="display: flex; gap: 10px; align-items: center">
-          <button type="button" onClick="{{back}}" style="padding: 15px 20px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 16px; font-weight: 600">Back</button>
-          <button type="button" onClick="{{next}}" style="flex: 1; padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Continue</button>
+          <button type="button" onClick="{{back}}" style="padding: 15px 20px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 16px; font-weight: 600">Back</button>
+          <button type="button" onClick="{{next}}" style="flex: 1; padding: 15px; border-radius: 14px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 16px; font-weight: 600">Continue</button>
         </div>
       </section>
     </sc-if>
 <sc-if value="{{is.approach}}" hint-placeholder-val="{{ false }}">
       <section style="display: flex; flex-direction: column; gap: 14px">
-        <span style="font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #2F5D50">{{stepLabel}}</span>
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #1747A6">{{stepLabel}}</span>
         <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">Islamic approach preference</h1>
-        <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.6; color: #3E4642">How would you like faith to be part of your sessions? You can change this later.</p>
+        <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.6; color: #33384A">How would you like faith to be part of your sessions? You can change this later.</p>
         <div role="radiogroup" aria-label="Islamic approach preference" style="display: flex; flex-direction: column; gap: 12px">
-          <sc-for list="{{approaches}}" as="a" hint-placeholder-count="3"><button type="button" role="radio" onClick="{{a.pick}}" aria-checked="{{a.on}}" style="display: flex; gap: 14px; align-items: flex-start; text-align: left; padding: 18px 20px; border-radius: 18px; border: 2px solid {{a.border}}; background: {{a.bg}}; color: #1F2522; font: inherit; cursor: pointer">
+          <sc-for list="{{approaches}}" as="a" hint-placeholder-count="3"><button type="button" role="radio" onClick="{{a.pick}}" aria-checked="{{a.on}}" style="display: flex; gap: 14px; align-items: flex-start; text-align: left; padding: 18px 20px; border-radius: 18px; border: 2px solid {{a.border}}; background: {{a.bg}}; color: #191919; font: inherit; cursor: pointer">
             <span aria-hidden="true" style="flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; border: 2px solid {{a.border}}; box-sizing: border-box; display: flex; align-items: center; justify-content: center"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{a.dot}}"></span></span>
-            <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 700">{{a.t}}</span><span style="font-size: 14px; line-height: 1.55; color: #3E4642">{{a.d}}</span></span>
+            <span style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 16px; font-weight: 700">{{a.t}}</span><span style="font-size: 14px; line-height: 1.55; color: #33384A">{{a.d}}</span></span>
           </button></sc-for>
         </div>
         <div style="display: flex; gap: 10px; align-items: center">
-          <button type="button" onClick="{{back}}" style="padding: 15px 20px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 16px; font-weight: 600">Back</button>
-          <button type="button" onClick="{{next}}" style="flex: 1; padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Continue</button>
+          <button type="button" onClick="{{back}}" style="padding: 15px 20px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 16px; font-weight: 600">Back</button>
+          <button type="button" onClick="{{next}}" style="flex: 1; padding: 15px; border-radius: 14px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 16px; font-weight: 600">Continue</button>
         </div>
       </section>
     </sc-if>
 <sc-if value="{{is.match}}" hint-placeholder-val="{{ false }}">
       <section style="display: flex; flex-direction: column; gap: 14px">
-        <span style="font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #2F5D50">{{stepLabel}}</span>
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #1747A6">{{stepLabel}}</span>
         <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">Your therapist</h1>
-        <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.6; color: #3E4642">Tell us who you’d feel most comfortable with.</p>
+        <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.6; color: #33384A">Tell us who you’d feel most comfortable with.</p>
         <span style="font-size: 15px; font-weight: 600">I’d prefer to talk with</span>
         <div role="group" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{pref}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600">{{c.mark}}{{c.t}}</button></sc-for></div>
         <span style="font-size: 15px; font-weight: 600">Languages I’m comfortable in</span>
-        <span style="font-size: 13px; color: #5F6662; margin-top: -8px">Choose one or more.</span>
+        <span style="font-size: 13px; color: #555A66; margin-top: -8px">Choose one or more.</span>
         <div role="group" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{langs}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600">{{c.mark}}{{c.t}}</button></sc-for></div>
         <span style="font-size: 15px; font-weight: 600">How I’d like to meet</span>
         <div role="group" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{modes}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600">{{c.mark}}{{c.t}}</button></sc-for></div>
         <div style="display: flex; gap: 10px; align-items: center">
-          <button type="button" onClick="{{back}}" style="padding: 15px 20px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 16px; font-weight: 600">Back</button>
-          <button type="button" onClick="{{next}}" style="flex: 1; padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Continue</button>
+          <button type="button" onClick="{{back}}" style="padding: 15px 20px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 16px; font-weight: 600">Back</button>
+          <button type="button" onClick="{{next}}" style="flex: 1; padding: 15px; border-radius: 14px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 16px; font-weight: 600">Continue</button>
         </div>
       </section>
     </sc-if>
 <sc-if value="{{is.schedule}}" hint-placeholder-val="{{ false }}">
       <section style="display: flex; flex-direction: column; gap: 14px">
-        <span style="font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #2F5D50">{{stepLabel}}</span>
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #1747A6">{{stepLabel}}</span>
         <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">When suits you?</h1>
-        <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.6; color: #3E4642">We’ll show therapists with open slots at these times first. Times are in your local time zone ({{zone}}).</p>
+        <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.6; color: #33384A">We’ll show therapists with open slots at these times first. Times are in your local time zone ({{zone}}).</p>
         <span style="font-size: 15px; font-weight: 600">Days</span>
         <div role="group" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{days}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600">{{c.mark}}{{c.t}}</button></sc-for></div>
         <span style="font-size: 15px; font-weight: 600">Time of day</span>
-        <span style="font-size: 13px; color: #5F6662; margin-top: -8px">Choose one or more.</span>
+        <span style="font-size: 13px; color: #555A66; margin-top: -8px">Choose one or more.</span>
         <div role="group" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{times}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600">{{c.mark}}{{c.t}}</button></sc-for></div>
         <div style="display: flex; gap: 10px; align-items: center">
-          <button type="button" onClick="{{back}}" style="padding: 15px 20px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 16px; font-weight: 600">Back</button>
-          <button type="button" onClick="{{next}}" style="flex: 1; padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">Continue</button>
+          <button type="button" onClick="{{back}}" style="padding: 15px 20px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 16px; font-weight: 600">Back</button>
+          <button type="button" onClick="{{next}}" style="flex: 1; padding: 15px; border-radius: 14px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 16px; font-weight: 600">Continue</button>
         </div>
       </section>
     </sc-if>
 <sc-if value="{{is.safety}}" hint-placeholder-val="{{ false }}">
       <section style="display: flex; flex-direction: column; gap: 14px">
-        <span style="font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #2F5D50">{{stepLabel}}</span>
+        <span style="font-size: 12px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #1747A6">{{stepLabel}}</span>
         <h1 style="margin: 0; font-family: Lora, serif; font-size: 32px; font-weight: 600">Staying safe and in touch</h1>
-        <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.6; color: #3E4642">Both are optional, and you can change them any time in your settings.</p>
+        <p style="margin: 0 0 4px; font-size: 15px; line-height: 1.6; color: #33384A">Both are optional, and you can change them any time in your settings.</p>
         <div style="display: flex; flex-direction: column; gap: 10px; padding: 18px; border-radius: 16px; background: #FFFFFF">
-          <span style="font-size: 15px; font-weight: 600">Emergency contact <span style="font-weight: 400; color: #5F6662">(optional)</span></span>
-          <span style="font-size: 13px; line-height: 1.55; color: #5F6662">Someone we may contact only if your therapist believes your life is at serious risk. They are never told about your sessions otherwise.</span>
+          <span style="font-size: 15px; font-weight: 600">Emergency contact <span style="font-weight: 400; color: #555A66">(optional)</span></span>
+          <span style="font-size: 13px; line-height: 1.55; color: #555A66">Someone we may contact only if your therapist believes your life is at serious risk. They are never told about your sessions otherwise.</span>
           <label for="ecn" style="font-size: 14px; font-weight: 600">Their name</label>
-          <input id="ecn" type="text" value="{{ecName}}" onInput="{{setEcName}}" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+          <input id="ecn" type="text" value="{{ecName}}" onInput="{{setEcName}}" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 16px">
           <label for="ecr" style="font-size: 14px; font-weight: 600">Relationship</label>
-          <input id="ecr" type="text" placeholder="For example: sister, husband, friend" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+          <input id="ecr" type="text" placeholder="For example: sister, husband, friend" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 16px">
           <label for="ecp" style="font-size: 14px; font-weight: 600">Phone number</label>
-          <input id="ecp" type="tel" autocomplete="off" placeholder="With country code" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; font-size: 16px">
+          <input id="ecp" type="tel" autocomplete="off" placeholder="With country code" style="padding: 14px 16px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; font-size: 16px">
         </div>
         <span style="font-size: 15px; font-weight: 600">Session reminders</span>
-        <span style="font-size: 13px; color: #5F6662; margin-top: -8px">How should we remind you before a session?</span>
+        <span style="font-size: 13px; color: #555A66; margin-top: -8px">How should we remind you before a session?</span>
         <div role="group" style="display: flex; gap: 8px; flex-wrap: wrap"><sc-for list="{{reminders}}" as="c" hint-placeholder-count="6"><button type="button" onClick="{{c.pick}}" aria-pressed="{{c.on}}" style="padding: 10px 16px; border-radius: 999px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.ink}}; font-size: 14px; font-weight: 600">{{c.mark}}{{c.t}}</button></sc-for></div>
         <div style="display: flex; gap: 10px; align-items: center">
-          <button type="button" onClick="{{back}}" style="padding: 15px 20px; border-radius: 14px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 16px; font-weight: 600">Back</button>
-          <button type="button" onClick="{{next}}" style="flex: 1; padding: 15px; border-radius: 14px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600">See my summary</button>
+          <button type="button" onClick="{{back}}" style="padding: 15px 20px; border-radius: 14px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 16px; font-weight: 600">Back</button>
+          <button type="button" onClick="{{next}}" style="flex: 1; padding: 15px; border-radius: 14px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 16px; font-weight: 600">See my summary</button>
         </div>
       </section>
     </sc-if>
 <sc-if value="{{is.done}}" hint-placeholder-val="{{ false }}">
       <section style="display: flex; flex-direction: column; gap: 16px; align-items: flex-start">
         <h1 style="margin: 0; font-family: Lora, serif; font-size: 34px; font-weight: 600">{{doneTitle}}</h1>
-        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #3E4642">{{doneText}}</p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #33384A">{{doneText}}</p>
         <dl style="margin: 0; width: 100%; box-sizing: border-box; padding: 18px 20px; border-radius: 18px; background: #FFFFFF; display: grid; grid-template-columns: minmax(120px, auto) 1fr; gap: 10px 18px; font-size: 14px; line-height: 1.5">
-          <sc-for list="{{summary}}" as="r" hint-placeholder-count="7"><dt style="font-weight: 600; color: #5F6662">{{r.k}}</dt><dd style="margin: 0; color: #1F2522">{{r.v}}</dd></sc-for>
+          <sc-for list="{{summary}}" as="r" hint-placeholder-count="7"><dt style="font-weight: 600; color: #555A66">{{r.k}}</dt><dd style="margin: 0; color: #191919">{{r.v}}</dd></sc-for>
         </dl>
-        <span style="font-size: 13px; color: #5F6662">You can change any of this later in My space → Settings.</span>
+        <span style="font-size: 13px; color: #555A66">You can change any of this later in My space → Settings.</span>
         <div style="display: flex; gap: 12px; flex-wrap: wrap; align-items: center">
-          <a href="{{doneHref}}" onClick="{{finish}}" style="padding: 15px 24px; border-radius: 999px; background: #1E2522; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">{{doneCta}}</a>
-          <button type="button" onClick="{{back}}" style="border: 0; background: transparent; color: #2F5D50; font-size: 14px; font-weight: 600; padding: 0">Edit my answers</button>
-          <button type="button" onClick="{{restart}}" style="border: 0; background: transparent; color: #2F5D50; font-size: 14px; font-weight: 600; padding: 0">Sign out and start again</button>
+          <a href="{{doneHref}}" onClick="{{finish}}" style="padding: 15px 24px; border-radius: 999px; background: #1747A6; color: #FFFFFF; font-size: 16px; font-weight: 600; text-decoration: none">{{doneCta}}</a>
+          <button type="button" onClick="{{back}}" style="border: 0; background: transparent; color: #1747A6; font-size: 14px; font-weight: 600; padding: 0">Edit my answers</button>
+          <button type="button" onClick="{{restart}}" style="border: 0; background: transparent; color: #1747A6; font-size: 14px; font-weight: 600; padding: 0">Sign out and start again</button>
         </div>
       </section>
     </sc-if>
 
-    <p style="margin: 0; padding-top: 10px; border-top: 1px solid #E2D9CA; font-size: 13px; color: #5F6662">In crisis? Call your local emergency number, or see free helplines for your country on our <a href="help.html" style="text-decoration: underline">Help page</a>. Shura is not an emergency service.</p>
+    <p style="margin: 0; padding-top: 10px; border-top: 1px solid #DCE4F6; font-size: 13px; color: #555A66">In crisis? Call your local emergency number, or see free helplines for your country on our <a href="help.html" style="text-decoration: underline">Help page</a>. Shura is not an emergency service.</p>
   </main>
 </div>
-<footer style="border-top: 1px solid #E2D9CA; background: #FBF8F3; color: #3E4642; font-family: Inter, system-ui, sans-serif">
+<footer style="border-top: 1px solid #DCE4F6; background: #F6F8FE; color: #33384A; font-family: Inter, system-ui, sans-serif">
   <div style="max-width: 1240px; margin: 0 auto; padding: 24px 28px 28px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; font-size: 14px">
-    <a href="index.html" aria-label="Shura home" style="color: #1F2522; text-decoration: none"><span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="" width="44" height="30" style="display: block; width: 44px; height: 30px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 10px; font-weight: 600; letter-spacing: 4px; padding-left: 4px">SHURA</span></span></a>
-    <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 22px"><a href="help.html" style="color: #3E4642">Help &amp; FAQ</a><a href="help.html" style="color: #3E4642">Privacy &amp; grievance</a><a href="help.html" style="color: #3E4642">Terms</a><a href="help.html" style="color: #3E4642">Cancellations &amp; refunds</a><a href="help.html" style="color: #3E4642">Crisis help</a></nav>
+    <a href="index.html" aria-label="Shura home" style="color: #191919; text-decoration: none"><span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="" width="44" height="30" style="display: block; width: 44px; height: 30px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 10px; font-weight: 600; letter-spacing: 4px; padding-left: 4px">SHURA</span></span></a>
+    <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 22px"><a href="help.html" style="color: #33384A">Help &amp; FAQ</a><a href="help.html" style="color: #33384A">Privacy &amp; grievance</a><a href="help.html" style="color: #33384A">Terms</a><a href="help.html" style="color: #33384A">Cancellations &amp; refunds</a><a href="help.html" style="color: #33384A">Crisis help</a></nav>
     <span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><span>connect@shura.health</span><span>© 2026 Shura. All rights reserved.</span></span>
   </div>
 </footer>
@@ -261,28 +344,28 @@ input,select{font:inherit}
 <!-- Sakina assistant -->
 <div class="sakina" style="position: fixed; right: 20px; bottom: 20px; z-index: 80; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; font-family: Inter, system-ui, sans-serif; max-width: calc(100vw - 40px)">
   <sc-if value="{{skOpen}}" hint-placeholder-val="{{ false }}">
-    <section role="dialog" aria-label="Sakina, Shura’s helper" style="width: 370px; max-width: 100%; height: min(560px, calc(100vh - 120px)); display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #F4EFE8; color: #1F2522; box-shadow: 0 18px 50px rgba(20,30,25,.28); border: 1px solid #E2D9CA">
-      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #1E2522; color: #F4EFE8">
-        <span aria-hidden="true" style="width: 38px; height: 38px; border-radius: 50%; background: #2F5D50; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EDB766" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path><path d="M17 3.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"></path></svg></span>
+    <section role="dialog" aria-label="Sakina, Shura’s helper" style="width: 370px; max-width: 100%; height: min(560px, calc(100vh - 120px)); display: flex; flex-direction: column; border-radius: 22px; overflow: hidden; background: #FFFFFF; color: #191919; box-shadow: 0 18px 50px rgba(20,30,25,.28); border: 1px solid #DCE4F6">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #1747A6; color: #FFFFFF">
+        <span aria-hidden="true" style="width: 38px; height: 38px; border-radius: 50%; background: #F291A3; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path><path d="M17 3.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z"></path></svg></span>
         <span style="display: flex; flex-direction: column; flex: 1; min-width: 0"><span style="font-family: Lora, serif; font-size: 17px; font-weight: 600">Sakina</span><span style="font-size: 12px; opacity: .8">Quick answers about Shura</span></span>
-        <button type="button" onClick="{{skClose}}" aria-label="Close Sakina" style="width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #F4EFE8; font-size: 18px; line-height: 1; cursor: pointer">×</button>
+        <button type="button" onClick="{{skClose}}" aria-label="Close Sakina" style="width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #FFFFFF; font-size: 18px; line-height: 1; cursor: pointer">×</button>
       </div>
       <div id="sk-log" role="log" aria-live="polite" style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px">
-        <sc-for list="{{skMsgs}}" as="m" hint-placeholder-count="2"><div style="align-self: {{m.align}}; max-width: 86%; display: flex; flex-direction: column; gap: 8px; padding: 11px 14px; border-radius: 16px; border: 1px solid {{m.bd}}; background: {{m.bg}}; color: {{m.ink}}; font-size: 14px; line-height: 1.55"><span class="skwho" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{m.who}}:</span><span>{{m.a}}</span><sc-if value="{{m.hasLinks}}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{m.links}}" as="lk" hint-placeholder-count="2"><a href="{{lk.h}}" style="padding: 6px 12px; border-radius: 999px; background: #EAF1EC; color: #2F5D50; font-size: 13px; font-weight: 600; text-decoration: none">{{lk.t}} →</a></sc-for></span></sc-if></div></sc-for>
+        <sc-for list="{{skMsgs}}" as="m" hint-placeholder-count="2"><div style="align-self: {{m.align}}; max-width: 86%; display: flex; flex-direction: column; gap: 8px; padding: 11px 14px; border-radius: 16px; border: 1px solid {{m.bd}}; background: {{m.bg}}; color: {{m.ink}}; font-size: 14px; line-height: 1.55"><span class="skwho" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">{{m.who}}:</span><span>{{m.a}}</span><sc-if value="{{m.hasLinks}}" hint-placeholder-val="{{ false }}"><span style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{m.links}}" as="lk" hint-placeholder-count="2"><a href="{{lk.h}}" style="padding: 6px 12px; border-radius: 999px; background: #EEF2FB; color: #F291A3; font-size: 13px; font-weight: 600; text-decoration: none">{{lk.t}} →</a></sc-for></span></sc-if></div></sc-for>
       </div>
       <div style="display: flex; gap: 6px; overflow-x: auto; padding: 0 16px 10px">
-        <sc-for list="{{skQuick}}" as="qk" hint-placeholder-count="4"><button type="button" onClick="{{qk.go}}" style="flex: none; padding: 7px 12px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer">{{qk.q}}</button></sc-for>
+        <sc-for list="{{skQuick}}" as="qk" hint-placeholder-count="4"><button type="button" onClick="{{qk.go}}" style="flex: none; padding: 7px 12px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 13px; font-weight: 500; white-space: nowrap; cursor: pointer">{{qk.q}}</button></sc-for>
       </div>
-      <div style="display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid #E2D9CA; background: #FBF8F3">
+      <div style="display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid #DCE4F6; background: #F6F8FE">
         <label for="sk-in" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Ask Sakina a question</label>
-        <input id="sk-in" type="text" autocomplete="off" value="{{skDraft}}" onInput="{{skType}}" onKeyDown="{{skKey}}" placeholder="Type a question…" style="flex: 1; min-width: 0; padding: 11px 14px; border-radius: 999px; border: 1px solid #D3C9B8; background: #FFFFFF; color: #1F2522; font-size: 15px">
-        <button type="button" onClick="{{skSend}}" style="padding: 0 16px; border-radius: 999px; border: 0; background: #1E2522; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">Send</button>
+        <input id="sk-in" type="text" autocomplete="off" value="{{skDraft}}" onInput="{{skType}}" onKeyDown="{{skKey}}" placeholder="Type a question…" style="flex: 1; min-width: 0; padding: 11px 14px; border-radius: 999px; border: 1px solid #C9D5F0; background: #FFFFFF; color: #191919; font-size: 15px">
+        <button type="button" onClick="{{skSend}}" style="padding: 0 16px; border-radius: 999px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 14px; font-weight: 600; cursor: pointer">Send</button>
       </div>
-      <p style="margin: 0; padding: 8px 14px 12px; background: #FBF8F3; font-size: 11px; line-height: 1.45; color: #5F6662">Sakina gives general answers about Shura. It isn’t a therapist and can’t give medical advice. In an emergency, call your local emergency number.</p>
+      <p style="margin: 0; padding: 8px 14px 12px; background: #F6F8FE; font-size: 11px; line-height: 1.45; color: #555A66">Sakina gives general answers about Shura. It isn’t a therapist and can’t give medical advice. In an emergency, call your local emergency number.</p>
     </section>
   </sc-if>
-  <button type="button" onClick="{{skToggle}}" aria-expanded="{{skExp}}" aria-label="Ask Sakina, Shura’s helper" style="display: flex; align-items: center; gap: 10px; padding: 12px 18px 12px 12px; border-radius: 999px; border: 0; background: #1E2522; color: #F4EFE8; font-size: 15px; font-weight: 600; box-shadow: 0 10px 28px rgba(20,30,25,.3); cursor: pointer">
-    <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #2F5D50; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#EDB766" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></span>
+  <button type="button" onClick="{{skToggle}}" aria-expanded="{{skExp}}" aria-label="Ask Sakina, Shura’s helper" style="display: flex; align-items: center; gap: 10px; padding: 12px 18px 12px 12px; border-radius: 999px; border: 0; background: #1747A6; color: #FFFFFF; font-size: 15px; font-weight: 600; box-shadow: 0 10px 28px rgba(20,30,25,.3); cursor: pointer">
+    <span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 50%; background: #F291A3; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"></path></svg></span>
     Ask Sakina
   </button>
 </div>
@@ -403,19 +486,19 @@ const SHURA_CROP = (() => {
         const back = document.activeElement;
         const wrap = mk('div', 'position:fixed;inset:0;z-index:2147483000;background:rgba(20,26,24,.62);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Inter,system-ui,sans-serif');
         wrap.setAttribute('data-shura-ui', '1');
-        const card = mk('div', 'width:' + (V + 48) + 'px;max-width:100%;background:#FFFFFF;color:#1F2522;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3)');
+        const card = mk('div', 'width:' + (V + 48) + 'px;max-width:100%;background:#FFFFFF;color:#191919;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3)');
         card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-labelledby', 'shura-crop-t');
         const h = mk('h2', 'margin:0;font-family:Lora,serif;font-size:22px;font-weight:600', opts.title || 'Crop the photo'); h.id = 'shura-crop-t';
-        const p = mk('p', 'margin:0;font-size:13px;line-height:1.5;color:#5F6662', 'Drag the photo to centre the face in the circle. Zoom with the slider. Arrow keys move it; + and − zoom.');
-        const cv = mk('canvas', 'width:' + V + 'px;height:' + V + 'px;border-radius:16px;background:#EFE8DC;cursor:grab;touch-action:none;align-self:center');
+        const p = mk('p', 'margin:0;font-size:13px;line-height:1.5;color:#555A66', 'Drag the photo to centre the face in the circle. Zoom with the slider. Arrow keys move it; + and − zoom.');
+        const cv = mk('canvas', 'width:' + V + 'px;height:' + V + 'px;border-radius:16px;background:#EEF2FB;cursor:grab;touch-action:none;align-self:center');
         const dpr = window.devicePixelRatio || 1; cv.width = V * dpr; cv.height = V * dpr; cv.tabIndex = 0; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Crop area. Use arrow keys to move and plus or minus to zoom.');
         const zl = mk('label', 'display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600', 'Zoom');
-        const zr = mk('input', 'flex:1;accent-color:#2F5D50'); zr.type = 'range'; zr.min = '1'; zr.max = '4'; zr.step = '0.01'; zr.value = '1'; zl.appendChild(zr);
+        const zr = mk('input', 'flex:1;accent-color:#1747A6'); zr.type = 'range'; zr.min = '1'; zr.max = '4'; zr.step = '0.01'; zr.value = '1'; zl.appendChild(zr);
         const row = mk('div', 'display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center');
-        const bR = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #D3C9B8;background:#FFFFFF;font-size:13px;font-weight:600', 'Rotate ↻'); bR.type = 'button';
+        const bR = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #C9D5F0;background:#FFFFFF;font-size:13px;font-weight:600', 'Rotate ↻'); bR.type = 'button';
         const right = mk('span', 'display:flex;gap:8px');
-        const bC = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #D3C9B8;background:#FFFFFF;font-size:13px;font-weight:600', 'Cancel'); bC.type = 'button';
-        const bS = mk('button', 'cursor:pointer;padding:9px 16px;border-radius:999px;border:0;background:#1E2522;color:#FFFFFF;font-size:13px;font-weight:600', 'Save photo'); bS.type = 'button';
+        const bC = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #C9D5F0;background:#FFFFFF;font-size:13px;font-weight:600', 'Cancel'); bC.type = 'button';
+        const bS = mk('button', 'cursor:pointer;padding:9px 16px;border-radius:999px;border:0;background:#1747A6;color:#FFFFFF;font-size:13px;font-weight:600', 'Save photo'); bS.type = 'button';
         right.append(bC, bS); row.append(bR, right); card.append(h, p, cv, zl, row); wrap.appendChild(card); document.body.appendChild(wrap);
         const ctx = cv.getContext('2d');
         const dims = () => { const w = pic.width, hh = pic.height; const base = Math.max(V / w, V / hh); return { w, h: hh, s: base * zoom }; };
@@ -523,26 +606,26 @@ const SHURA_EDIT = (() => {
   // ---- editing UI ----
   const B = 'cursor:pointer;padding:8px 14px;border-radius:999px;font:600 13px Inter,system-ui,sans-serif;';
   const mk = (tag, s, txt) => { const e = document.createElement(tag); if (s) e.setAttribute('style', s); if (txt !== undefined) e.textContent = txt; return e; };
-  const btn = (txt, primary, danger) => { const b = mk('button', B + (primary ? 'border:0;background:#1E2522;color:#FFFFFF' : danger ? 'border:1px solid #E8B4A6;background:#FFFFFF;color:#9B3B2A' : 'border:1px solid #D3C9B8;background:#FFFFFF;color:#1F2522'), txt); b.type = 'button'; return b; };
+  const btn = (txt, primary, danger) => { const b = mk('button', B + (primary ? 'border:0;background:#1747A6;color:#FFFFFF' : danger ? 'border:1px solid #E8B4A6;background:#FFFFFF;color:#9B3B2A' : 'border:1px solid #C9D5F0;background:#FFFFFF;color:#191919'), txt); b.type = 'button'; return b; };
   let barMsg = null;
   const alertBar = (m) => { if (barMsg) { barMsg.textContent = m; barMsg.style.color = '#F7C9B8'; } };
   function updateBar() { if (!ui) return; const n = index().length; ui.querySelector('[data-n]').textContent = n === 1 ? '1 change on this page' : n + ' changes on this page'; }
   function bar() {
-    ui = mk('div', 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147482000;width:min(860px,calc(100% - 24px));background:#1E2522;color:#F3EEE4;border-radius:20px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 12px 40px rgba(0,0,0,.35);font:500 13px/1.45 Inter,system-ui,sans-serif');
+    ui = mk('div', 'position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:2147482000;width:min(860px,calc(100% - 24px));background:#1747A6;color:#FFFFFF;border-radius:20px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 12px 40px rgba(0,0,0,.35);font:500 13px/1.45 Inter,system-ui,sans-serif');
     ui.setAttribute('data-shura-ui', '1'); ui.setAttribute('role', 'region'); ui.setAttribute('aria-label', 'Website editor');
     const left = mk('span', 'display:flex;flex-direction:column;gap:2px;min-width:0');
-    const t = mk('strong', 'color:#EDB766;font-size:14px', 'Editing ' + (NAMES[page()] || page()) + ' as ' + who());
+    const t = mk('strong', 'color:#F291A3;font-size:14px', 'Editing ' + (NAMES[page()] || page()) + ' as ' + who());
     barMsg = mk('span', '', 'Click any words or picture to change or remove them. Links and buttons don’t open while you edit.');
     barMsg.setAttribute('role', 'status');
     left.append(t, barMsg);
     const right = mk('span', 'display:flex;gap:8px;flex-wrap:wrap;align-items:center');
     const n = mk('span', 'font-size:12px;opacity:.8'); n.setAttribute('data-n', '1');
     const undo = btn('Undo last'); undo.addEventListener('click', () => { const L = index(); if (!L.length) return alertBar('Nothing to undo on this page.'); const last = L.slice().sort((a, b) => b.when < a.when ? -1 : 1)[0]; remove(x => x.id === last.id, 'Undid a website change on ' + (NAMES[last.page] || last.page)); alertBar('Last change undone.'); });
-    const adm = mk('a', B + 'border:1px solid rgba(255,255,255,.25);color:#F3EEE4;text-decoration:none', 'All changes'); adm.href = 'admin.html#site';
-    const done = btn('Finish editing', true); done.style.background = '#EDB766'; done.style.color = '#1E2522';
+    const adm = mk('a', B + 'border:1px solid rgba(255,255,255,.25);color:#FFFFFF;text-decoration:none', 'All changes'); adm.href = 'admin.html#site';
+    const done = btn('Finish editing', true); done.style.background = '#F291A3'; done.style.color = '#1747A6';
     done.addEventListener('click', () => stop());
     right.append(n, undo, adm, done); ui.append(left, right); document.body.appendChild(ui);
-    hl = mk('div', 'position:fixed;z-index:2147481000;pointer-events:none;border:2px solid #C98B2F;border-radius:6px;background:rgba(237,183,102,.12);display:none'); hl.setAttribute('data-shura-ui', '1'); document.body.appendChild(hl);
+    hl = mk('div', 'position:fixed;z-index:2147481000;pointer-events:none;border:2px solid #F291A3;border-radius:6px;background:rgba(242,145,163,.12);display:none'); hl.setAttribute('data-shura-ui', '1'); document.body.appendChild(hl);
     updateBar();
   }
   const target = (n) => { if (!n || isUI(n)) return null; if (n.nodeType === 1 && n.tagName === 'IMG') return n; let el = n.nodeType === 1 ? n : n.parentElement; while (el && el !== document.body) { if (el.tagName === 'IMG') return el; if (isLeaf(el)) return el; el = el.parentElement; } return null; };
@@ -560,7 +643,7 @@ const SHURA_EDIT = (() => {
     const inChrome = !!el.closest('header, footer, nav');
     const o = isImg ? imgOrig(el) : origOf(el); const occ = occOf(el, isImg);
     const mine = all().filter(x => (x.page === pk || x.page === '*') && x.orig === o && (x.occ === -1 || x.occ === occ));
-    pop = mk('div', 'position:fixed;z-index:2147482500;width:min(440px,calc(100% - 24px));background:#FFFFFF;color:#1F2522;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 16px 50px rgba(0,0,0,.3);font:400 14px/1.5 Inter,system-ui,sans-serif');
+    pop = mk('div', 'position:fixed;z-index:2147482500;width:min(440px,calc(100% - 24px));background:#FFFFFF;color:#191919;border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 16px 50px rgba(0,0,0,.3);font:400 14px/1.5 Inter,system-ui,sans-serif');
     pop.setAttribute('data-shura-ui', '1'); pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', isImg ? 'Change picture' : 'Change text');
     const r = el.getBoundingClientRect(); const top = r.bottom + 10 + 330 < window.innerHeight ? r.bottom + 10 : Math.max(12, r.top - 340); pop.style.top = Math.max(12, top) + 'px'; pop.style.left = Math.max(12, Math.min(window.innerWidth - 452, r.left)) + 'px';
     const h = mk('strong', 'font-size:15px', isImg ? 'Picture' : 'Text'); pop.appendChild(h);
@@ -569,14 +652,14 @@ const SHURA_EDIT = (() => {
     const where = () => cb.checked ? 'every page' : (NAMES[pk] || pk);
     const msg = mk('span', 'font-size:12px;color:#9B3B2A'); msg.setAttribute('role', 'alert');
     const row = mk('div', 'display:flex;gap:8px;flex-wrap:wrap');
-    const row2 = mk('div', 'display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid #EFE8DC');
+    const row2 = mk('div', 'display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid #EEF2FB');
     const cancel = btn('Close'); cancel.addEventListener('click', closePop);
     if (!isImg) {
-      const lab = mk('label', 'font-size:12px;font-weight:600;color:#5F6662', 'Words'); const ta = mk('textarea', 'width:100%;min-height:90px;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid #D3C9B8;background:#FAF7F2;font:400 14px/1.5 Inter,system-ui,sans-serif;resize:vertical'); ta.maxLength = 2000; ta.value = norm(el.textContent); ta.id = 'shura-ed-ta'; lab.htmlFor = 'shura-ed-ta';
+      const lab = mk('label', 'font-size:12px;font-weight:600;color:#555A66', 'Words'); const ta = mk('textarea', 'width:100%;min-height:90px;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1px solid #C9D5F0;background:#F6F8FE;font:400 14px/1.5 Inter,system-ui,sans-serif;resize:vertical'); ta.maxLength = 2000; ta.value = norm(el.textContent); ta.id = 'shura-ed-ta'; lab.htmlFor = 'shura-ed-ta';
       const sv = btn('Save', true); sv.addEventListener('click', () => { const v = norm(ta.value); if (!v) return (msg.textContent = 'Type the new words, or use “Remove this text”.'); if (v === o) { remove(x => x.kind === 'text' && x.orig === o && mine.includes(x), 'Restored original text on ' + where()); return closePop(); } add(Object.assign({ kind: 'text', orig: o, val: v }, scopeOf()), 'Changed text on ' + where() + ': “' + short(o) + '” → “' + short(v) + '”'); closePop(); });
       row.append(sv, cancel);
       const rm = btn('Remove this text', false, true); rm.addEventListener('click', () => { add(Object.assign({ kind: 'hide', scope: 'self', orig: o }, scopeOf()), 'Removed text on ' + where() + ': “' + short(o) + '”'); closePop(); });
-      const hov = (b, getEl) => { b.addEventListener('mouseenter', () => { const t = getEl(); if (!t) return; const r2 = t.getBoundingClientRect(); Object.assign(hl.style, { display: 'block', left: r2.left + 'px', top: r2.top + 'px', width: r2.width + 'px', height: r2.height + 'px', borderColor: '#9B3B2A', background: 'rgba(155,59,42,.08)' }); }); b.addEventListener('mouseleave', () => { hl.style.display = 'none'; hl.style.borderColor = '#C98B2F'; hl.style.background = 'rgba(237,183,102,.12)'; }); };
+      const hov = (b, getEl) => { b.addEventListener('mouseenter', () => { const t = getEl(); if (!t) return; const r2 = t.getBoundingClientRect(); Object.assign(hl.style, { display: 'block', left: r2.left + 'px', top: r2.top + 'px', width: r2.width + 'px', height: r2.height + 'px', borderColor: '#9B3B2A', background: 'rgba(155,59,42,.08)' }); }); b.addEventListener('mouseleave', () => { hl.style.display = 'none'; hl.style.borderColor = '#F291A3'; hl.style.background = 'rgba(242,145,163,.12)'; }); };
       const card = cardOf(el);
       const rc = btn('Remove this card', false, true); hov(rc, () => card);
       rc.addEventListener('click', () => { add(Object.assign({ kind: 'hide', scope: 'card', orig: o }, scopeOf()), 'Removed a card on ' + where() + ' (with “' + short(o) + '”)'); hl.style.display = 'none'; closePop(); });
@@ -585,17 +668,17 @@ const SHURA_EDIT = (() => {
       row2.append(rm); if (card) row2.append(rc); row2.append(rb);
       pop.append(lab, ta, every, row, row2);
     } else {
-      const pv = mk('img', 'width:100%;max-height:160px;object-fit:contain;border-radius:12px;background:#EFE8DC'); pv.src = el.getAttribute('src'); pv.alt = '';
-      const al = mk('label', 'font-size:12px;font-weight:600;color:#5F6662', 'Describe the picture for people using screen readers'); const ai = mk('input', 'padding:9px 12px;border-radius:12px;border:1px solid #D3C9B8;background:#FAF7F2;font-size:14px'); ai.id = 'shura-ed-alt'; al.htmlFor = 'shura-ed-alt'; ai.value = el.getAttribute('alt') || ''; ai.maxLength = 200;
-      const up = mk('label', B + 'border:0;background:#1E2522;color:#FFFFFF;position:relative', 'Choose a new picture'); const fi = mk('input', 'position:absolute;width:1px;height:1px;opacity:0'); fi.type = 'file'; fi.accept = 'image/jpeg,image/png,image/webp'; up.appendChild(fi);
-      fi.addEventListener('change', () => { const f = fi.files && fi.files[0]; if (!f) return; if (!/^image\//.test(f.type)) return (msg.textContent = 'Please choose a JPG, PNG or WebP picture.'); msg.style.color = '#5F6662'; msg.textContent = 'Saving…'; SHURA_MEDIA.accept(f).then(m => { const id = 'site-' + Date.now().toString(36); return SHURA_MEDIA.put(id, m.blob).then(() => SHURA_MEDIA.url(id)).then(() => { add(Object.assign({ kind: 'img', orig: o, media: id, alt: norm(ai.value) || el.getAttribute('alt') || '' }, scopeOf()), 'Replaced a picture on ' + where()); closePop(); }); }).catch(err => { msg.style.color = '#9B3B2A'; msg.textContent = err.message || 'That picture could not be saved.'; }); });
+      const pv = mk('img', 'width:100%;max-height:160px;object-fit:contain;border-radius:12px;background:#EEF2FB'); pv.src = el.getAttribute('src'); pv.alt = '';
+      const al = mk('label', 'font-size:12px;font-weight:600;color:#555A66', 'Describe the picture for people using screen readers'); const ai = mk('input', 'padding:9px 12px;border-radius:12px;border:1px solid #C9D5F0;background:#F6F8FE;font-size:14px'); ai.id = 'shura-ed-alt'; al.htmlFor = 'shura-ed-alt'; ai.value = el.getAttribute('alt') || ''; ai.maxLength = 200;
+      const up = mk('label', B + 'border:0;background:#1747A6;color:#FFFFFF;position:relative', 'Choose a new picture'); const fi = mk('input', 'position:absolute;width:1px;height:1px;opacity:0'); fi.type = 'file'; fi.accept = 'image/jpeg,image/png,image/webp'; up.appendChild(fi);
+      fi.addEventListener('change', () => { const f = fi.files && fi.files[0]; if (!f) return; if (!/^image\//.test(f.type)) return (msg.textContent = 'Please choose a JPG, PNG or WebP picture.'); msg.style.color = '#555A66'; msg.textContent = 'Saving…'; SHURA_MEDIA.accept(f).then(m => { const id = 'site-' + Date.now().toString(36); return SHURA_MEDIA.put(id, m.blob).then(() => SHURA_MEDIA.url(id)).then(() => { add(Object.assign({ kind: 'img', orig: o, media: id, alt: norm(ai.value) || el.getAttribute('alt') || '' }, scopeOf()), 'Replaced a picture on ' + where()); closePop(); }); }).catch(err => { msg.style.color = '#9B3B2A'; msg.textContent = err.message || 'That picture could not be saved.'; }); });
       const sa = btn('Save description'); sa.addEventListener('click', () => { const ex = mine.find(x => x.kind === 'img'); if (!ex) { msg.textContent = 'Choose a new picture first; the description is saved with it.'; return; } add(Object.assign({}, ex, { alt: norm(ai.value) }), 'Changed a picture description on ' + where()); closePop(); });
       row.append(up, sa, cancel);
       const rm = btn('Remove this picture', false, true); rm.addEventListener('click', () => { add(Object.assign({ kind: 'hideimg', scope: 'self', orig: o }, scopeOf()), 'Removed a picture on ' + where()); closePop(); });
       row2.append(rm);
       pop.append(pv, al, ai, every, row, row2);
     }
-    if (mine.length) { const rs = btn('Restore original'); rs.addEventListener('click', () => { remove(x => mine.includes(x), 'Restored the original on ' + (NAMES[pk] || pk)); closePop(); }); row2.append(rs); const note = mk('span', 'font-size:12px;color:#5F6662', 'Changed by ' + (mine[0].by || 'staff') + '.'); pop.append(note); }
+    if (mine.length) { const rs = btn('Restore original'); rs.addEventListener('click', () => { remove(x => mine.includes(x), 'Restored the original on ' + (NAMES[pk] || pk)); closePop(); }); row2.append(rs); const note = mk('span', 'font-size:12px;color:#555A66', 'Changed by ' + (mine[0].by || 'staff') + '.'); pop.append(note); }
     pop.append(msg); document.body.appendChild(pop);
     const first = pop.querySelector('textarea, input[type=text], input:not([type])') || pop.querySelector('button'); if (first) first.focus();
   }
@@ -756,7 +839,7 @@ function sakinaVals(c) {
   const QUICK = ['How much does it cost?', 'How do I book?', 'Is it private?', 'Cancel or reschedule', 'Choose a sister or brother', 'I need help now'];
   const msgs = [{ me: false, a: 'As-salāmu ʿalaykum, I’m Sakina. Ask me anything about Shura, or tap a question below.' }].concat(sk.msgs).map(m => ({
     a: m.a, who: m.me ? 'You' : 'Sakina',
-    align: m.me ? 'flex-end' : 'flex-start', bg: m.me ? '#2F5D50' : (m.crisis ? '#FBE3DC' : '#FFFFFF'), ink: m.me ? '#FFFFFF' : '#1F2522', bd: m.me ? '#2F5D50' : (m.crisis ? '#E98A74' : '#E2D9CA'),
+    align: m.me ? 'flex-end' : 'flex-start', bg: m.me ? '#1747A6' : (m.crisis ? '#FBE3DC' : '#FFFFFF'), ink: m.me ? '#FFFFFF' : '#191919', bd: m.me ? '#1747A6' : (m.crisis ? '#E98A74' : '#DCE4F6'),
     links: (m.l || []).map(([t, h]) => ({ t, h })), hasLinks: !!(m.l && m.l.length)
   }));
   return {
@@ -785,7 +868,7 @@ class Component extends DCLogic {
                    : ['signin', 'code', 'about', 'concerns', 'approach', 'match', 'schedule', 'safety', 'done'];
     const step = Math.min(S.step, flow.length - 1), cur = flow[step];
     const is = {}; ['signin', 'code', 'about', 'parent', 'concerns', 'approach', 'match', 'schedule', 'safety', 'done'].forEach(k => { is[k] = cur === k; });
-    const dots = flow.slice(0, -1).map((k, i) => ({ label: 'Step ' + (i + 1) + (i < step ? ' done' : ''), bg: i <= step ? '#2F5D50' : '#D9D0C1' }));
+    const dots = flow.slice(0, -1).map((k, i) => ({ label: 'Step ' + (i + 1) + (i < step ? ' done' : ''), bg: i <= step ? '#1747A6' : '#D9D0C1' }));
     const top = () => { try { window.scrollTo(0, 0); } catch (e) {} };
     const prefsOf = () => ({ concerns: S.topics.concat(shuraMapConcerns(S.other).concerns).filter((x, i, a) => a.indexOf(x) === i), topics: S.topics, other: S.other, before: S.before, hope: S.hope, approach: S.approach, pref: S.pref, langs: S.langs, modes: S.modes, days: S.days, times: S.times, ecName: S.ecName, reminders: S.reminders });
     const save = () => { const prev = SHURA.get('shura.lastEmail', ''); if (prev && prev !== S.email) ['shura.bookings', 'shura.msgs', 'shura.moods'].forEach(k => SHURA.set(k, null)); SHURA.set('shura.lastEmail', S.email); const old = SHURA.user() || {}; SHURA.saveUser(Object.assign({}, old, { name: (S.name || '').trim() || old.name || S.email.split('@')[0], email: S.email, provider: S.provider, teen: S.teen, prefs: prefsOf(), joined: old.joined || new Date().toISOString() })); };
@@ -793,7 +876,7 @@ class Component extends DCLogic {
     const next = () => go(step + 1), back = () => go(Math.max(S.editing ? flow.indexOf('concerns') : 0, step - 1));
     const prefFirst = flow.indexOf('concerns');
     const stepLabel = 'Your preferences · ' + (step - prefFirst + 1) + ' of 5';
-    const look = on => ({ on: on ? 'true' : 'false', bg: on ? '#1E2522' : '#FFFFFF', ink: on ? '#FFFFFF' : '#1F2522', border: on ? '#1E2522' : '#D3C9B8' });
+    const look = on => ({ on: on ? 'true' : 'false', bg: on ? '#1747A6' : '#FFFFFF', ink: on ? '#FFFFFF' : '#191919', border: on ? '#1747A6' : '#C9D5F0' });
     const multi = (key, list) => list.map(t => { const on = S[key].includes(t); return Object.assign({ t, mark: on ? '✓ ' : '', pick: () => this.setState({ [key]: on ? S[key].filter(x => x !== t) : S[key].concat(t) }) }, look(on)); });
     const single = (key, list) => list.map(t => { const on = S[key] === t; return Object.assign({ t, mark: '', pick: () => this.setState({ [key]: t }) }, look(on)); });
     const APPROACH = [
@@ -801,7 +884,7 @@ class Component extends DCLogic {
       ['Faith-aware therapy', 'Your therapist understands Islam and is sensitive to your values without actively integrating faith.'],
       ['No preference', 'Focus on evidence-based therapy approaches without a specific integration preference.']
     ];
-    const approaches = APPROACH.map(([t, d]) => { const on = S.approach === t; return { t, d, on: on ? 'true' : 'false', border: on ? '#2F5D50' : '#D3C9B8', bg: on ? '#EAF1EC' : '#FFFFFF', dot: on ? '#2F5D50' : 'transparent', pick: () => this.setState({ approach: t }) }; });
+    const approaches = APPROACH.map(([t, d]) => { const on = S.approach === t; return { t, d, on: on ? 'true' : 'false', border: on ? '#1747A6' : '#C9D5F0', bg: on ? '#EEF2FB' : '#FFFFFF', dot: on ? '#1747A6' : 'transparent', pick: () => this.setState({ approach: t }) }; });
     let zone = 'your time zone';
     try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone.replace(/_/g, ' '); } catch (e) {}
     const list = (a, none) => a.length ? a.join(', ') : none;
@@ -854,7 +937,7 @@ class Component extends DCLogic {
       other: S.other, hope: S.hope, ecName: S.ecName, otherCrisis: shuraMapConcerns(S.other + ' ' + S.hope).crisis,
       setOther: e => this.setState({ other: val(e) }), setHope: e => this.setState({ hope: val(e) }), setEcName: e => this.setState({ ecName: val(e) }),
       setAdult: () => this.setState({ teen: false }), setTeen: () => this.setState({ teen: true }),
-      adultOn: T ? 'false' : 'true', teenOn: T ? 'true' : 'false', adultRing: T ? '#D3C9B8' : '#2F5D50', teenRing: T ? '#2F5D50' : '#D3C9B8',
+      adultOn: T ? 'false' : 'true', teenOn: T ? 'true' : 'false', adultRing: T ? '#C9D5F0' : '#1747A6', teenRing: T ? '#1747A6' : '#C9D5F0',
       afterAbout: () => { if (!(S.name || '').trim()) return this.setState({ aboutErr: 'Please tell us what to call you.' }); if (!S.c1 || !S.c2) return this.setState({ aboutErr: 'Please tick both required consents to continue.' }); next(); },
       doneTitle: S.editing ? 'Your preferences are updated' : (T ? 'Request sent to your parent' : 'You’re all set'),
       doneText: S.editing ? 'Here is what you told us. Your matches now use these preferences.' : T ? 'As soon as your parent confirms, we’ll show you therapists who match what you shared. Here is what you told us.' : 'Here is what you told us. We’ll use it to suggest therapists who fit, and your first session with any of them is free.',
