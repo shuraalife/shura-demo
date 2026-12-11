@@ -157,23 +157,6 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 .crumbs{background:#FFFFFF;font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:14px}
 .crumbs a{color:#143C9E}
 #dc-root [style*="font-family: Lora"]{font-weight:700!important}
-/* ---- Therapist cards (Stitch) ---- */
-.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px}
-.tcard{display:flex;flex-direction:column;gap:16px;padding:16px;border-radius:20px;background:#FFFFFF;border:1.5px dashed #8E95E8;transition:transform .28s cubic-bezier(.2,0,0,1),box-shadow .28s cubic-bezier(.2,0,0,1)}
-.tcard:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,38,119,.12)}
-.tphoto{border-radius:16px;overflow:hidden;background:#F1F4F9;aspect-ratio:3/4}
-.tphoto img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 20%}
-.tplate{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 14px;border-radius:16px;background:#143C9E;color:#FFFFFF;text-align:center}
-.tplate h2,.tplate h3{margin:0;font-family:'Wix Madefor Display',system-ui,sans-serif!important;font-size:20px!important;line-height:26px;font-weight:600!important;color:#FFFFFF!important}
-.tplate span{font-family:'Instrument Sans',system-ui,sans-serif;font-size:14px;line-height:21px;color:#DCE1FF}
-.tline{margin:0;padding:0 4px;font-family:'Instrument Sans',system-ui,sans-serif;font-size:16px;line-height:25px;color:#444652}
-.tmeta{padding:0 4px;font-family:'Instrument Sans',system-ui,sans-serif;font-size:14px;color:#444652}.tmeta strong{color:#181C20;font-weight:600}
-.tbtn{margin-top:auto;justify-content:center;width:100%;background:#002677!important;color:#FFFFFF!important;border-radius:9999px!important;padding:12px 20px!important;font-family:'Instrument Sans',system-ui,sans-serif!important;font-size:15px!important;font-weight:600!important;text-align:center}
-.tbtn:hover{background:#143C9E!important}
-.tcard.tjoin{justify-content:center;align-items:flex-start;gap:12px;padding:32px;background:#FFECEF;border-color:#E3A7B6}
-.tcard.tjoin strong{font-family:'Wix Madefor Display',system-ui,sans-serif;font-size:24px;line-height:30px;font-weight:700;color:#181C20}
-.tcard.tjoin span{color:#444652}.tcard.tjoin .more{margin-top:8px;color:#8F485C;font-weight:600}
-.tcard.tjoin .ic{background:#FFFFFF;color:#8F485C}
 </style>
 </head>
 <body>
@@ -412,45 +395,35 @@ const SHURA_MEDIA = (() => {
 const SHURA_CROP = (() => {
   const css = (el, s) => { el.setAttribute('style', s); return el; };
   const mk = (tag, s, txt) => { const e = document.createElement(tag); if (s) css(e, s); if (txt) e.textContent = txt; return e; };
-  const rr = (c, x, y, w, h, r) => { c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); };
   return {
-    // Portrait 3:4 crop, the shape of the therapist cards on the website. Returns a 600 x 800 JPEG data URL, or null if cancelled.
     open: (src, opts) => new Promise((resolve) => {
-      opts = opts || {}; const R = opts.ratio || (4 / 3); const OW = opts.width || 600; const OH = Math.round(OW * R);
-      const VW = Math.max(180, Math.min(270, window.innerWidth - 90)); const VH = Math.round(VW * R);
+      opts = opts || {}; const OUT = opts.size || 480; const V = Math.min(320, window.innerWidth - 80);
       const im = new Image();
       im.onerror = () => resolve(null);
       im.onload = () => {
         let rot = 0, zoom = 1, ox = 0, oy = 0, pic = im;
         const back = document.activeElement;
-        const wrap = mk('div', 'position:fixed;inset:0;z-index:2147483000;background:rgba(0,22,78,.6);display:flex;align-items:center;justify-content:center;padding:16px;font-family:\'Instrument Sans\',system-ui,sans-serif;overflow:auto');
+        const wrap = mk('div', 'position:fixed;inset:0;z-index:2147483000;background:rgba(20,26,24,.62);display:flex;align-items:center;justify-content:center;padding:16px;font-family:Inter,system-ui,sans-serif');
         wrap.setAttribute('data-shura-ui', '1');
-        const card = mk('div', 'width:' + (VW + 310) + 'px;max-width:100%;background:#FFFFFF;color:#181C20;border-radius:28px;padding:24px;display:flex;flex-wrap:wrap;gap:20px;box-shadow:0 20px 60px rgba(0,22,78,.35)');
+        const card = mk('div', 'width:' + (V + 48) + 'px;max-width:100%;background:#FFFFFF;color:#181C20;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px rgba(0,0,0,.3)');
         card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-labelledby', 'shura-crop-t');
-        const left = mk('div', 'display:flex;flex-direction:column;gap:10px;align-items:center');
-        const cv = mk('canvas', 'width:' + VW + 'px;height:' + VH + 'px;border-radius:16px;background:#F1F4F9;cursor:grab;touch-action:none');
-        const dpr = window.devicePixelRatio || 1; cv.width = Math.round(VW * dpr); cv.height = Math.round(VH * dpr); cv.tabIndex = 0; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Crop area, portrait 3 by 4. Use arrow keys to move and plus or minus to zoom.');
-        const size = mk('span', 'font-size:12px;color:#444652', 'Portrait 3:4 · saved at ' + OW + ' × ' + OH);
-        left.append(cv, size);
-        const right = mk('div', 'flex:1 1 170px;min-width:170px;display:flex;flex-direction:column;gap:12px');
-        const h = mk('h2', 'margin:0;font-family:\'Wix Madefor Display\',system-ui,sans-serif;font-size:22px;line-height:1.25;font-weight:700', opts.title || 'Crop the photo'); h.id = 'shura-crop-t';
-        const p = mk('p', 'margin:0;font-size:14px;line-height:1.55;color:#444652', 'This is the shape of the therapist cards on the website. Drag to place the face in the upper third, and zoom so the head and shoulders fill the frame.');
-        const zl = mk('label', 'display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600', 'Zoom');
-        const zr = mk('input', 'width:100%;accent-color:#143C9E'); zr.type = 'range'; zr.min = '1'; zr.max = '4'; zr.step = '0.01'; zr.value = '1'; zl.appendChild(zr);
-        const bR = mk('button', 'cursor:pointer;align-self:flex-start;padding:9px 16px;border-radius:9999px;border:1px solid #C4C5D4;background:#FFFFFF;color:#002677;font-size:14px;font-weight:600', 'Rotate ↻'); bR.type = 'button';
-        const prevLab = mk('span', 'font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#8F485C', 'Card preview');
-        const prev = mk('canvas', 'width:72px;height:' + Math.round(72 * R) + 'px;border-radius:10px;border:1.5px dashed #8E95E8;padding:3px;background:#FFFFFF'); prev.width = 144; prev.height = Math.round(144 * R);
-        const row = mk('div', 'display:flex;gap:8px;flex-wrap:wrap;margin-top:auto');
-        const bC = mk('button', 'cursor:pointer;padding:10px 18px;border-radius:9999px;border:1px solid #C4C5D4;background:#FFFFFF;color:#002677;font-size:15px;font-weight:600', 'Cancel'); bC.type = 'button';
-        const bS = mk('button', 'cursor:pointer;padding:10px 18px;border-radius:9999px;border:0;background:#002677;color:#FFFFFF;font-size:15px;font-weight:600', 'Save photo'); bS.type = 'button';
-        row.append(bC, bS); right.append(h, p, zl, bR, prevLab, prev, row);
-        card.append(left, right); wrap.appendChild(card); document.body.appendChild(wrap);
-        const ctx = cv.getContext('2d'), pctx = prev.getContext('2d');
-        const dims = () => { const w = pic.width, hh = pic.height; const base = Math.max(VW / w, VH / hh); return { w, h: hh, s: base * zoom }; };
-        const clamp = () => { const d = dims(); const mx = Math.max(0, (d.w * d.s - VW) / 2), my = Math.max(0, (d.h * d.s - VH) / 2); ox = Math.max(-mx, Math.min(mx, ox)); oy = Math.max(-my, Math.min(my, oy)); };
-        const paint = (c, cw, ch, guide) => { const d = dims(); const k = cw / VW; c.clearRect(0, 0, cw, ch); c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, cw, ch); c.drawImage(pic, (VW / 2 - d.w * d.s / 2 + ox) * k, (VH / 2 - d.h * d.s / 2 + oy) * k, d.w * d.s * k, d.h * d.s * k);
-          if (guide) { c.save(); c.strokeStyle = 'rgba(255,255,255,.75)'; c.lineWidth = 1 * dpr; c.setLineDash([4 * dpr, 4 * dpr]); for (let i = 1; i < 3; i++) { c.beginPath(); c.moveTo(cw * i / 3, 0); c.lineTo(cw * i / 3, ch); c.stroke(); c.beginPath(); c.moveTo(0, ch * i / 3); c.lineTo(cw, ch * i / 3); c.stroke(); } c.setLineDash([]); c.strokeStyle = '#FFFFFF'; c.lineWidth = 2 * dpr; c.beginPath(); rr(c, 1 * dpr, 1 * dpr, cw - 2 * dpr, ch - 2 * dpr, 14 * dpr); c.stroke(); c.restore(); } };
-        const draw = () => { clamp(); paint(ctx, cv.width, cv.height, true); paint(pctx, prev.width, prev.height, false); };
+        const h = mk('h2', 'margin:0;font-family:Lora,serif;font-size:22px;font-weight:600', opts.title || 'Crop the photo'); h.id = 'shura-crop-t';
+        const p = mk('p', 'margin:0;font-size:13px;line-height:1.5;color:#444652', 'Drag the photo to centre the face in the circle. Zoom with the slider. Arrow keys move it; + and − zoom.');
+        const cv = mk('canvas', 'width:' + V + 'px;height:' + V + 'px;border-radius:16px;background:#F1F4F9;cursor:grab;touch-action:none;align-self:center');
+        const dpr = window.devicePixelRatio || 1; cv.width = V * dpr; cv.height = V * dpr; cv.tabIndex = 0; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Crop area. Use arrow keys to move and plus or minus to zoom.');
+        const zl = mk('label', 'display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600', 'Zoom');
+        const zr = mk('input', 'flex:1;accent-color:#143C9E'); zr.type = 'range'; zr.min = '1'; zr.max = '4'; zr.step = '0.01'; zr.value = '1'; zl.appendChild(zr);
+        const row = mk('div', 'display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center');
+        const bR = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #C4C5D4;background:#FFFFFF;font-size:13px;font-weight:600', 'Rotate ↻'); bR.type = 'button';
+        const right = mk('span', 'display:flex;gap:8px');
+        const bC = mk('button', 'cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid #C4C5D4;background:#FFFFFF;font-size:13px;font-weight:600', 'Cancel'); bC.type = 'button';
+        const bS = mk('button', 'cursor:pointer;padding:9px 16px;border-radius:999px;border:0;background:#143C9E;color:#FFFFFF;font-size:13px;font-weight:600', 'Save photo'); bS.type = 'button';
+        right.append(bC, bS); row.append(bR, right); card.append(h, p, cv, zl, row); wrap.appendChild(card); document.body.appendChild(wrap);
+        const ctx = cv.getContext('2d');
+        const dims = () => { const w = pic.width, hh = pic.height; const base = Math.max(V / w, V / hh); return { w, h: hh, s: base * zoom }; };
+        const clamp = () => { const d = dims(); const mx = Math.max(0, (d.w * d.s - V) / 2), my = Math.max(0, (d.h * d.s - V) / 2); ox = Math.max(-mx, Math.min(mx, ox)); oy = Math.max(-my, Math.min(my, oy)); };
+        const paint = (c, size, guide) => { const d = dims(); const k = size / V; c.clearRect(0, 0, size, size); c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, size, size); c.drawImage(pic, (V / 2 - d.w * d.s / 2 + ox) * k, (V / 2 - d.h * d.s / 2 + oy) * k, d.w * d.s * k, d.h * d.s * k); if (guide) { c.save(); c.fillStyle = 'rgba(20,26,24,.45)'; c.beginPath(); c.rect(0, 0, size, size); c.arc(size / 2, size / 2, size * 0.46, 0, Math.PI * 2, true); c.fill('evenodd'); c.strokeStyle = 'rgba(255,255,255,.9)'; c.lineWidth = 2 * dpr; c.beginPath(); c.arc(size / 2, size / 2, size * 0.46, 0, Math.PI * 2); c.stroke(); c.restore(); } };
+        const draw = () => { clamp(); paint(ctx, V * dpr, true); };
         const rotate = () => { rot = (rot + 90) % 360; const c = document.createElement('canvas'); const w = im.width, hh = im.height; const side = rot % 180 !== 0; c.width = side ? hh : w; c.height = side ? w : hh; const x = c.getContext('2d'); x.translate(c.width / 2, c.height / 2); x.rotate(rot * Math.PI / 180); x.drawImage(im, -w / 2, -hh / 2); pic = c; ox = 0; oy = 0; draw(); };
         let drag = null;
         cv.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, ox, oy }; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; });
@@ -471,7 +444,7 @@ const SHURA_CROP = (() => {
         };
         document.addEventListener('keydown', key, true);
         bR.addEventListener('click', rotate); bC.addEventListener('click', () => done(null));
-        bS.addEventListener('click', () => { const c = document.createElement('canvas'); c.width = OW; c.height = OH; paint(c.getContext('2d'), OW, OH, false); done(c.toDataURL('image/jpeg', 0.86)); });
+        bS.addEventListener('click', () => { const c = document.createElement('canvas'); c.width = OUT; c.height = OUT; paint(c.getContext('2d'), OUT, false); done(c.toDataURL('image/jpeg', 0.86)); });
         wrap.addEventListener('click', (e) => { if (e.target === wrap) done(null); });
         draw(); cv.focus();
       };

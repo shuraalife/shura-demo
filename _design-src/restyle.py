@@ -114,24 +114,6 @@ def light_only(s):
         s = s.replace(m.group(0), dark[:-1] + LIGHT, 1)
     return s
 
-
-CROP = open('/home/claude/v2/crop_portrait.js').read()
-TCARD = '''<article class="tcard"><div class="tphoto"><img src="{{p.img}}" alt="{{p.alt}}" width="600" height="800"></div><div class="tplate"><h2>{{p.name}}</h2><span>{{p.sub}}</span></div><p class="tline">{{p.line}}</p><span class="tmeta">{{p.role}} · <strong>{{p.price}}</strong></span><a href="book-a-session.html" onClick="{{p.book}}" class="btn tbtn">View profile &amp; book</a></article>'''
-TSUB = "chips: p.chips, sub: [(p.concern || []).slice(0, 2).join(' & '), (p.lang || []).slice(0, 2).join('/')].filter(Boolean).join(' · '), price:"
-def portrait(f, s):
-    if 'const SHURA_CROP = (() => {' in s:
-        a = s.index('const SHURA_CROP = (() => {'); b = s.index('// ---- Website editor', a)
-        s = s[:a] + CROP + s[b:]
-    s = s.replace("chips: p.chips, price:", TSUB)
-    if f == 'therapists.html':
-        s = re.sub(r'<article style="padding: 22px; border-radius: 28px; background: \{\{t\.surface\}\}.*?</article>', lambda m: TCARD, s, count=1, flags=re.S)
-        s = s.replace('<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px"> <sc-for list="{{tlist}}"', '<div class="tgrid"> <sc-for list="{{tlist}}"')
-        s = re.sub(r'<div style="display: grid; grid-template-columns: repeat\(auto-fill, minmax\(260px, 1fr\)\); gap: 20px">(\s*<sc-for list="\{\{tlist\}\}")', r'<div class="tgrid">\1', s)
-    if f == 'admin.html':
-        s = s.replace('width="88" height="88" style="width: 88px; height: 88px; border-radius: 18px; object-fit: cover;', 'width="84" height="112" style="width: 84px; height: 112px; border-radius: 14px; object-fit: cover; object-position: center 20%;')
-        s = s.replace('JPG, PNG or WebP · you crop it before saving', 'JPG, PNG or WebP · cropped to a 3:4 portrait, like the website cards')
-    return s
-
 def do(f):
     s = open(O + f).read()
     s = head_fix(s)
@@ -161,7 +143,6 @@ def do(f):
             s = s.replace(anchor, HDRVALS + '    return Object.assign(v2, nlVals, calmVals, userVals, {')
     s = light_only(s)
     s = recolor(s)
-    s = portrait(f, s)
     if f in STAFF:
         s = s.replace('color: #8F485C', 'color: #FFD9E0').replace("ink: on ? '#8F485C'", "ink: on ? '#FFFFFF'").replace("bg: on ? 'rgba(143,72,92,.16)'", "bg: on ? 'rgba(255,255,255,.18)'").replace("bg: on ? 'rgba(143,72,92,.2)'", "bg: on ? 'rgba(255,255,255,.18)'").replace('#9FA79F', '#C4C5D4')
     if f == 'about.html':

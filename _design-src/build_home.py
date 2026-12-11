@@ -37,8 +37,5 @@ V2='''    const DD = S.dd || null;
 anchor='    return Object.assign(nlVals, calmVals, userVals, {'
 assert s.count(anchor)==1
 s=s.replace(anchor, V2+'    return Object.assign(v2, nlVals, calmVals, userVals, {')
-import importlib.util
-spec = importlib.util.spec_from_file_location('rs', '/home/claude/v2/restyle_lib.py'); rs = importlib.util.module_from_spec(spec); spec.loader.exec_module(rs)
-s = rs.portrait('index.html', s)
 open(D+'index.html','w').write(s)
 print('written', len(s))
