@@ -254,3 +254,4 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 .post{box-shadow:none!important;border:1px solid var(--outline)}
 .th.join{background:#FFECEF}
 .checks svg,.ticks svg{color:#143C9E;flex:none}
+.sec+.sec{padding-top:clamp(24px,3vw,48px)}
