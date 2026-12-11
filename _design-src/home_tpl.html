@@ -174,11 +174,11 @@
 <section class="sec" aria-labelledby="th-title">
   <div class="wrap">
     <div class="rowhead"><div><p class="eyebrow">Our therapists</p><h2 id="th-title" class="h2">Meet the people who listen</h2></div><a href="therapists.html" class="btn outline">See all therapists</a></div>
-    <div class="thgrid">
+    <div class="tgrid">
       <sc-for list="{{thCards}}" as="p" hint-placeholder-count="2">
-        <article class="th"><img src="{{p.img}}" alt="{{p.alt}}" width="640" height="620"><div class="thb"><h3>{{p.name}}</h3><span class="role">{{p.role}}</span><p>{{p.line}}</p><div class="thf"><span>{{p.price}}</span><a href="book-a-session.html" onClick="{{p.book}}" class="btn navy sm">Book a session</a></div></div></article>
+        <article class="tcard"><div class="tphoto"><img src="{{p.img}}" alt="{{p.alt}}" width="600" height="800"></div><div class="tplate"><h3>{{p.name}}</h3><span>{{p.sub}}</span></div><p class="tline">{{p.line}}</p><span class="tmeta">{{p.role}} · <strong>{{p.price}}</strong></span><a href="book-a-session.html" onClick="{{p.book}}" class="btn tbtn">Book a session</a></article>
       </sc-for>
-      <a href="for-therapists.html" class="th join"><span class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span><strong>Are you a Muslim therapist?</strong><span>Join Shura and support clients with faith-centred care.</span><span class="more">Apply to join →</span></a>
+      <a href="for-therapists.html" class="tcard tjoin"><span class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span><strong>Are you a Muslim therapist?</strong><span>Join Shura and support clients with faith-centred care.</span><span class="more">Apply to join →</span></a>
     </div>
   </div>
 </section>
