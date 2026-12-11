@@ -1,0 +1,236 @@
+
+<div class="v2">
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- HEADER -->
+<header class="hd">
+  <div class="wrap hdrow">
+    <a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.png" alt="" width="46" height="31"><span>SHURA</span></a>
+    <nav class="nav" aria-label="Main" onKeyDown="{{ddKey}}">
+      <a href="index.html" aria-current="page" class="nl on">Home</a>
+      <a href="about.html" class="nl">About us</a>
+      <div class="dd {{ddSvc.cls}}">
+        <button type="button" class="nl" aria-expanded="{{ddSvc.exp}}" aria-controls="dd-svc" onClick="{{ddSvc.toggle}}">Services <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <div class="ddm" id="dd-svc">
+          <a href="services.html"><strong>Individual therapy</strong><span>One-to-one support for you</span></a>
+          <a href="services.html"><strong>Couple therapy</strong><span>Marriage and pre-marriage</span></a>
+          <a href="services.html"><strong>Family therapy</strong><span>Healing together at home</span></a>
+          <a href="services.html"><strong>Child therapy</strong><span>Children and teenagers</span></a>
+          <a href="get-started.html"><strong>How it works</strong><span>From sign-up to first session</span></a>
+        </div>
+      </div>
+      <a href="therapists.html" class="nl">Therapists</a>
+      <div class="dd {{ddRes.cls}}">
+        <button type="button" class="nl" aria-expanded="{{ddRes.exp}}" aria-controls="dd-res" onClick="{{ddRes.toggle}}">Resources <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+        <div class="ddm" id="dd-res">
+          <a href="shura-hub.html"><strong>Shura Hub</strong><span>Articles, podcasts, videos, verses</span></a>
+          <a href="calm-corner.html"><strong>Calm Corner</strong><span>Breathing, dhikr and calm tools</span></a>
+          <a href="newsletter.html"><strong>Newsletter</strong><span>Stay close to Shura</span></a>
+          <a href="for-therapists.html"><strong>For therapists</strong><span>Join our team</span></a>
+        </div>
+      </div>
+      <a href="help.html" class="nl">Help</a>
+    </nav>
+    <div class="hdact">
+      <sc-if value="{{notSignedIn}}" hint-placeholder-val="{{ true }}"><a href="sign-in.html" class="nl login">Log in</a></sc-if>
+      <sc-if value="{{signedIn}}" hint-placeholder-val="{{ false }}"><a href="my-space.html" class="nl login">My space</a><button type="button" class="nl login" onClick="{{signOut}}">Sign out</button></sc-if>
+      <a href="book-a-session.html" class="btn dark">Book a session</a>
+      <button type="button" class="burger" aria-expanded="{{menuExp}}" aria-controls="mnav" onClick="{{toggleMenu}}"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="{{menuIcon}}" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg><span class="sronly">{{menuLabel}}</span></button>
+    </div>
+  </div>
+  <sc-if value="{{mOpen}}" hint-placeholder-val="{{ false }}">
+    <nav id="mnav" class="mnav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="about.html">About us</a>
+      <span class="mh">Services</span>
+      <a href="services.html" class="sub">Individual, couple, family and child therapy</a>
+      <a href="get-started.html" class="sub">How it works</a>
+      <a href="therapists.html">Therapists</a>
+      <span class="mh">Resources</span>
+      <a href="shura-hub.html" class="sub">Shura Hub</a>
+      <a href="calm-corner.html" class="sub">Calm Corner</a>
+      <a href="newsletter.html" class="sub">Newsletter</a>
+      <a href="for-therapists.html" class="sub">For therapists</a>
+      <a href="help.html">Help</a>
+      <sc-if value="{{notSignedIn}}" hint-placeholder-val="{{ true }}"><a href="sign-in.html">Log in</a></sc-if>
+      <sc-if value="{{signedIn}}" hint-placeholder-val="{{ false }}"><a href="my-space.html">My space</a><button type="button" class="msign" onClick="{{signOut}}">Sign out</button></sc-if>
+      <a href="book-a-session.html" class="btn dark">Book a session</a>
+    </nav>
+  </sc-if>
+</header>
+
+<main id="main">
+
+<!-- HERO -->
+<section class="hero" aria-labelledby="hero-title">
+  <svg class="curves" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 520 C 260 380, 420 700, 760 560 S 1240 300, 1500 420" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2"></path><path d="M-40 640 C 300 520, 520 760, 860 640 S 1300 470, 1500 560" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="2"></path><path d="M980 -20 C 1080 120, 1320 80, 1460 210" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="2"></path></svg>
+  <div class="wrap herogrid">
+    <div class="herotxt">
+      <p class="eyebrow">Faith-centred online therapy</p>
+      <h1 id="hero-title">Where faith meets <span class="breathe">healing</span></h1>
+      <hr class="rule">
+      <p class="lead">Digital access to qualified Muslim therapists wherever you are, grounded in care and guided by spirituality.</p>
+      <div class="ctas"><a href="get-started.html" class="btn blue">Get started <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a><a href="#about" class="btn ghost">Learn more</a></div>
+      <ul class="ticks">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1747A6"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>First session free</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1747A6"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Licensed therapists</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1747A6"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Private and secure</li>
+      </ul>
+    </div>
+    <div class="heroart">
+      <div class="blob" aria-hidden="true"></div>
+      <img class="heroimg" src="assets/img/session-sister.webp" alt="Illustration: a sister in a calm room talks to her Shura therapist on a laptop" width="1672" height="941">
+      <div class="badge b1"><span class="bic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM17 10l4-2.5v9L17 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"></path></svg></span><span><small>Online sessions</small><strong>Video or audio, anywhere</strong></span></div>
+      <div class="badge b2"><strong>1st</strong><small>session free</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section class="sec journey" aria-labelledby="j-title">
+  <div class="wrap center">
+    <p class="eyebrow">Your path with Shura</p>
+    <h2 id="j-title" class="h2">Your journey to healing starts here</h2>
+    <div class="jrow">
+      <img src="assets/img/journey-light.png" alt="" class="jimg">
+      <ol class="jlabels" aria-label="The journey">
+        <li style="left: 6.79%"><strong>Qur’an</strong><span>Guidance from divine knowledge</span></li>
+        <li style="left: 20.25%"><strong>Reflection</strong><span>Contemplation and self-awareness</span></li>
+        <li style="left: 34.65%"><strong>Mind</strong><span>Understanding thoughts and patterns</span></li>
+        <li style="left: 48.81%"><strong>Heart</strong><span>Nourishing faith, emotions and values</span></li>
+        <li style="left: 62.86%"><strong>Conversation</strong><span>Compassionate, faith-aligned support</span></li>
+        <li style="left: 77.81%"><strong>Healing</strong><span>Inner peace, relief and clarity</span></li>
+        <li style="left: 91.8%"><strong>Growth</strong><span>Becoming your best self, for the sake of Allah</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="sec" aria-labelledby="ab-title">
+  <div class="wrap two">
+    <div class="collage">
+      <div class="vid">
+        <sc-if value="{{vidOff}}" hint-placeholder-val="{{ true }}">
+          <button type="button" class="vidbtn" onClick="{{playVid}}" aria-label="Play our 1½-minute introduction video"><img src="assets/img/video-cover.webp" alt="" width="1280" height="720"><span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span><span class="vidcap">Discover Shura · 1½ minutes</span></button>
+        </sc-if>
+        <sc-if value="{{vidOn}}" hint-placeholder-val="{{ false }}"><video src="assets/video/shura-intro.mp4" controls autoplay playsinline aria-label="Discover Shura, our introduction video"></video></sc-if>
+      </div>
+      <img class="small" src="assets/img/session-brother.webp" alt="Illustration: a brother in an online session with a Shura therapist" width="1672" height="941">
+    </div>
+    <div class="abtxt">
+      <p class="eyebrow">About Shura</p>
+      <h2 id="ab-title" class="h2">A sanctuary for mind, heart and soul</h2>
+      <p class="body">We believe true well-being comes when mental health is nurtured in harmony with your spiritual core. Shura brings evidence-based psychology together with the timeless wisdom of Islamic teachings, a path to healing that is professionally sound and spiritually affirming.</p>
+      <ul class="checks">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1747A6"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Faith-integrated care</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1747A6"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Qualified professionals</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1747A6"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Confidential and secure</li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1747A6"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Culturally sensitive</li>
+      </ul>
+      <blockquote class="quote">“It’s not about choosing between psychology and Islam. It’s about seeing how beautifully they can work together.”</blockquote>
+      <div class="sign"><span><strong>Asma Fathima</strong><small>Founder, Shura</small></span><a href="about.html" class="btn blue">Read our story</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES (gradient band) -->
+<section class="band" aria-labelledby="sv-title">
+  <div class="wrap">
+    <div class="bandhead"><div><p class="eyebrow dark">Our services</p><h2 id="sv-title" class="h2">Here for your mind, here for your heart</h2></div><p class="body">Online sessions by video or audio with licensed Muslim therapists, who bring Islamic values into care if you’d like them to.</p></div>
+    <div class="cards4">
+      <sc-for list="{{svCards}}" as="s" hint-placeholder-count="4">
+        <a href="services.html" class="svcard"><span class="ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="{{s.icon}}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><strong>{{s.t}}</strong><span class="d">{{s.d}}</span><span class="more">Learn more →</span></a>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="sec" aria-labelledby="hw-title">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">How it works</p><h2 id="hw-title" class="h2">Three gentle steps to begin</h2></div>
+    <ol class="steps">
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="3"><li class="step"><span class="num">{{s.n}}</span><strong>{{s.t}}</strong><span>{{s.d}}</span></li></sc-for>
+    </ol>
+    <div class="center"><a href="get-started.html" class="btn blue">Get started, your first session is free</a></div>
+  </div>
+</section>
+
+<!-- CALM + HUB (gradient band) -->
+<section class="band" aria-labelledby="rh-title">
+  <div class="wrap">
+    <div class="bandhead"><div><p class="eyebrow dark">Between sessions</p><h2 id="rh-title" class="h2">Restoring hope, one day at a time</h2></div><p class="body">Free tools and reading to keep you steady: breathing with dhikr, calm exercises, and articles and verses from our team.</p></div>
+    <div class="cards2">
+      <a href="calm-corner.html" class="feat"><img src="assets/img/calm-day.webp" alt="Illustration: a brother making du’a in a quiet room" width="1600" height="687"><span class="ftx"><strong>Calm Corner</strong><span>Breathe with dhikr, pop worries, hand it over, grounding and more.</span><span class="more">Open Calm Corner →</span></span></a>
+      <a href="shura-hub.html" class="feat"><img src="assets/img/hub-day.webp" alt="Illustration: an open Qur’an on a stand beside a lantern" width="1600" height="687"><span class="ftx"><strong>Shura Hub</strong><span>Articles, podcasts, videos and Qur’anic verses for the heart.</span><span class="more">Open Shura Hub →</span></span></a>
+    </div>
+    <ul class="values" aria-label="Our values">
+      <sc-for list="{{values}}" as="v" hint-placeholder-count="4"><li><strong>{{v.t}}</strong><span>{{v.en}}</span></li></sc-for>
+    </ul>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="sec halfgrad" aria-labelledby="ap-title">
+  <div class="wrap">
+    <div class="center"><p class="eyebrow">Why Shura</p><h2 id="ap-title" class="h2">Healing begins with a conversation</h2></div>
+    <div class="cards4">
+      <sc-for list="{{approach}}" as="a" hint-placeholder-count="4"><div class="apcard"><span class="ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="{{a.icon}}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><strong>{{a.t}}</strong><span>{{a.d}}</span></div></sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- THERAPISTS -->
+<section class="sec" aria-labelledby="th-title">
+  <div class="wrap">
+    <div class="rowhead"><div><p class="eyebrow">Our therapists</p><h2 id="th-title" class="h2">Meet the people who listen</h2></div><a href="therapists.html" class="btn ghost">See all therapists</a></div>
+    <div class="thgrid">
+      <sc-for list="{{thCards}}" as="p" hint-placeholder-count="2">
+        <article class="th"><img src="{{p.img}}" alt="{{p.alt}}" width="640" height="620"><div class="thb"><h3>{{p.name}}</h3><span class="role">{{p.role}}</span><p>{{p.line}}</p><div class="thf"><span>{{p.price}}</span><a href="book-a-session.html" onClick="{{p.book}}" class="btn blue sm">Book a session</a></div></div></article>
+      </sc-for>
+      <a href="for-therapists.html" class="th join"><span class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></span><strong>Are you a Muslim therapist?</strong><span>Join Shura and support clients with faith-centred care.</span><span class="more">Apply to join →</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- VERSE CTA -->
+<section class="sec" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="ctacard">
+      <p class="ar" lang="ar">أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ</p>
+      <p class="en">“Unquestionably, by the remembrance of Allāh hearts are assured.” <span>Ar-Raʿd 13:28 · Saheeh International</span></p>
+      <h2 id="cta-title" class="h2">Take the first step toward a calmer heart</h2>
+      <div class="ctas center"><a href="get-started.html" class="btn white">Get started</a><a href="therapists.html" class="btn line">Find a therapist</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- HUB POSTS -->
+<section class="sec" aria-labelledby="bl-title">
+  <div class="wrap">
+    <div class="rowhead"><div><p class="eyebrow">From Shura Hub</p><h2 id="bl-title" class="h2">Read our latest articles</h2></div><a href="shura-hub.html" class="btn ghost">Visit Shura Hub</a></div>
+    <div class="cards3">
+      <sc-for list="{{posts}}" as="p" hint-placeholder-count="3">
+        <a href="{{p.href}}" class="post"><img src="{{p.img}}" alt="" width="1600" height="687"><span class="pb"><span class="tag">{{p.tag}}</span><strong>{{p.t}}</strong><span>{{p.sum}}</span><span class="more">Read more →</span></span></a>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="nlline" aria-labelledby="nl-title"><h2 id="nl-title">Stay close to Shura</h2><a href="newsletter.html" class="btn blue sm">Subscribe to our newsletter →</a></section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="ft">
+  <div class="wrap ftgrid">
+    <div class="ftb"><a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.png" alt="" width="46" height="31"><span>SHURA</span></a><p>Where faith meets healing. Faith-centred online therapy with licensed Muslim therapists.</p><p class="small">“Unquestionably, by the remembrance of Allāh hearts are assured.” (13:28)</p></div>
+    <div><h2>Navigate</h2><a href="about.html">About us</a><a href="services.html">Services</a><a href="therapists.html">Our therapists</a><a href="shura-hub.html">Shura Hub</a><a href="calm-corner.html">Calm Corner</a></div>
+    <div><h2>Support</h2><a href="help.html">Help and FAQs</a><a href="help.html">Crisis help</a><a href="help.html">Privacy and grievance officer</a><a href="for-therapists.html">Join as a therapist</a><a href="staff-sign-in.html">Staff sign-in</a></div>
+    <div><h2>Stay in touch</h2><a href="newsletter.html">Newsletter</a><span>connect@shura.health</span><span class="small">Social media: coming soon</span></div>
+  </div>
+  <div class="wrap ftbar"><span>© 2026 Shura. All rights reserved.</span><span>In an emergency, call your local emergency number.</span></div>
+</footer>
+</div>

@@ -1,0 +1,41 @@
+import re
+D='/home/claude/shura-demo/'
+src=open(D+'index.html').read()
+tpl=open('/home/claude/v2/home_tpl.html').read().strip()
+assert tpl.endswith('</div>'); tpl=tpl[:-len('</div>')].rstrip()+'\n'
+css=open('/home/claude/v2/home.css').read()
+s=src
+# fonts
+s=re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com/css2[^"]*">','<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Nunito:wght@600;700;800;900&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap">',s,1)
+# replace the first big <style> block (the page theme), keep the demo-bar style tag
+a=s.index('<style>\nbody{margin:0}'); b=s.index('</style>',a)+len('</style>')
+s=s[:a]+'<style>\n'+css+'</style>'+s[b:]
+s=s.replace('<title>Shura — Home</title>','<title>Shura — Home (new design preview)</title>').replace('content="#1E2522"','content="#1747A6"')
+s=s.replace(':focus-visible{outline:3px solid #C98B2F!important;outline-offset:2px}','')
+# template
+a=s.index('<template id="dc">')+len('<template id="dc">'); b=s.index('<!-- sakina:start -->')
+s=s[:a]+'\n'+tpl+s[b:]
+# sakina recolour (markup only)
+a=s.index('<!-- sakina:start -->'); b=s.index('<!-- sakina:end -->')
+sk=s[a:b]
+for o,n in [('#1E2522','#1747A6'),('#2F5D50','#F291A3'),('stroke="#EDB766"','stroke="#FFFFFF"'),('#F4EFE8','#FFFFFF'),('#FBF8F3','#F6F8FE'),('#E2D9CA','#DCE4F6'),('#D3C9B8','#C9D5F0'),('font-family: Lora, serif','font-family: Nunito, sans-serif'),('font-family: Inter, system-ui, sans-serif','font-family: \'Source Sans 3\', system-ui, sans-serif')]:
+    sk=sk.replace(o,n)
+s=s[:a]+sk+s[b:]
+# logic additions
+V2='''    const DD = S.dd || null;
+    const ddMk = (k) => ({ cls: DD === k ? 'open' : (S.ddShut === k ? 'shut' : ''), exp: DD === k ? 'true' : 'false', toggle: () => this.setState({ dd: DD === k ? null : k, ddShut: null }) });
+    const V2P = (SHURA.hubPosts() || []).filter(p => p.status === 'Published' && p.type !== 'Verse');
+    const V2I = ['assets/img/hub-day.webp', 'assets/img/calm-day.webp', 'assets/img/signin-door.webp'];
+    this._v2m = this._v2m || {};
+    const posts = V2P.slice(0, 3).map((p, i) => { const im = (p.media || []).find(m => m.kind === 'image'); const u = im && typeof SHURA_MEDIA !== 'undefined' ? SHURA_MEDIA.cached(im.id) : ''; if (im && !u && !this._v2m[im.id]) { this._v2m[im.id] = 1; SHURA_MEDIA.load([im.id]).then(() => this.setState({ v2t: Date.now() })); } return { t: p.t, sum: p.sum, tag: p.type + (p.topic && p.topic !== 'General' ? ' · ' + p.topic : ''), img: u || V2I[i % 3], href: 'shura-hub.html' }; });
+    const V2F = [{ t: 'Breathe with dhikr', sum: 'A two-minute exercise that pairs each breath with the remembrance of Allah.', tag: 'Calm Corner', img: 'assets/img/calm-day.webp', href: 'calm-corner.html' }, { t: 'Verses for the heart', sum: 'Qur’anic verses on patience, hope and trust, each with a short reflection.', tag: 'Qur’anic verses', img: 'assets/img/hub-day.webp', href: 'shura-hub.html' }, { t: 'Your first step with Shura', sum: 'From sign-up to your free first session: what to expect, step by step.', tag: 'Getting started', img: 'assets/img/signin-door.webp', href: 'get-started.html' }];
+    while (posts.length < 3) posts.push(Object.assign({}, V2F[posts.length]));
+    { const pool = ['assets/img/hub-day.webp', 'assets/img/calm-day.webp', 'assets/img/signin-door.webp', 'assets/img/session-brother.webp']; const used = {}; posts.forEach(p => { if (!/^assets\//.test(p.img)) return; if (used[p.img]) p.img = pool.find(x => !used[x]) || p.img; used[p.img] = 1; }); }
+    const SVI = ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0', 'M8 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM16 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20a6 6 0 0 1 12 0M10 20a6 6 0 0 1 12 0', 'M3 11l9-7 9 7M5 10v10h14V10M12 17s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6z', 'M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z'];
+    const v2 = { ddSvc: ddMk('svc'), ddRes: ddMk('res'), ddKey: (e) => { if (!e) return; if (e.key === 'Escape') { const t = e.target && e.target.closest ? e.target.closest('.dd') : null; const k = DD || (t ? (t.querySelector('#dd-svc') ? 'svc' : 'res') : null); if (k) { this.setState({ dd: null, ddShut: k }); const btn = t && t.querySelector('button'); if (btn) btn.focus(); } } else if (S.ddShut) this.setState({ ddShut: null }); }, mOpen: !!S.menu, vidOff: !S.vidOn, posts, thCards: tlist, svCards: SV.map((x, i) => ({ t: x.t, d: x.d, icon: SVI[i % 4] })) };
+'''
+anchor='    return Object.assign(nlVals, calmVals, userVals, {'
+assert s.count(anchor)==1
+s=s.replace(anchor, V2+'    return Object.assign(v2, nlVals, calmVals, userVals, {')
+open(D+'home-v2.html','w').write(s)
+print('written', len(s))
