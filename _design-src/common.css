@@ -90,7 +90,7 @@ body{background:var(--surf)}
 .ubl svg,.ubcrisis{color:var(--blush)}
 .ubar a:hover{text-decoration:underline}
 .ubcrisis{font-weight:600}
-@media (max-width:640px){.ubmail{display:none}}
+@media (max-width:640px){.ubl>.ubmail{display:none}}
 .hd{background:#FFFFFF;box-shadow:none;border-bottom:1px solid var(--outline)}
 .hdrow{height:80px}
 .brand span{font-family:'Wix Madefor Display',system-ui,sans-serif;font-weight:700;letter-spacing:.08em;color:var(--navy)}
