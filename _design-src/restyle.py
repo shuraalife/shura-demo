@@ -2,7 +2,7 @@ import re, os
 O = '/home/claude/orig/'; D = '/home/claude/shura-demo/'
 CSS = open('/home/claude/v2/common.css').read()
 TPL = open('/home/claude/v2/home_tpl.html').read()
-HEADER = TPL[TPL.index('<header class="hd">'):TPL.index('</header>') + len('</header>')]
+HEADER = TPL[TPL.index('<div class="ubar">'):TPL.index('</header>') + len('</header>')]
 FOOTER = TPL[TPL.index('<footer class="ft">'):TPL.index('</footer>') + len('</footer>')]
 CURVES = '<svg class="curves" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 300 C 260 200, 420 420, 760 320 S 1240 140, 1500 240" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2"></path><path d="M980 -20 C 1080 80, 1320 60, 1460 150" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="2"></path></svg>'
 
@@ -23,16 +23,16 @@ PAGES = {
 STAFF = {'admin.html', 'admin-team.html', 'staff-sign-in.html', 'therapist-portal.html'}
 
 COLORS = {
-  '#1E2522': '#1747A6', '#2F5D50': '#1747A6', '#EDB766': '#F291A3', '#C98B2F': '#F291A3', '#7A5520': '#1747A6',
-  '#86602F': '#1747A6', '#A57D50': '#3B67BF', '#F4EFE8': '#F6F8FE', '#FAF7F2': '#F6F8FE', '#FBF8F3': '#F6F8FE',
-  '#D3C9B8': '#C9D5F0', '#E5DCCB': '#DCE4F6', '#EFE8DC': '#EEF2FB', '#E9E2D6': '#EEF2FB', '#ECE4D7': '#DCE4F6',
-  '#E2D9CA': '#DCE4F6', '#E7E0D4': '#E3E8F4', '#F3EEE4': '#FFFFFF', '#1F2522': '#191919', '#3E4642': '#33384A',
-  '#5F6662': '#555A66', '#DCE8DF': '#E6ECFA', '#F3E6CF': '#FBEAED', '#E6E0F3': '#EEE7F7', '#F7DECF': '#FDE7EC',
-  '#E4EDE6': '#EEF2FB', '#C9C2B5': '#DCE4F6', '#13201F': '#0F2A63', '#0A1315': '#0F2A63',
-  'rgba(237,183,102,': 'rgba(242,145,163,', 'rgba(47,93,80,': 'rgba(23,71,166,', 'rgba(40,30,10,': 'rgba(15,42,99,',
-  '#EAF1EC': '#EEF2FB', '#A9C3B4': '#C9D5F0', '#F1ECE3': '#EEF2FB', '#7A5A20': '#7A2238', '#5A4520': '#7A2238', '#9A7134': '#1747A6',
-  '#F7E3B5': '#DCE6FB', '#DDA65C': '#8BACEE', '#E2B26B': '#F2BBC5', '#3A2A1E': '#191919',
-  'rgba(31,37,34,': 'rgba(25,25,25,', 'rgba(120,70,20,': 'rgba(15,42,99,',
+  '#1E2522': '#143C9E', '#2F5D50': '#143C9E', '#EDB766': '#8F485C', '#C98B2F': '#8F485C', '#7A5520': '#143C9E',
+  '#86602F': '#143C9E', '#A57D50': '#3758B9', '#F4EFE8': '#F7F9FE', '#FAF7F2': '#F7F9FE', '#FBF8F3': '#F7F9FE',
+  '#D3C9B8': '#C4C5D4', '#E5DCCB': '#C4C5D4', '#EFE8DC': '#F1F4F9', '#E9E2D6': '#F1F4F9', '#ECE4D7': '#C4C5D4',
+  '#E2D9CA': '#C4C5D4', '#E7E0D4': '#E0E2E7', '#F3EEE4': '#FFFFFF', '#1F2522': '#181C20', '#3E4642': '#444652',
+  '#5F6662': '#444652', '#DCE8DF': '#E3E7FF', '#F3E6CF': '#FFECEF', '#E6E0F3': '#EEEAF6', '#F7DECF': '#FFECEF',
+  '#E4EDE6': '#F1F4F9', '#C9C2B5': '#C4C5D4', '#13201F': '#002677', '#0A1315': '#002677',
+  'rgba(237,183,102,': 'rgba(143,72,92,', 'rgba(47,93,80,': 'rgba(20,60,158,', 'rgba(40,30,10,': 'rgba(0,38,119,',
+  '#EAF1EC': '#F1F4F9', '#A9C3B4': '#C4C5D4', '#F1ECE3': '#F1F4F9', '#7A5A20': '#571B2F', '#5A4520': '#571B2F', '#9A7134': '#143C9E',
+  '#F7E3B5': '#DCE1FF', '#DDA65C': '#DCE1FF', '#E2B26B': '#FFD9E0', '#3A2A1E': '#181C20',
+  'rgba(31,37,34,': 'rgba(25,25,25,', 'rgba(120,70,20,': 'rgba(0,38,119,',
 }
 CRX = re.compile('|'.join(re.escape(k) for k in sorted(COLORS, key=len, reverse=True)), re.I)
 def recolor(s):
@@ -40,15 +40,15 @@ def recolor(s):
     return CRX.sub(lambda m: up[m.group(0).upper()], s)
 
 LIGHT = """{
-      page: '#FFFFFF', page2: '#FFFFFF', ink: '#191919', ink2: '#33384A', muted: '#555A66', line2: '#DCE4F6', accent: '#1747A6', gold: '#1747A6', logo: '#1747A6', lineInk: 'rgba(25,25,25,.7)',
-      btn: '#1747A6', btnInk: '#FFFFFF', btnShadow: '0 10px 24px rgba(23,71,166,.18)',
-      seg: '#EEF2FB', segS: '#FFFFFF', segSInk: '#191919', segN: 'transparent', segNInk: '#555A66',
-      chipBg: '#EEF2FB', arch: '#E6ECFA', glow: 'rgba(255,255,255,.6)', ecg: 'rgba(23,71,166,.28)', heart: '#F291A3',
-      verseBg: 'linear-gradient(120deg,#E6ECFA,#FBEAED)', surface: '#FFFFFF', surfaceSolid: '#FFFFFF', shadow: '0 14px 34px rgba(15,42,99,.10)',
-      video: 'linear-gradient(140deg,#1747A6,#3B67BF)', calmBg: '#FBEAED', track: '#E3E8F4', input: '#F6F8FE',
-      c1: '#E6ECFA', c2: '#FBEAED',
-      trustBg: 'linear-gradient(120deg,#1747A6 0%,#3B67BF 55%,#A4506F 100%)', trustInk: '#FFFFFF', helpBg: '#FBEAED', heroShadow: '0 30px 60px rgba(15,42,99,.22)', heroDrop: '0 24px 36px rgba(15,42,99,.2)', starBack: 'rgba(23,71,166,.08)', heroRadius: '0px', heroBg1: '#E6ECFA', heroBg2: '#FBEAED', artMain: '#1747A6', artAccent: '#F291A3', artFaint: '#C9D5F0', artText: '#191919', artSub: '#33384A', heroInk: '#191919', heroSub: '#33384A', heroBtn: '#1747A6', heroBtnInk: '#FFFFFF', heroBtnLine: '#1747A6', heroGhost: 'rgba(255,255,255,.6)', heroMask: 'linear-gradient(to right, transparent, #000 4%, #000 96%, transparent)', av1: '#E6ECFA', av2: '#FBEAED',
-      pal: ['#FBEAED','#E6ECFA','#FDE7EC','#E3ECFD','#EEE7F7','#EEF1F6','#FBE0E6','#E1EEFB']
+      page: '#FFFFFF', page2: '#FFFFFF', ink: '#181C20', ink2: '#444652', muted: '#444652', line2: '#C4C5D4', accent: '#143C9E', gold: '#143C9E', logo: '#143C9E', lineInk: 'rgba(25,25,25,.7)',
+      btn: '#143C9E', btnInk: '#FFFFFF', btnShadow: '0 10px 24px rgba(20,60,158,.18)',
+      seg: '#F1F4F9', segS: '#FFFFFF', segSInk: '#181C20', segN: 'transparent', segNInk: '#444652',
+      chipBg: '#F1F4F9', arch: '#E3E7FF', glow: 'rgba(255,255,255,.6)', ecg: 'rgba(20,60,158,.28)', heart: '#8F485C',
+      verseBg: 'linear-gradient(120deg,#E3E7FF,#FFECEF)', surface: '#FFFFFF', surfaceSolid: '#FFFFFF', shadow: '0 14px 34px rgba(0,38,119,.10)',
+      video: 'linear-gradient(140deg,#143C9E,#3758B9)', calmBg: '#FFECEF', track: '#E0E2E7', input: '#F7F9FE',
+      c1: '#E3E7FF', c2: '#FFECEF',
+      trustBg: 'linear-gradient(120deg,#143C9E 0%,#3758B9 55%,#8F485C 100%)', trustInk: '#FFFFFF', helpBg: '#FFECEF', heroShadow: '0 30px 60px rgba(0,38,119,.22)', heroDrop: '0 24px 36px rgba(0,38,119,.2)', starBack: 'rgba(20,60,158,.08)', heroRadius: '0px', heroBg1: '#E3E7FF', heroBg2: '#FFECEF', artMain: '#143C9E', artAccent: '#8F485C', artFaint: '#C4C5D4', artText: '#181C20', artSub: '#444652', heroInk: '#181C20', heroSub: '#444652', heroBtn: '#143C9E', heroBtnInk: '#FFFFFF', heroBtnLine: '#143C9E', heroGhost: 'rgba(255,255,255,.6)', heroMask: 'linear-gradient(to right, transparent, #000 4%, #000 96%, transparent)', av1: '#E3E7FF', av2: '#FFECEF',
+      pal: ['#FFECEF','#E3E7FF','#FFECEF','#E3E7FF','#EEEAF6','#ECEEF3','#FFE4EA','#E3E7FF']
     };"""
 
 HDRVALS = '''    const DD = S.dd || null;
@@ -67,15 +67,18 @@ def header_for(nav, dynamic):
     if not dynamic:
         h = h.replace(' {{ddSvc.cls}}', '').replace(' {{ddRes.cls}}', '').replace(' onKeyDown="{{ddKey}}"', '')
         h = h.replace(' aria-expanded="{{ddSvc.exp}}"', '').replace(' aria-expanded="{{ddRes.exp}}"', '').replace(' onClick="{{ddSvc.toggle}}"', '').replace(' onClick="{{ddRes.toggle}}"', '')
+        # header actions: static version
+        a0 = h.index('<div class="hdact">') + len('<div class="hdact">'); a1 = h.index('<button type="button" class="burger"')
+        h = h[:a0] + '\n      <a href="my-space.html" class="btn outline sm login">My space</a><a href="book-a-session.html" class="btn navy sm">Book a session</a>\n      ' + h[a1:]
         h = re.sub(r'<sc-if value="\{\{notSignedIn\}\}"[^>]*>.*?</sc-if>', '', h, flags=re.S)
-        h = re.sub(r'<sc-if value="\{\{signedIn\}\}"[^>]*>(.*?)</sc-if>', lambda m: '<a href="my-space.html" class="nl login">My space</a>' if 'login' in m.group(1) else '<a href="my-space.html">My space</a>', h, flags=re.S)
+        h = re.sub(r'<sc-if value="\{\{signedIn\}\}"[^>]*>.*?</sc-if>', '<a href="my-space.html">My space</a>', h, flags=re.S)
         # mobile: native details instead of state
         burger = re.search(r'<button type="button" class="burger".*?</button>', h, re.S).group(0)
         h = h.replace(burger, '')
         mn = re.search(r'<sc-if value="\{\{mOpen\}\}"[^>]*>\s*(<nav id="mnav".*?</nav>)\s*</sc-if>', h, re.S)
         h = h.replace(mn.group(0), '')
         det = '<details class="mdet"><summary class="burger" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></summary>' + mn.group(1) + '</details>'
-        h = h.replace('<a href="book-a-session.html" class="btn dark">Book a session</a>\n', '<a href="book-a-session.html" class="btn dark">Book a session</a>\n      ' + det + '\n', 1)
+        h = h.replace('<a href="book-a-session.html" class="btn navy sm">Book a session</a>\n', '<a href="book-a-session.html" class="btn navy sm">Book a session</a>\n      ' + det + '\n', 1)
     return h
 
 def banner(trail, title_html):
@@ -86,13 +89,13 @@ def banner(trail, title_html):
         else: lis += f'<li><a href="{href}">{name}</a></li>'
     return f'\n<section class="pbanner">{CURVES}<div class="wrap"><nav aria-label="Breadcrumb"><ol class="crumbs">{lis}</ol></nav>{title_html}</div></section>\n'
 
-SAKINA = [('#1E2522', '#1747A6'), ('#2F5D50', '#F291A3'), ('stroke="#EDB766"', 'stroke="#FFFFFF"'), ('#F4EFE8', '#FFFFFF'), ('#FBF8F3', '#F6F8FE'), ('#E2D9CA', '#DCE4F6'), ('#D3C9B8', '#C9D5F0')]
+SAKINA = [('#1E2522', '#143C9E'), ('#2F5D50', '#8F485C'), ('stroke="#EDB766"', 'stroke="#FFFFFF"'), ('#F4EFE8', '#FFFFFF'), ('#FBF8F3', '#F7F9FE'), ('#E2D9CA', '#C4C5D4'), ('#D3C9B8', '#C4C5D4')]
 
 def head_fix(s):
-    s = re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com/css2[^"]*">', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Nunito:wght@600;700;800;900&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap">', s, count=1)
+    s = re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com/css2[^"]*">', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Wix+Madefor+Display:wght@500;600;700;800&amp;family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">', s, count=1)
     s = re.sub(r'@media \(max-width:760px\)\{header\{[^\n]*\n', '', s)
     s = s.replace(':focus-visible{outline:3px solid #C98B2F!important;outline-offset:2px}', '')
-    s = s.replace('content="#1E2522"', 'content="#1747A6"')
+    s = s.replace('content="#1E2522"', 'content="#143C9E"')
     s = s.replace('</head>', '<style>\n' + CSS + '</style>\n</head>', 1)
     return s
 
@@ -141,9 +144,10 @@ def do(f):
     s = light_only(s)
     s = recolor(s)
     if f in STAFF:
-        s = s.replace('color: #F291A3', 'color: #FFD0DA').replace("ink: on ? '#F291A3'", "ink: on ? '#FFFFFF'").replace("bg: on ? 'rgba(242,145,163,.16)'", "bg: on ? 'rgba(255,255,255,.18)'").replace("bg: on ? 'rgba(242,145,163,.2)'", "bg: on ? 'rgba(255,255,255,.18)'").replace('#9FA79F', '#DCE4F6')
+        s = s.replace('color: #8F485C', 'color: #FFD9E0').replace("ink: on ? '#8F485C'", "ink: on ? '#FFFFFF'").replace("bg: on ? 'rgba(143,72,92,.16)'", "bg: on ? 'rgba(255,255,255,.18)'").replace("bg: on ? 'rgba(143,72,92,.2)'", "bg: on ? 'rgba(255,255,255,.18)'").replace('#9FA79F', '#C4C5D4')
     if f == 'about.html':
-        s = s.replace('color: #F291A3', 'color: #FFFFFF')
+        s = s.replace('color: #8F485C', 'color: #FFFFFF')
+    s = s.replace('.demo-bar{position:sticky;top:0;z-index:50;background:#143C9E', '.demo-bar{position:sticky;top:0;z-index:50;background:#181C20')  # demo-bar fix
     open(D + f, 'w').write(s)
     return f
 

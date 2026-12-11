@@ -6,11 +6,11 @@ assert tpl.endswith('</div>'); tpl=tpl[:-len('</div>')].rstrip()+'\n'
 css=open('/home/claude/v2/home.css').read()
 s=src
 # fonts
-s=re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com/css2[^"]*">','<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Nunito:wght@600;700;800;900&amp;family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap">',s,1)
+s=re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com/css2[^"]*">','<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Wix+Madefor+Display:wght@500;600;700;800&amp;family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap">',s,1)
 # replace the first big <style> block (the page theme), keep the demo-bar style tag
 a=s.index('<style>\nbody{margin:0}'); b=s.index('</style>',a)+len('</style>')
 s=s[:a]+'<style>\n'+css+'</style>'+s[b:]
-s=s.replace('<title>Shura — Home</title>','<title>Shura — Home (new design preview)</title>').replace('content="#1E2522"','content="#1747A6"')
+s=s.replace('<title>Shura — Home</title>','<title>Shura — Home (new design preview)</title>').replace('content="#1E2522"','content="#143C9E"')
 s=s.replace(':focus-visible{outline:3px solid #C98B2F!important;outline-offset:2px}','')
 # template
 a=s.index('<template id="dc">')+len('<template id="dc">'); b=s.index('<!-- sakina:start -->')
@@ -18,7 +18,7 @@ s=s[:a]+'\n'+tpl+s[b:]
 # sakina recolour (markup only)
 a=s.index('<!-- sakina:start -->'); b=s.index('<!-- sakina:end -->')
 sk=s[a:b]
-for o,n in [('#1E2522','#1747A6'),('#2F5D50','#F291A3'),('stroke="#EDB766"','stroke="#FFFFFF"'),('#F4EFE8','#FFFFFF'),('#FBF8F3','#F6F8FE'),('#E2D9CA','#DCE4F6'),('#D3C9B8','#C9D5F0'),('font-family: Lora, serif','font-family: Nunito, sans-serif'),('font-family: Inter, system-ui, sans-serif','font-family: \'Source Sans 3\', system-ui, sans-serif')]:
+for o,n in [('#1E2522','#143C9E'),('#2F5D50','#8F485C'),('stroke="#EDB766"','stroke="#FFFFFF"'),('#F4EFE8','#FFFFFF'),('#FBF8F3','#F7F9FE'),('#E2D9CA','#C4C5D4'),('#D3C9B8','#C4C5D4'),('font-family: Lora, serif',"font-family: 'Wix Madefor Display', sans-serif"),('font-family: Inter, system-ui, sans-serif','font-family: \'Instrument Sans\', system-ui, sans-serif')]:
     sk=sk.replace(o,n)
 s=s[:a]+sk+s[b:]
 # logic additions

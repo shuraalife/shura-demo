@@ -1,0 +1,42 @@
+/* ---- Stitch system: shared ---- */
+:root{--navy:#002677;--cobalt:#143C9E;--rose:#8F485C;--blush:#FFD9E0;--lav:#DCE1FF;--surf:#F7F9FE;--surf2:#F1F4F9;--outline:#C4C5D4;--ink:#181C20;--mut:#444652}
+body{background:var(--surf)}
+::selection{background:var(--blush);color:#571B2F}
+.ubar{background:var(--navy);color:#FFFFFF;font-family:'Instrument Sans',system-ui,sans-serif;font-size:14px}
+.ubrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;min-height:36px;padding:4px 0}
+.ubl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.ubl>span{display:inline-flex;align-items:center;gap:6px}
+.ubl svg,.ubcrisis{color:var(--blush)}
+.ubar a:hover{text-decoration:underline}
+.ubcrisis{font-weight:600}
+@media (max-width:640px){.ubmail{display:none}}
+.hd{background:#FFFFFF;box-shadow:none;border-bottom:1px solid var(--outline)}
+.hdrow{height:80px}
+.brand span{font-family:'Wix Madefor Display',system-ui,sans-serif;font-weight:700;letter-spacing:.08em;color:var(--navy)}
+.nl{font-family:'Instrument Sans',system-ui,sans-serif;font-weight:500;font-size:15px;color:var(--mut)}
+.nl:hover,.nl.on,.dd.here>.nl{color:var(--cobalt)}
+.nl.on{font-weight:600}
+.btn{font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:15px;border-radius:9999px;padding:12px 24px;transition:background-color .15s ease-out,border-color .15s ease-out,transform .2s ease}
+.btn:hover{transform:none;box-shadow:none}
+.btn.sm{padding:9px 18px;font-size:15px}
+.btn.navy{background:var(--navy);color:#FFFFFF}.btn.navy:hover{background:var(--cobalt)}
+.btn.outline{background:#FFFFFF;color:var(--navy);border:1px solid var(--outline)}.btn.outline:hover{border-color:var(--navy)}
+.btn.dark{background:var(--navy);color:#FFF}
+.btn.white{background:#FFFFFF;color:var(--navy)}
+.eyebrow{font-family:'Instrument Sans',system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.8px;color:var(--rose)}
+.ddm{border-radius:20px;border:1px solid var(--outline);box-shadow:0 18px 40px rgba(0,38,119,.12)}
+.ddm a:hover,.ddm a:focus-visible{background:var(--surf2)}
+.ddm strong{font-family:'Wix Madefor Display',system-ui,sans-serif;font-weight:600}
+.mnav a{font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600}
+.mnav .mh{font-family:'Instrument Sans',system-ui,sans-serif;color:var(--rose)}
+.mnav .btn{margin-top:10px}
+/* navy footer */
+footer.ft{background:var(--navy)!important;color:#DCE1FF!important;padding:56px 0 0}
+footer.ft h2{font-family:'Instrument Sans',system-ui,sans-serif!important;font-size:12px!important;font-weight:700!important;letter-spacing:.8px;text-transform:uppercase;color:var(--blush)!important}
+footer.ft a,footer.ft span,footer.ft p{color:#DCE1FF}
+footer.ft a:hover{color:#FFFFFF!important;text-decoration:underline}
+footer.ft .brand span{color:#FFFFFF}
+footer.ft .small{color:#C9CFF2!important}
+.ftbar{border-top:1px solid rgba(220,225,255,.25)!important;color:#C9CFF2!important}
+:focus-visible{outline:3px solid var(--rose)!important;outline-offset:3px}
+footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
