@@ -193,6 +193,19 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 .crumbs{background:#FFFFFF;font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:14px}
 .crumbs a{color:#143C9E}
 #dc-root [style*="font-family: Lora"]{font-weight:700!important}
+
+/* stock photo banners */
+.pbanner.withph{display:block}
+.pbanner.withph{position:relative}
+.pbanner.withph .wrap{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;text-align:left;gap:clamp(20px,3vw,40px);padding:clamp(20px,3vw,32px)!important}
+.pbanner.withph .wrap>*{grid-column:1}
+.pbanner.withph .wrap{grid-template-rows:1fr auto auto 1fr}
+.pbanner.withph .wrap nav{grid-row:2;justify-self:start;width:auto!important;padding-left:clamp(8px,2vw,24px)}
+.pbanner.withph .wrap h1{grid-row:3;margin:0;padding-left:clamp(8px,2vw,24px)}
+.pbanner.withph .banph{display:none}
+.pbanner.withph .wrap .banph{display:block;grid-column:2;grid-row:1 / span 4;width:100%;height:auto;max-height:320px;aspect-ratio:16/10;object-fit:cover;border-radius:20px}
+@media (max-width:760px){.pbanner.withph .wrap{grid-template-columns:1fr;grid-template-rows:auto}.pbanner.withph .wrap nav,.pbanner.withph .wrap h1{grid-row:auto}.pbanner.withph .wrap .banph{grid-column:1;grid-row:auto;aspect-ratio:16/9}}
+.svcph{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px}
 </style>
 </head>
 <body>
@@ -282,6 +295,7 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
       </div>
     </div>
     <div style="flex: 1 1 460px; min-width: 0; padding: 32px; border-radius: 28px; background: {{t.surfaceSolid}}; display: flex; flex-direction: column; gap: 14px">
+      <img class="svcph" src="{{svc.img}}" alt="{{svc.alt}}" width="800" height="600">
       <h3 style="margin: 0; font-family: Lora, serif; font-size: 28px; font-weight: 600">{{svc.t}}</h3>
       <p style="margin: 0; font-size: 16px; line-height: 1.6; color: {{t.ink2}}">{{svc.d}}</p>
       <strong style="font-size: 22px; color: {{t.accent}}">{{svc.price}}</strong>
@@ -318,8 +332,8 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
       <div style="position: relative; width: 100%; max-width: 540px; margin: 0 auto; aspect-ratio: 1 / 1">
           <svg class="starspin" viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; left: -7%; top: -7%; width: 114%; height: 114%; overflow: visible"><polygon points="50.00,0.00 64.64,14.64 85.36,14.64 85.36,35.36 100.00,50.00 85.36,64.64 85.36,85.36 64.64,85.36 50.00,100.00 35.36,85.36 14.64,85.36 14.64,64.64 0.00,50.00 14.64,35.36 14.64,14.64 35.36,14.64" fill="{{t.starBack}}" stroke="{{t.gold}}" stroke-width=".35" stroke-dasharray="1.2 1.4" transform="rotate(22.5 50 50)"></polygon></svg>
           <div style="position: absolute; inset: 0; filter: drop-shadow({{t.heroDrop}})"><div style="width: 100%; height: 100%; clip-path: url(#star8); background: linear-gradient(160deg, #F4D9A0, #B98C45); padding: 5px; box-sizing: border-box"><div class="herorot" style="position: relative; width: 100%; height: 100%; clip-path: url(#star8)">
-            <img src="assets/img/session-sister.webp" alt="A young woman in hijab sits at home with a cup of tea, in a video session with her therapist on a laptop" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 60%">
-            <img class="rotb" src="assets/img/session-brother.webp" alt="A young man in a kufi sits on a floor cushion with tea, in an evening video session with his therapist" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 37% 60%">
+            <img src="assets/img/session-sister.webp" alt="A smiling woman in a hijab and headphones in an online session on her laptop" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 60%">
+            <img class="rotb" src="assets/img/session-brother.webp" alt="A man at home on a video call on his laptop, talking calmly with his therapist" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 37% 60%">
           </div></div></div>
         </div>
         <div aria-hidden="true" style="margin-top: 34px; display: flex; gap: 8px; justify-content: center"><span class="dota" style="height: 8px; border-radius: 4px; background: {{t.accent}}"></span><span class="dotb" style="height: 8px; border-radius: 4px; background: {{t.accent}}"></span></div>
@@ -996,10 +1010,10 @@ class Component extends DCLogic {
 
     // ---- Services ----
     const SV = [
-      { t: 'Individual therapy', d: 'One-on-one sessions focused on your personal mental health journey.', price: priceRange + ' per session', points: ['Personalized treatment plans','Anxiety & depression management','Stress management techniques','Islamic spiritual guidance','Goal setting & achievement'] },
-      { t: 'Couple therapy', d: 'Support for couples, rooted in Islamic values.', price: '[YOUR PRICE]', points: ['[Feature from your services page]','[Feature]','[Feature]'] },
-      { t: 'Family therapy', d: 'Support for families working through difficulties together.', price: '[YOUR PRICE]', points: ['[Feature from your services page]','[Feature]','[Feature]'] },
-      { t: 'Child therapy', d: 'Support for children and teenagers.', price: '[YOUR PRICE]', points: ['[Feature from your services page]','[Feature]','[Feature]'] }
+      { t: 'Individual therapy', img: 'assets/img/svc-individual.webp', alt: 'A smiling woman in an olive hijab sitting at home on a sofa', d: 'One-on-one sessions focused on your personal mental health journey.', price: priceRange + ' per session', points: ['Personalized treatment plans','Anxiety & depression management','Stress management techniques','Islamic spiritual guidance','Goal setting & achievement'] },
+      { t: 'Couple therapy', img: 'assets/img/svc-couple.webp', alt: 'A husband and wife talking over tea at home', d: 'Support for couples, rooted in Islamic values.', price: '[YOUR PRICE]', points: ['[Feature from your services page]','[Feature]','[Feature]'] },
+      { t: 'Family therapy', img: 'assets/img/svc-family.webp', alt: 'A mother, father and young son sitting together at home', d: 'Support for families working through difficulties together.', price: '[YOUR PRICE]', points: ['[Feature from your services page]','[Feature]','[Feature]'] },
+      { t: 'Child therapy', img: 'assets/img/svc-child.webp', alt: 'A mother gently talking with her young daughter at home', d: 'Support for children and teenagers.', price: '[YOUR PRICE]', points: ['[Feature from your services page]','[Feature]','[Feature]'] }
     ];
     const svc = SV[S.svc] || SV[0];
     const serviceTabs = SV.map((s, i) => { const on = S.svc === i; return { t: s.t, on: on ? 'true' : 'false', bg: on ? (N ? 'rgba(143,72,92,.22)' : '#143C9E') : t.surfaceSolid, ink: on ? (N ? '#8F485C' : '#FFFFFF') : t.ink2, pick: () => this.setState({ svc: i }) }; });

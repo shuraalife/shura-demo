@@ -193,6 +193,19 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 .crumbs{background:#FFFFFF;font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:14px}
 .crumbs a{color:#143C9E}
 #dc-root [style*="font-family: Lora"]{font-weight:700!important}
+
+/* stock photo banners */
+.pbanner.withph{display:block}
+.pbanner.withph{position:relative}
+.pbanner.withph .wrap{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;text-align:left;gap:clamp(20px,3vw,40px);padding:clamp(20px,3vw,32px)!important}
+.pbanner.withph .wrap>*{grid-column:1}
+.pbanner.withph .wrap{grid-template-rows:1fr auto auto 1fr}
+.pbanner.withph .wrap nav{grid-row:2;justify-self:start;width:auto!important;padding-left:clamp(8px,2vw,24px)}
+.pbanner.withph .wrap h1{grid-row:3;margin:0;padding-left:clamp(8px,2vw,24px)}
+.pbanner.withph .banph{display:none}
+.pbanner.withph .wrap .banph{display:block;grid-column:2;grid-row:1 / span 4;width:100%;height:auto;max-height:320px;aspect-ratio:16/10;object-fit:cover;border-radius:20px}
+@media (max-width:760px){.pbanner.withph .wrap{grid-template-columns:1fr;grid-template-rows:auto}.pbanner.withph .wrap nav,.pbanner.withph .wrap h1{grid-row:auto}.pbanner.withph .wrap .banph{grid-column:1;grid-row:auto;aspect-ratio:16/9}}
+.svcph{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px}
 </style>
 </head>
 <body>
@@ -261,7 +274,7 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
     </nav>
   </sc-if>
 </header>
-<section class="pbanner"><svg class="curves" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 300 C 260 200, 420 420, 760 320 S 1240 140, 1500 240" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2"></path><path d="M980 -20 C 1080 80, 1320 60, 1460 150" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="2"></path></svg><div class="wrap"><nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="index.html">Home</a></li><li><span aria-current="page">Help</span></li></ol></nav><h1>Help &amp; support</h1></div></section>
+<section class="pbanner withph"><svg class="curves" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 300 C 260 200, 420 420, 760 320 S 1240 140, 1500 240" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2"></path><path d="M980 -20 C 1080 80, 1320 60, 1460 150" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="2"></path></svg><div class="wrap"><nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="index.html">Home</a></li><li><span aria-current="page">Help</span></li></ol></nav><h1>Help &amp; support</h1><img class="banph" src="assets/img/ban-help.webp" alt="Two people holding hands in quiet support" width="1200" height="900"></div></section>
 
 
 <!-- Opening hero (client artwork) -->

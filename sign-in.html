@@ -156,6 +156,19 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 .crumbs{background:#FFFFFF;font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:14px}
 .crumbs a{color:#143C9E}
 #dc-root [style*="font-family: Lora"]{font-weight:700!important}
+
+/* stock photo banners */
+.pbanner.withph{display:block}
+.pbanner.withph{position:relative}
+.pbanner.withph .wrap{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;text-align:left;gap:clamp(20px,3vw,40px);padding:clamp(20px,3vw,32px)!important}
+.pbanner.withph .wrap>*{grid-column:1}
+.pbanner.withph .wrap{grid-template-rows:1fr auto auto 1fr}
+.pbanner.withph .wrap nav{grid-row:2;justify-self:start;width:auto!important;padding-left:clamp(8px,2vw,24px)}
+.pbanner.withph .wrap h1{grid-row:3;margin:0;padding-left:clamp(8px,2vw,24px)}
+.pbanner.withph .banph{display:none}
+.pbanner.withph .wrap .banph{display:block;grid-column:2;grid-row:1 / span 4;width:100%;height:auto;max-height:320px;aspect-ratio:16/10;object-fit:cover;border-radius:20px}
+@media (max-width:760px){.pbanner.withph .wrap{grid-template-columns:1fr;grid-template-rows:auto}.pbanner.withph .wrap nav,.pbanner.withph .wrap h1{grid-row:auto}.pbanner.withph .wrap .banph{grid-column:1;grid-row:auto;aspect-ratio:16/9}}
+.svcph{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px}
 </style>
 </head>
 <body>
@@ -166,7 +179,7 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 <div style="min-height: 100vh; display: flex; flex-direction: column; background: #F7F9FE">
 <div style="flex: 1 0 auto; background: #F7F9FE; color: #181C20; font-family: Inter, system-ui, sans-serif; display: flex; flex-wrap: wrap">
   <div style="flex: 1 1 520px; min-width: 0; position: relative; min-height: 420px">
-    <img src="assets/img/signin-door.webp" alt="A carved wooden door stands open in an arched doorway, with warm lantern light inside" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%">
+    <img src="assets/img/signin-door.webp" alt="A quiet, sunlit reading corner with an armchair and house plants" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%">
     <a href="index.html" aria-label="Back to the Shura website" style="position: absolute; left: 28px; top: 24px; display: flex; align-items: center; gap: 10px; padding: 8px 14px 8px 8px; border-radius: 999px; background: rgba(244,239,232,.9); color: #181C20; text-decoration: none">
       <span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="Shura" width="50" height="34" style="display: block; width: 50px; height: 34px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 11px; font-weight: 600; letter-spacing: 4px; padding-left: 4px; color: #181C20">SHURA</span></span>
       <span style="font-size: 13px; font-weight: 600">← Back to website</span>

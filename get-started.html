@@ -193,6 +193,19 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 .crumbs{background:#FFFFFF;font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:14px}
 .crumbs a{color:#143C9E}
 #dc-root [style*="font-family: Lora"]{font-weight:700!important}
+
+/* stock photo banners */
+.pbanner.withph{display:block}
+.pbanner.withph{position:relative}
+.pbanner.withph .wrap{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;text-align:left;gap:clamp(20px,3vw,40px);padding:clamp(20px,3vw,32px)!important}
+.pbanner.withph .wrap>*{grid-column:1}
+.pbanner.withph .wrap{grid-template-rows:1fr auto auto 1fr}
+.pbanner.withph .wrap nav{grid-row:2;justify-self:start;width:auto!important;padding-left:clamp(8px,2vw,24px)}
+.pbanner.withph .wrap h1{grid-row:3;margin:0;padding-left:clamp(8px,2vw,24px)}
+.pbanner.withph .banph{display:none}
+.pbanner.withph .wrap .banph{display:block;grid-column:2;grid-row:1 / span 4;width:100%;height:auto;max-height:320px;aspect-ratio:16/10;object-fit:cover;border-radius:20px}
+@media (max-width:760px){.pbanner.withph .wrap{grid-template-columns:1fr;grid-template-rows:auto}.pbanner.withph .wrap nav,.pbanner.withph .wrap h1{grid-row:auto}.pbanner.withph .wrap .banph{grid-column:1;grid-row:auto;aspect-ratio:16/9}}
+.svcph{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px}
 </style>
 </head>
 <body>
@@ -273,8 +286,8 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: stretch">
     <a href="welcome.html" style="padding: 18px 18px 26px; border-radius: 32px; background: {{t.surface}}; box-shadow: {{t.shadow}}; display: flex; flex-direction: column; gap: 14px">
       <div class="herorot" style="position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: max(200px, calc(100vh - 570px)); border-radius: 22px; overflow: hidden">
-        <img src="assets/img/session-sister.webp" alt="A young woman in hijab in a video session with her therapist" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-        <img class="rotb" src="assets/img/session-brother.webp" alt="A young man in a kufi in an evening video session with his therapist" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+        <img src="assets/img/session-sister.webp" alt="A smiling woman in a hijab and headphones in an online session on her laptop" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+        <img class="rotb" src="assets/img/session-brother.webp" alt="A man at home on a video call on his laptop, talking calmly with his therapist" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
       </div>
       <div style="flex: 1; padding: 0 10px; display: flex; flex-direction: column; gap: 10px">
         <span style="font-size: 13px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: {{t.gold}}">For clients</span>

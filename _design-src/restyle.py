@@ -89,6 +89,40 @@ def banner(trail, title_html):
         else: lis += f'<li><a href="{href}">{name}</a></li>'
     return f'\n<section class="pbanner">{CURVES}<div class="wrap"><nav aria-label="Breadcrumb"><ol class="crumbs">{lis}</ol></nav>{title_html}</div></section>\n'
 
+
+# ---- stock photos (Envato Elements) ----
+ALTS = {
+  'assets/img/session-brother.webp': 'A man at home on a video call on his laptop, talking calmly with his therapist',
+  'assets/img/session-sister.webp': 'A smiling woman in a hijab and headphones in an online session on her laptop',
+  'assets/img/signin-door.webp': 'A quiet, sunlit reading corner with an armchair and house plants',
+  '{{img.calm}}': 'A woman in a teal hijab raising her open palms in duʿā',
+  '{{img.hub}}': 'An open book on a wooden stand, resting on a prayer rug in warm light',
+}
+def fix_alts(s):
+    for src, alt in ALTS.items():
+        s = re.sub(r'(<img\b[^>]*src="' + re.escape(src) + r'"[^>]*?alt=")[^"]*"', lambda m: m.group(1) + alt + '"', s)
+    return s
+BANPH = {
+  'about.html': ('assets/img/ban-about.webp', 'Two women in hijab talking warmly on a sofa over tea'),
+  'for-therapists.html': ('assets/img/ban-therapists.webp', 'A man working from home with a laptop, on a phone call'),
+  'help.html': ('assets/img/ban-help.webp', 'Two people holding hands in quiet support'),
+}
+SVCIMG = {
+  'Individual therapy': ('svc-individual', 'A smiling woman in an olive hijab sitting at home on a sofa'),
+  'Couple therapy': ('svc-couple', 'A husband and wife talking over tea at home'),
+  'Family therapy': ('svc-family', 'A mother, father and young son sitting together at home'),
+  'Child therapy': ('svc-child', 'A mother gently talking with her young daughter at home'),
+}
+def services_photos(s):
+    for t, (n, alt) in SVCIMG.items():
+        old = "{ t: '" + t + "', "
+        assert s.count(old) == 1, t
+        s = s.replace(old, old + "img: 'assets/img/" + n + ".webp', alt: '" + alt + "', ")
+    h3 = '<h3 style="margin: 0; font-family: Lora, serif; font-size: 28px; font-weight: 600">{{svc.t}}</h3>'
+    assert s.count(h3) == 1
+    s = s.replace(h3, '<img class="svcph" src="{{svc.img}}" alt="{{svc.alt}}" width="800" height="600">\n      ' + h3)
+    return s
+
 SAKINA = [('#1E2522', '#143C9E'), ('#2F5D50', '#8F485C'), ('stroke="#EDB766"', 'stroke="#FFFFFF"'), ('#F4EFE8', '#FFFFFF'), ('#FBF8F3', '#F7F9FE'), ('#E2D9CA', '#C4C5D4'), ('#D3C9B8', '#C4C5D4')]
 
 def head_fix(s):
@@ -134,13 +168,19 @@ def do(f):
             body_after = re.sub(r'<h1\b', '<h2', body_after).replace('</h1>', '</h2>')
         if f == 'book-a-session.html':
             title_html += '<p class="bnote">Payments are in test mode until the company is registered</p>'
-        tpl = tpl[:hs] + header_for(nav, dynamic) + banner(trail, title_html) + body_after
+        bn = banner(trail, title_html)
+        if f in BANPH:
+            src, alt = BANPH[f]
+            bn = bn.replace('<section class="pbanner">', '<section class="pbanner withph">', 1).replace('</div></section>', f'<img class="banph" src="{src}" alt="{alt}" width="1200" height="900"></div></section>', 1)
+        tpl = tpl[:hs] + header_for(nav, dynamic) + bn + body_after
         tpl = re.sub(r'<footer\b.*?</footer>', FOOTER, tpl, count=1, flags=re.S)
         s = s[:a] + tpl + s[tend:]
         if dynamic:
             anchor = 'return Object.assign(nlVals, calmVals, userVals, {'
             assert s.count(anchor) == 1, f
             s = s.replace(anchor, HDRVALS + '    return Object.assign(v2, nlVals, calmVals, userVals, {')
+    if f == 'services.html': s = services_photos(s)
+    s = fix_alts(s)
     s = light_only(s)
     s = recolor(s)
     if f in STAFF:

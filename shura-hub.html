@@ -193,6 +193,19 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 .crumbs{background:#FFFFFF;font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:14px}
 .crumbs a{color:#143C9E}
 #dc-root [style*="font-family: Lora"]{font-weight:700!important}
+
+/* stock photo banners */
+.pbanner.withph{display:block}
+.pbanner.withph{position:relative}
+.pbanner.withph .wrap{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;text-align:left;gap:clamp(20px,3vw,40px);padding:clamp(20px,3vw,32px)!important}
+.pbanner.withph .wrap>*{grid-column:1}
+.pbanner.withph .wrap{grid-template-rows:1fr auto auto 1fr}
+.pbanner.withph .wrap nav{grid-row:2;justify-self:start;width:auto!important;padding-left:clamp(8px,2vw,24px)}
+.pbanner.withph .wrap h1{grid-row:3;margin:0;padding-left:clamp(8px,2vw,24px)}
+.pbanner.withph .banph{display:none}
+.pbanner.withph .wrap .banph{display:block;grid-column:2;grid-row:1 / span 4;width:100%;height:auto;max-height:320px;aspect-ratio:16/10;object-fit:cover;border-radius:20px}
+@media (max-width:760px){.pbanner.withph .wrap{grid-template-columns:1fr;grid-template-rows:auto}.pbanner.withph .wrap nav,.pbanner.withph .wrap h1{grid-row:auto}.pbanner.withph .wrap .banph{grid-column:1;grid-row:auto;aspect-ratio:16/9}}
+.svcph{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px}
 </style>
 </head>
 <body>
@@ -274,7 +287,7 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
     </div>
     <div role="group" aria-label="Content type" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{hubTabs}}" as="h" hint-placeholder-count="3"><button type="button" onClick="{{h.pick}}" aria-pressed="{{h.on}}" style="padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; border: 0; background: {{h.bg}}; color: {{h.ink}}">{{h.t}}</button></sc-for></div>
   </div>
-  <img src="{{img.hub}}" alt="An open muṣḥaf on a carved wooden rehal on a patterned rug, with a glowing lantern, prayer beads, books and a plant" width="1600" height="687" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 687; object-fit: cover; border-radius: 28px">
+  <img src="{{img.hub}}" alt="An open book on a wooden stand, resting on a prayer rug in warm light" width="1600" height="687" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 687; object-fit: cover; border-radius: 28px">
   <sc-if value="{{hubIsVerses}}" hint-placeholder-val="{{ true }}">
     <div role="group" aria-label="Topics" style="display: flex; flex-wrap: wrap; gap: 8px">
       <sc-for list="{{hubTopics}}" as="tp" hint-placeholder-count="6"><button type="button" onClick="{{tp.pick}}" aria-pressed="{{tp.on}}" style="padding: 9px 15px; border-radius: 999px; font-size: 14px; font-weight: 600; border: 1px solid {{tp.border}}; background: {{tp.bg}}; color: {{tp.ink}}">{{tp.label}}</button></sc-for>

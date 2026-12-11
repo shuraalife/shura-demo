@@ -193,6 +193,19 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 .crumbs{background:#FFFFFF;font-family:'Instrument Sans',system-ui,sans-serif;font-weight:600;font-size:14px}
 .crumbs a{color:#143C9E}
 #dc-root [style*="font-family: Lora"]{font-weight:700!important}
+
+/* stock photo banners */
+.pbanner.withph{display:block}
+.pbanner.withph{position:relative}
+.pbanner.withph .wrap{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;text-align:left;gap:clamp(20px,3vw,40px);padding:clamp(20px,3vw,32px)!important}
+.pbanner.withph .wrap>*{grid-column:1}
+.pbanner.withph .wrap{grid-template-rows:1fr auto auto 1fr}
+.pbanner.withph .wrap nav{grid-row:2;justify-self:start;width:auto!important;padding-left:clamp(8px,2vw,24px)}
+.pbanner.withph .wrap h1{grid-row:3;margin:0;padding-left:clamp(8px,2vw,24px)}
+.pbanner.withph .banph{display:none}
+.pbanner.withph .wrap .banph{display:block;grid-column:2;grid-row:1 / span 4;width:100%;height:auto;max-height:320px;aspect-ratio:16/10;object-fit:cover;border-radius:20px}
+@media (max-width:760px){.pbanner.withph .wrap{grid-template-columns:1fr;grid-template-rows:auto}.pbanner.withph .wrap nav,.pbanner.withph .wrap h1{grid-row:auto}.pbanner.withph .wrap .banph{grid-column:1;grid-row:auto;aspect-ratio:16/9}}
+.svcph{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px}
 </style>
 </head>
 <body>
@@ -280,7 +293,7 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
         <span role="status" style="font-size: 13px; line-height: 1.5; color: {{t.ink2}}">{{mNote}}</span>
       </div>
     </div>
-    <img src="{{img.calm}}" alt="A man in a white thobe and kufi kneels on a prayer rug in quiet duʿā before a mihrab, beside a glowing lantern" width="1600" height="687" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 687; max-height: max(180px, 30vh); object-fit: cover; object-position: center 60%; border-radius: 26px">
+    <img src="{{img.calm}}" alt="A woman in a teal hijab raising her open palms in duʿā" width="1600" height="687" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 687; max-height: max(180px, 30vh); object-fit: cover; object-position: center 60%; border-radius: 26px">
     <div role="group" class="gamegrid" aria-label="Choose an exercise" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px">
       <sc-for list="{{games}}" as="g" hint-placeholder-count="6">
         <button type="button" class="gamecard" onClick="{{g.pick}}" aria-pressed="{{g.on}}" style="text-align: left; padding: 18px; border-radius: 24px; border: 2px solid {{g.ring}}; background: {{t.surface}}; color: {{t.ink}}; display: flex; gap: 14px; align-items: center">
