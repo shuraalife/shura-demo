@@ -44,6 +44,10 @@
       "experiment-trial": {
         "file": "assets/img/icons/experiment-trial.webp"
       },
+      "family3": {
+        "file": "assets/img/icons/family3.webp",
+        "note": "composed from glassmorphism group-background-selected + children"
+      },
       "forest": {
         "file": "assets/img/icons/forest.webp"
       },
@@ -156,5 +160,12 @@
     "accent": "--p",
     "ink": "--ink",
     "radius": "28px cards / 20px inner"
+  },
+  "avatars": {
+    "note": "Therapist placeholders drawn in-house in the same glass style (_design-src/render_avatars.py)",
+    "files": [
+      "assets/img/therapist-brother.webp",
+      "assets/img/therapist-sister.webp"
+    ]
   }
 }
