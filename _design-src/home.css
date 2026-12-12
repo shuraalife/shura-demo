@@ -298,8 +298,16 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 @media (max-width:980px){.nhlines{display:none}}
 
 /* photo hero (hands) */
-.nhero.photo{background:#06122E url(assets/img/hero-hands.webp) right center/cover no-repeat}
-.nhero.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,38,119,.96) 0%,rgba(0,38,119,.82) 38%,rgba(0,38,119,.25) 65%,rgba(0,38,119,0) 100%);pointer-events:none}
-.nhero.photo .nhlines{opacity:.35}
-.nhero.photo .nhart{min-height:clamp(360px,38vw,520px)}
-@media (max-width:980px){.nhero.photo{background-position:70% center}.nhero.photo::before{background:linear-gradient(180deg,rgba(0,38,119,.95) 0%,rgba(0,38,119,.8) 55%,rgba(0,38,119,.3) 100%)}.nhero.photo .nhart{min-height:300px}}
+.nhero.photo{background:#002677}
+.nhero.photo::after{content:"";position:absolute;top:0;bottom:0;right:0;width:62%;background:url(assets/img/hero-hands.webp) 70% center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%);pointer-events:none}
+.nhero.photo .nhgrid{z-index:1}
+.nhero.photo .nhlines{opacity:.25}
+.nhero.photo .nhart{align-self:stretch;min-height:clamp(380px,40vw,560px)}
+.nhero.photo .ncard.nblue{top:8%;left:-2%;right:auto;bottom:auto}
+.nhero.photo .ncard.npink{bottom:8%;left:-2%;right:auto;top:auto}
+@media (max-width:980px){
+  .nhero.photo::after{top:auto;left:0;width:100%;height:340px;background-position:center 40%;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 40%);mask-image:linear-gradient(180deg,transparent 0,#000 40%)}
+  .nhero.photo .nhart{min-height:300px;max-width:none}
+  .nhero.photo .ncard.nblue{top:40px;bottom:auto;right:0;left:auto}
+  .nhero.photo .ncard.npink{bottom:20px;left:0;right:auto;top:auto}
+}
