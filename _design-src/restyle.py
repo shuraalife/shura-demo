@@ -139,9 +139,40 @@ def therapists_cards(s):
     s = s.replace(old, "const tlist = matched.map(p => ({ name: p.name, role: String(p.role || '').split(' · ')[0], mode: String(p.role || '').split(' · ')[1] || 'Online', ph: /assets\\/img\\/therapist-/.test(String(p.img || '')) ? 'ph' : '', chipList: (p.chips || []).slice(0, 3).map(c => ({ c: c })), line: p.line,")
     return s
 
-GL_ABOUT = {'Confidential & secure': 'lock.svg', 'Faith-integrated': 'puzzle.svg', 'Qualified professionals': 'check-mark.svg', 'Culturally sensitive': 'share-4.svg'}
+GL_ABOUT = {'Confidential & secure': 'lock.svg', 'Faith-integrated': 'scroll.svg', 'Qualified professionals': 'verified-badge.webp', 'Culturally sensitive': 'worldwide-location.webp'}
+GL_VALUES = {'Rahmah': 'like', 'Amanah': 'lock', 'Ihsan': 'guarantee', 'Inclusivity': 'worldwide-location'}
+GL_PARTNER = {'Purpose-driven practice': 'light', 'Seamless & secure platform': 'security-checked', 'Flexible & autonomous': 'calendar', 'Professional community': 'handshake'}
+GL_HELP = {'Contact us': 'speech-bubble', 'Grievances &amp; your data': 'security-checked', 'Cancellations &amp; refunds': 'calendar'}
 def glass_icons(f, s):
     import re as _re
+    if f == 'about.html':
+        for t, ic in GL_VALUES.items():
+            k = "{ t: '" + t + "', "
+            assert s.count(k) == 1, t
+            s = s.replace(k, k + "gi: 'assets/img/icons/" + ic + (".svg" if ic == 'lock' else ".webp") + "', ")
+        old = '<strong style="font-family: Lora, serif; font-size: 22px; color: #EDB766">{{v.t}}</strong>'
+        assert s.count(old) == 1, 'values'
+        s = s.replace(old, '<img class="glimg1 vic" src="{{v.gi}}" alt="" width="56" height="56">' + old)
+    if f == 'for-therapists.html':
+        for t, ic in GL_PARTNER.items():
+            k = "t: '" + t + "', "
+            assert s.count(k) == 1, t
+            s = s.replace(k, k + "gi: 'assets/img/icons/" + ic + ".webp', ")
+        old = '<div style="padding: 22px; border-radius: 22px; background: {{t.surfaceSolid}}; display: flex; flex-direction: column; gap: 6px"><strong style="font-size: 16px">{{b.t}}</strong>'
+        assert s.count(old) == 1, 'partner'
+        s = s.replace(old, old.replace('<strong', '<img class="glimg1 vic" src="{{b.gi}}" alt="" width="52" height="52"><strong'))
+    if f == 'help.html':
+        for t, ic in GL_HELP.items():
+            k = '<strong style="font-size: 18px">' + t + '</strong>'
+            assert s.count(k) == 1, t
+            s = s.replace(k, '<img class="glimg1 vic" src="assets/img/icons/' + ic + '.webp" alt="" width="52" height="52">' + k)
+    if f == 'calm-corner.html':
+        old = "GROW.map(([id, k, tt, d, cta]) => ({ k, t: tt, d,"
+        assert s.count(old) == 1, 'grow'
+        s = s.replace(old, "GROW.map(([id, k, tt, d, cta]) => ({ k, t: tt, d, gi: 'assets/img/icons/w-' + id + '.webp',")
+        old = '<span style="font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: {{t.accent}}">{{w.k}}</span>'
+        assert s.count(old) == 1, 'grow tpl'
+        s = s.replace(old, '<img class="glimg1 vic" src="{{w.gi}}" alt="" width="56" height="56">' + old)
     if f == 'about.html':
         for t, ic in GL_ABOUT.items():
             k = "{ t: '" + t + "', "
@@ -156,12 +187,6 @@ def glass_icons(f, s):
         s, n = _re.subn(r'background: \{\{t\.surfaceSolid\}\}; (display: flex; align-items: center; justify-content: center; color: \{\{t\.accent\}\}")><svg[^>]*><path d="\{\{g\.icon\}\}"></path></svg>',
                         lambda m: 'background: transparent; ' + m.group(1) + '><img src="{{g.gimg}}" alt="" width="52" height="52" class="glimg1">', s)
         assert n == 1, 'game icon'
-    if f == 'welcome.html':
-        a = s.index('<sc-for list="{{trust}}"'); b = s.index('</sc-for>', a)
-        seg = s[a:b]
-        seg2, n = _re.subn(r'<svg\b[^>]*>.*?</svg>', '<img src="assets/img/icons/security-checked.webp" alt="" width="24" height="24" style="flex: none; margin-top: -1px" class="glimg1">', seg, count=1, flags=_re.S)
-        assert n == 1, 'welcome shields'
-        s = s[:a] + seg2 + s[b:]
     return s
 
 SAKINA = [('#1E2522', '#143C9E'), ('#2F5D50', '#8F485C'), ('stroke="#EDB766"', 'stroke="#FFFFFF"'), ('#F4EFE8', '#FFFFFF'), ('#FBF8F3', '#F7F9FE'), ('#E2D9CA', '#C4C5D4'), ('#D3C9B8', '#C4C5D4')]

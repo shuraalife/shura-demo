@@ -244,6 +244,9 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 .glimg img,.gicon>img.glimg1{width:100%;height:100%}
 .glimg img,img.glimg1{display:block;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,38,119,.16));transition:transform .4s cubic-bezier(.3,1.5,.6,1)}
 *:hover>.glimg img,*:hover>.gicon>img.glimg1,button:hover img.glimg1{transform:translateY(-3px) rotate(-4deg) scale(1.06)}
+
+img.vic{width:52px;height:52px;margin-bottom:6px}
+.dust img.vic{width:56px;height:56px;margin:0 auto 4px;filter:drop-shadow(0 8px 16px rgba(0,0,30,.35))}
 </style>
 <script src="assets/entry.js"></script>
 </head>
@@ -347,7 +350,7 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px">
       <sc-for list="{{values}}" as="v" hint-placeholder-count="4">
         <div class="dust" style="padding: 26px 14px; border-radius: 22px; background: rgba(255,255,255,.07); display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center">
-          <strong style="font-family: Lora, serif; font-size: 22px; color: #FFFFFF">{{v.t}}</strong>
+          <img class="glimg1 vic" src="{{v.gi}}" alt="" width="56" height="56"><strong style="font-family: Lora, serif; font-size: 22px; color: #FFFFFF">{{v.t}}</strong>
           <span style="font-size: 14px; opacity: .8">{{v.en}}</span>
         </div>
       </sc-for>
@@ -991,9 +994,9 @@ class Component extends DCLogic {
     ];
     const approach = [
       { t: 'Confidential & secure', gi: 'assets/img/icons/lock.svg', d: 'Your privacy is a sacred trust. Our platform is secure and all sessions are confidential.', bg: P[1], icon: 'm438-338 226-226-57-57-169 169-84-84-57 57 141 141Zm42 258q-139-35-229.5-159.5T160-516v-244l320-120 320 120v244q0 152-90.5 276.5T480-80Zm0-84q104-33 172-132t68-220v-189l-240-90-240 90v189q0 121 68 220t172 132Zm0-316Z' },
-      { t: 'Faith-integrated', gi: 'assets/img/icons/puzzle.svg', d: 'We integrate Islamic principles with evidence-based psychology for holistic healing.', bg: P[0], icon: 'M504-465Zm20 385H420l20-12.5q20-12.5 43.5-28t43.5-28l20-12.5q81-6 149.5-49T805-325q-86-8-163-43.5T504-465q-61-61-97-138t-43-163q-77 43-120.5 118.5T200-484v12l-12 5.5q-12 5.5-26.5 11.5T135-443.5l-12 5.5q-2-11-2.5-23t-.5-23q0-146 93-257.5T450-880q-18 99 11 193.5T561-521q71 71 165.5 100T920-410q-26 144-138 237T524-80Zm-284-80h180q25 0 42.5-17.5T480-220q0-25-17-42.5T422-280h-52l-20-48q-14-33-44-52.5T240-400q-50 0-85 34.5T120-280q0 50 35 85t85 35Zm0 80q-83 0-141.5-58.5T40-280q0-83 58.5-141.5T240-480q60 0 109.5 32.5T423-360q57 2 97 42.5t40 97.5q0 58-41 99t-99 41H240Z' },
-      { t: 'Qualified professionals', gi: 'assets/img/icons/check-mark.svg', d: 'All our therapists are licensed, experienced, and share our commitment to your well-being.', bg: P[3], icon: 'M595-355q-35-35-35-85t35-85q35-35 85-35t85 35q35 35 35 85t-35 85q-35 35-85 35t-85-35Zm113.5-56.5Q720-423 720-440t-11.5-28.5Q697-480 680-480t-28.5 11.5Q640-457 640-440t11.5 28.5Q663-400 680-400t28.5-11.5ZM440-40v-116q0-21 10-39.5t28-29.5q32-19 67.5-31.5T618-275l62 75 62-75q37 6 72 18.5t67 31.5q18 11 28.5 29.5T920-156v116H440Zm79-80h123l-54-66q-18 5-35 13t-34 17v36Zm199 0h122v-36q-16-10-33-17.5T772-186l-54 66Zm-76 0Zm76 0Zm-518 0q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v200q-16-20-35-38t-45-24v-138H200v560h166q-3 11-4.5 22t-1.5 22v36H200Zm80-480h280q26-20 57-30t63-10v-40H280v80Zm0 160h200q0-21 4.5-41t12.5-39H280v80Zm0 160h138q11-9 23.5-16t25.5-13v-51H280v80Zm-80 80v-560 137-17 440Zm480-240Z' },
-      { t: 'Culturally sensitive', gi: 'assets/img/icons/share-4.svg', d: 'We understand the cultural and spiritual context of Muslim communities around the world.', bg: P[2], icon: 'M40-160v-160q0-34 23.5-57t56.5-23h131q20 0 38 10t29 27q29 39 71.5 61t90.5 22q49 0 91.5-22t70.5-61q13-17 30.5-27t36.5-10h131q34 0 57 23t23 57v160H640v-91q-35 25-75.5 38T480-200q-43 0-84-13.5T320-252v92H40Zm440-160q-38 0-72-17.5T351-386q-17-25-42.5-39.5T253-440q22-37 93-58.5T480-520q63 0 134 21.5t93 58.5q-29 0-55 14.5T609-386q-22 32-56 49t-73 17ZM160-440q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T280-560q0 50-34.5 85T160-440Zm640 0q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T920-560q0 50-34.5 85T800-440ZM480-560q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T600-680q0 50-34.5 85T480-560Z' }
+      { t: 'Faith-integrated', gi: 'assets/img/icons/scroll.svg', d: 'We integrate Islamic principles with evidence-based psychology for holistic healing.', bg: P[0], icon: 'M504-465Zm20 385H420l20-12.5q20-12.5 43.5-28t43.5-28l20-12.5q81-6 149.5-49T805-325q-86-8-163-43.5T504-465q-61-61-97-138t-43-163q-77 43-120.5 118.5T200-484v12l-12 5.5q-12 5.5-26.5 11.5T135-443.5l-12 5.5q-2-11-2.5-23t-.5-23q0-146 93-257.5T450-880q-18 99 11 193.5T561-521q71 71 165.5 100T920-410q-26 144-138 237T524-80Zm-284-80h180q25 0 42.5-17.5T480-220q0-25-17-42.5T422-280h-52l-20-48q-14-33-44-52.5T240-400q-50 0-85 34.5T120-280q0 50 35 85t85 35Zm0 80q-83 0-141.5-58.5T40-280q0-83 58.5-141.5T240-480q60 0 109.5 32.5T423-360q57 2 97 42.5t40 97.5q0 58-41 99t-99 41H240Z' },
+      { t: 'Qualified professionals', gi: 'assets/img/icons/verified-badge.webp', d: 'All our therapists are licensed, experienced, and share our commitment to your well-being.', bg: P[3], icon: 'M595-355q-35-35-35-85t35-85q35-35 85-35t85 35q35 35 35 85t-35 85q-35 35-85 35t-85-35Zm113.5-56.5Q720-423 720-440t-11.5-28.5Q697-480 680-480t-28.5 11.5Q640-457 640-440t11.5 28.5Q663-400 680-400t28.5-11.5ZM440-40v-116q0-21 10-39.5t28-29.5q32-19 67.5-31.5T618-275l62 75 62-75q37 6 72 18.5t67 31.5q18 11 28.5 29.5T920-156v116H440Zm79-80h123l-54-66q-18 5-35 13t-34 17v36Zm199 0h122v-36q-16-10-33-17.5T772-186l-54 66Zm-76 0Zm76 0Zm-518 0q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v200q-16-20-35-38t-45-24v-138H200v560h166q-3 11-4.5 22t-1.5 22v36H200Zm80-480h280q26-20 57-30t63-10v-40H280v80Zm0 160h200q0-21 4.5-41t12.5-39H280v80Zm0 160h138q11-9 23.5-16t25.5-13v-51H280v80Zm-80 80v-560 137-17 440Zm480-240Z' },
+      { t: 'Culturally sensitive', gi: 'assets/img/icons/worldwide-location.webp', d: 'We understand the cultural and spiritual context of Muslim communities around the world.', bg: P[2], icon: 'M40-160v-160q0-34 23.5-57t56.5-23h131q20 0 38 10t29 27q29 39 71.5 61t90.5 22q49 0 91.5-22t70.5-61q13-17 30.5-27t36.5-10h131q34 0 57 23t23 57v160H640v-91q-35 25-75.5 38T480-200q-43 0-84-13.5T320-252v92H40Zm440-160q-38 0-72-17.5T351-386q-17-25-42.5-39.5T253-440q22-37 93-58.5T480-520q63 0 134 21.5t93 58.5q-29 0-55 14.5T609-386q-22 32-56 49t-73 17ZM160-440q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T280-560q0 50-34.5 85T160-440Zm640 0q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T920-560q0 50-34.5 85T800-440ZM480-560q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T600-680q0 50-34.5 85T480-560Z' }
     ];
 
     // ---- Therapist directory with working filters ----
@@ -1172,7 +1175,7 @@ class Component extends DCLogic {
     const hubMore = hubLeft > 0;
     const hubShowMore = () => this.setState({ hubN: S.hubN + 9 });
 
-    const values = [{ t: 'Rahmah', en: 'Compassion' }, { t: 'Amanah', en: 'Trust' }, { t: 'Ihsan', en: 'Excellence' }, { t: 'Inclusivity', en: 'Every Muslim welcome' }];
+    const values = [{ t: 'Rahmah', gi: 'assets/img/icons/like.webp', en: 'Compassion' }, { t: 'Amanah', gi: 'assets/img/icons/lock.svg', en: 'Trust' }, { t: 'Ihsan', gi: 'assets/img/icons/guarantee.webp', en: 'Excellence' }, { t: 'Inclusivity', gi: 'assets/img/icons/worldwide-location.webp', en: 'Every Muslim welcome' }];
     const trust = [
       { t: 'Encrypted and protected', d: 'Encrypted at rest and in transit, on secure servers.' },
       { t: 'Only your therapist', d: 'Database rules stop anyone else reading your notes.' },

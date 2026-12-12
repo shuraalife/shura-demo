@@ -8,19 +8,20 @@
   var DIST = 34, EASE = 'cubic-bezier(.2,0,0,1)';
   function fixed(el) { for (var n = el; n && n !== document.body; n = n.parentElement) { var p = getComputedStyle(n).position; if (p === 'fixed' || p === 'sticky') return true; } return false; }
   function targets() {
-    var root = document.getElementById('dc-root') || document.body, out = [];
-    var secs = root.querySelectorAll('main section, main > div, section, footer');
-    secs.forEach(function (sec) {
-      if (sec.closest(SKIP) && !sec.matches('footer')) return;
-      var box = sec.querySelector(':scope > .wrap, :scope > div') || sec;
-      Array.prototype.forEach.call(box.children, function (ch) {
-        if (ch.closest(SKIP) || ch.matches('sc-for,sc-if,script,style')) return;
-        var kids = Array.prototype.filter.call(ch.children, function (k) { return k.offsetHeight > 40; });
-        var cs = getComputedStyle(ch);
-        if (kids.length >= 3 && (cs.display.indexOf('grid') > -1 || cs.display.indexOf('flex') > -1) && !ch.matches('p,h1,h2,h3,ul.checks')) kids.forEach(function (k, i) { out.push([k, i]); });
-        else if (ch.offsetHeight > 0) out.push([ch, 0]);
-      });
-    });
+    var root = document.getElementById('dc-root') || document.body, out = [], H = innerHeight;
+    function skip(el) { return el.matches(SKIP) || el.closest(SKIP) || el.matches('sc-for,sc-if,script,style,template'); }
+    function isGrid(el) { var d = getComputedStyle(el).display; return d.indexOf('grid') > -1 || d.indexOf('flex') > -1; }
+    function kids(el) { return Array.prototype.filter.call(el.children, function (k) { return k.offsetHeight > 24 && !skip(k); }); }
+    function collect(el, depth) {
+      if (skip(el) || el.offsetHeight === 0) return;
+      var ks = kids(el);
+      // rows of cards: stagger each card
+      if (ks.length >= 3 && isGrid(el) && !el.matches('p,h1,h2,h3,ul.checks,nav,form') && ks.every(function (k) { return k.offsetHeight < H * 0.6; })) { ks.forEach(function (k, i) { out.push([k, i]); }); return; }
+      // large wrappers: go inside them
+      if (depth < 8 && ks.length >= 1 && ((el.offsetHeight > H * 0.5 && (ks.length >= 2 || ks[0].offsetHeight > H * 0.3)) || (el.matches('section,main,.wrap,.sec,.band') && (ks.length >= 2 || ks[0].offsetHeight > 60)))) { ks.forEach(function (k) { collect(k, depth + 1); }); return; }
+      out.push([el, 0]);
+    }
+    kids(root).forEach(function (k) { collect(k, 0); });
     return out;
   }
   function hide(el, fromTop) {

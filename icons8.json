@@ -10,11 +10,26 @@
     "color": "native (colour pack)",
     "note": "Illustrative icons only. Small UI controls (menus, chevrons, play, calendar, checks) stay on Material Symbols Outlined glyphs; colour glass packs turn to mud at 16-24px. moon/envelope/idcard come from the supplied 3D glass set and sit only in standalone spots.",
     "items": {
+      "approval": {
+        "file": "assets/img/icons/approval.webp"
+      },
+      "ask-question": {
+        "file": "assets/img/icons/ask-question.webp"
+      },
+      "baby": {
+        "file": "assets/img/icons/baby.webp"
+      },
+      "calendar": {
+        "file": "assets/img/icons/calendar.webp"
+      },
       "check-mark": {
         "file": "assets/img/icons/check-mark.svg"
       },
       "children-faces": {
         "file": "assets/img/icons/children-faces.webp"
+      },
+      "children": {
+        "file": "assets/img/icons/children.webp"
       },
       "collaboration": {
         "file": "assets/img/icons/collaboration.webp"
@@ -27,6 +42,9 @@
       },
       "experiment-trial": {
         "file": "assets/img/icons/experiment-trial.webp"
+      },
+      "forest": {
+        "file": "assets/img/icons/forest.webp"
       },
       "g-breathe": {
         "file": "assets/img/icons/g-breathe.webp"
@@ -49,11 +67,20 @@
       "gender-neutral-user": {
         "file": "assets/img/icons/gender-neutral-user.webp"
       },
+      "guarantee": {
+        "file": "assets/img/icons/guarantee.webp"
+      },
       "hand-planting": {
         "file": "assets/img/icons/hand-planting.webp"
       },
+      "handshake": {
+        "file": "assets/img/icons/handshake.webp"
+      },
       "idcard": {
         "file": "assets/img/icons/idcard.webp"
+      },
+      "leaf": {
+        "file": "assets/img/icons/leaf.webp"
       },
       "light": {
         "file": "assets/img/icons/light.webp"
@@ -73,8 +100,14 @@
       "parent-guardian": {
         "file": "assets/img/icons/parent-guardian.webp"
       },
+      "positive-dynamic": {
+        "file": "assets/img/icons/positive-dynamic.webp"
+      },
       "puzzle": {
         "file": "assets/img/icons/puzzle.svg"
+      },
+      "scales": {
+        "file": "assets/img/icons/scales.webp"
       },
       "scroll": {
         "file": "assets/img/icons/scroll.svg"
@@ -85,8 +118,35 @@
       "share-4": {
         "file": "assets/img/icons/share-4.svg"
       },
+      "soil": {
+        "file": "assets/img/icons/soil.webp"
+      },
+      "sort": {
+        "file": "assets/img/icons/sort.webp"
+      },
       "speech-bubble": {
         "file": "assets/img/icons/speech-bubble.webp"
+      },
+      "user-male-circle": {
+        "file": "assets/img/icons/user-male-circle.webp"
+      },
+      "verified-badge": {
+        "file": "assets/img/icons/verified-badge.webp"
+      },
+      "w-check": {
+        "file": "assets/img/icons/w-check.webp"
+      },
+      "w-goals": {
+        "file": "assets/img/icons/w-goals.webp"
+      },
+      "w-quiz": {
+        "file": "assets/img/icons/w-quiz.webp"
+      },
+      "waxing-crescent": {
+        "file": "assets/img/icons/waxing-crescent.webp"
+      },
+      "worldwide-location": {
+        "file": "assets/img/icons/worldwide-location.webp"
       }
     }
   },
