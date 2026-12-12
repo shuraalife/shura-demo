@@ -323,6 +323,28 @@ footer.ft .brand img,.ft .ftb img{filter:brightness(0) invert(1)}
 .brand span{display:flex;flex-direction:column;align-items:stretch;line-height:1;font-size:26px}
 .brand span::after{content:"HEART \00B7  MIND \00B7  FAITH";display:block;width:0;min-width:100%;margin-top:.28em;font-family:'Instrument Sans',system-ui,sans-serif;font-size:.31em;font-weight:600;letter-spacing:.1em;color:#3F5493;text-align:justify;text-align-last:justify}
 footer.ft .brand span::after{color:#C9CFF0}
+
+/* ===== Therapist card v3: soft lavender card, arch avatar, divider, big CTA ===== */
+.th2{grid-template-columns:168px minmax(0,1fr)!important;grid-template-rows:auto!important;gap:0 0!important;padding:28px!important;border-radius:32px!important;background:linear-gradient(135deg,#FBF9FF 0%,#F1F2FF 55%,#EAEDFF 100%)!important;border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 22px 50px rgba(60,70,170,.12),inset 0 1px 0 #fff!important;align-items:stretch}
+.th2img{align-self:start;width:150px!important;height:190px!important;padding:8px;box-sizing:border-box;border-radius:76px 76px 20px 20px!important;background:linear-gradient(180deg,#9AA3E8 0%,#CBB9EA 60%,#F6D3E2 100%)!important;border:1px solid rgba(255,255,255,.85);box-shadow:0 10px 24px rgba(60,70,170,.16)}
+.th2img img{border-radius:70px 70px 14px 14px;object-position:50% 30%}
+.th2b{padding-left:30px!important;border-left:1px solid rgba(60,70,170,.16)!important;gap:12px!important}
+.th2top h2,.th2top h3{font-size:30px!important;letter-spacing:-.01em}
+.th2 .role{display:flex!important;align-items:center;gap:8px;margin-top:6px!important;font-size:17px!important;color:#3A4160!important}
+.th2 .role::before{content:"";width:20px;height:20px;flex:none;background:#143C9E;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9' r='6'/%3E%3Cpath d='M8.5 14 6.5 22l5.500-3 5.500 3-2-8'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='9' r='6'/%3E%3Cpath d='M8.5 14 6.5 22l5.500-3 5.500 3-2-8'/%3E%3C/svg%3E") center/contain no-repeat}
+.th2on{padding:10px 18px!important;font-size:15px!important;background:#DDF3E4!important}
+.th2b p{font-size:17px!important;color:#2F3652!important}
+.th2chips li{padding:9px 18px!important;font-size:15px!important;background:rgba(150,160,235,.18)!important;color:#1B2A6B!important}
+.th2f{grid-column:2!important;border-top:0!important;padding:18px 0 0 30px!important;justify-content:flex-end!important}
+.th2btn{padding:16px 30px!important;font-size:17px!important;border-radius:999px;background:#17306F!important;box-shadow:0 12px 26px rgba(23,48,111,.28)}
+@media (max-width:700px){
+  .th2{grid-template-columns:96px minmax(0,1fr)!important;padding:18px!important}
+  .th2img{width:88px!important;height:112px!important;padding:5px;border-radius:44px 44px 14px 14px!important}
+  .th2img img{border-radius:40px 40px 10px 10px}
+  .th2b{padding-left:0!important;border-left:0!important}
+  .th2top h2,.th2top h3{font-size:22px!important}
+  .th2f{grid-column:1 / -1!important;padding-left:0!important}
+}
 </style>
 <script src="assets/entry.js"></script>
 </head>
@@ -428,7 +450,7 @@ footer.ft .brand span::after{color:#C9CFF0}
   <span role="status" style="font-size: 14px; color: {{t.muted}}">{{tcount}}</span>
   <div class="thgrid2">
     <sc-for list="{{tlist}}" as="p" hint-placeholder-count="2">
-      <article class="th2"><span class="th2img" data-ph="{{p.ph}}"><img src="{{p.img}}" alt="{{p.alt}}" width="640" height="620" loading="lazy"></span><div class="th2b"><div class="th2top"><div><h2>{{p.name}}</h2><span class="role">{{p.role}}</span></div><span class="th2on"><i aria-hidden="true"></i>{{p.mode}}</span></div><p>{{p.line}}</p><ul class="th2chips" aria-label="Specialities"><sc-for list="{{p.chipList}}" as="c" hint-placeholder-count="2"><li>{{c.c}}</li></sc-for></ul></div><div class="th2f"><a href="book-a-session.html" onClick="{{p.book}}" class="btn navy th2btn"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" height="20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 10h14v2h2V6c0-1.1-.9-2-2-2h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h7v-2H5zm0-4h14v2H5zm17.84 10.28-.71.71-2.12-2.12.71-.71a.996.996 0 0 1 1.41 0l.71.71c.39.39.39 1.02 0 1.41m-3.54-.7 2.12 2.12-5.3 5.3H14v-2.12z"></path></svg>Book appointment</a></div></article>
+      <article class="th2"><span class="th2img" data-ph="{{p.ph}}"><img src="{{p.img}}" alt="{{p.alt}}" width="640" height="620" loading="lazy"></span><div class="th2b"><div class="th2top"><div><h2>{{p.name}}</h2><span class="role">{{p.role}}</span></div><span class="th2on"><i aria-hidden="true"></i>{{p.mode}}</span></div><p>{{p.line}}</p><ul class="th2chips" aria-label="Specialities"><sc-for list="{{p.chipList}}" as="c" hint-placeholder-count="2"><li>{{c.c}}</li></sc-for></ul></div><div class="th2f"><a href="book-a-session.html" onClick="{{p.book}}" class="btn navy th2btn"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" height="20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 10h14v2h2V6c0-1.1-.9-2-2-2h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h7v-2H5zm0-4h14v2H5zm17.84 10.28-.71.71-2.12-2.12.71-.71a.996.996 0 0 1 1.41 0l.71.71c.39.39.39 1.02 0 1.41m-3.54-.7 2.12 2.12-5.3 5.3H14v-2.12z"></path></svg>Book appointment <span aria-hidden="true">→</span></a></div></article>
     </sc-for>
   </div>
   <sc-if value="{{tnone}}" hint-placeholder-val="{{ false }}">
