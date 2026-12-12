@@ -250,6 +250,14 @@ def do(f):
             s = s.replace(anchor, HDRVALS + '    return Object.assign(v2, nlVals, calmVals, userVals, {')
     if f == 'services.html':
         s = services_photos(s)
+
+        # star-shaped hero -> rounded photo card in the current theme
+        import re as _re2
+        s, n1 = _re2.subn(r'<svg class="starspin".*?</svg>', '', s, count=1, flags=_re2.S)
+        old = '<div style="position: absolute; inset: 0; filter: drop-shadow({{t.heroDrop}})"><div style="width: 100%; height: 100%; clip-path: url(#star8); background: linear-gradient(160deg, #F4D9A0, #B98C45); padding: 5px; box-sizing: border-box"><div class="herorot" style="position: relative; width: 100%; height: 100%; clip-path: url(#star8)">'
+        n2 = s.count(old)
+        s = s.replace(old, '<div class="svhero" style="position: absolute; inset: 0"><div class="svframe"><div class="herorot" style="position: relative; width: 100%; height: 100%; border-radius: 24px; overflow: hidden">')
+        assert n1 == 1 and n2 == 1, ('services hero', n1, n2)
         s = s.replace('<h3 style="margin: 0; font-family: Lora, serif; font-size: 28px; font-weight: 600">{{svc.t}}</h3>', '<h2 style="margin: 0; font-family: Lora, serif; font-size: 28px; font-weight: 600">{{svc.t}}</h2>')
     if f == 'therapists.html': s = therapists_cards(s)
     s = fix_alts(s)
