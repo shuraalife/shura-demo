@@ -419,3 +419,7 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
   html:not(.rv-bq) .bq .quote{opacity:0;transform:translateY(10px)}
   .bq .quote{transition:opacity .8s ease .2s,transform .8s ease .2s}
 }
+/* therapist grid: centre however many cards there are */
+.thgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),380px));justify-content:center}
+@media (max-width:980px){.thgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),380px))}}
+@media (max-width:600px){.thgrid{grid-template-columns:1fr}}

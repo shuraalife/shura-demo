@@ -438,6 +438,10 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
   html:not(.rv-bq) .bq .quote{opacity:0;transform:translateY(10px)}
   .bq .quote{transition:opacity .8s ease .2s,transform .8s ease .2s}
 }
+/* therapist grid: centre however many cards there are */
+.thgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),380px));justify-content:center}
+@media (max-width:980px){.thgrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),380px))}}
+@media (max-width:600px){.thgrid{grid-template-columns:1fr}}
 </style>
 <style>.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 <script src="assets/dc-lite.js" defer></script>
@@ -597,7 +601,6 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
       <sc-for list="{{thCards}}" as="p" hint-placeholder-count="2">
         <article class="th"><img src="{{p.img}}" alt="{{p.alt}}" width="640" height="620"><div class="thb"><h3>{{p.name}}</h3><span class="role">{{p.role}}</span><p>{{p.line}}</p><div class="thf"><span>{{p.price}}</span><a href="book-a-session.html" onClick="{{p.book}}" class="btn navy sm">Book a session</a></div></div></article>
       </sc-for>
-      <a href="for-therapists.html" class="th join"><span class="ic" aria-hidden="true"><svg width="30" height="30" viewBox="0 -960 960 960" fill="currentColor"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"></path></svg></span><strong>Are you a Muslim therapist?</strong><span>Join Shura and support clients with faith-centred care.</span><span class="more">Apply to join →</span></a>
     </div>
   </div>
 </section>
@@ -1254,8 +1257,8 @@ class Component extends DCLogic {
 
     // ---- Therapist directory with working filters ----
     const THER = [
-      { name: 'Touseef', role: 'Licensed therapist · Online', line: 'Supports clients with CBT through faith-centered care.', img: 'assets/img/therapist-brother.webp', alt: 'Placeholder photo of a smiling bearded man in a white coat (not Touseef)', gender: 'Brother', type: ['Individual','Couple'], concern: ['Anxiety','Depression','Stress','Faith & doubts','Coping skills','Self-esteem','Sleep or insomnia','Spirituality','Career guidance','Men’s issues','Anger management','Internet addiction'], lang: ['English'], mode: ['Video'], fee: 1200, maghrib: true, chips: ['CBT','Individual','Video','English'] },
-      { name: 'Sister therapist (sample)', role: 'Sample profile · Online', line: 'Family, child and couple support with faith-sensitive care.', img: 'assets/img/therapist-sister.webp', alt: 'Placeholder photo of a smiling woman in a hijab and white coat', gender: 'Sister', type: ['Individual','Family','Child'], concern: ['Anxiety','Grief','Family conflict','Marital','Parenting','Premarital','Child issues','School issues','Pregnancy, prenatal and postpartum','Women’s issues','Relationship issues','Trauma','Infertility','Divorce'], lang: ['English','Arabic'], mode: ['Video','Audio'], fee: 1500, maghrib: false, chips: ['Family','Child','Audio','Arabic'] }
+      { name: 'Touseef', role: 'Licensed therapist · Online', line: 'Supports clients with CBT through faith-centered care.', img: 'assets/img/therapist-brother.webp', alt: 'Placeholder avatar until a photo is added', gender: 'Brother', type: ['Individual','Couple'], concern: ['Anxiety','Depression','Stress','Faith & doubts','Coping skills','Self-esteem','Sleep or insomnia','Spirituality','Career guidance','Men’s issues','Anger management','Internet addiction'], lang: ['English'], mode: ['Video'], fee: 1200, maghrib: true, chips: ['CBT','Individual','Video','English'] },
+      { name: 'Sister therapist (sample)', role: 'Sample profile · Online', line: 'Family, child and couple support with faith-sensitive care.', img: 'assets/img/therapist-sister.webp', alt: 'Placeholder avatar of a woman in a hijab until a photo is added', gender: 'Sister', type: ['Individual','Family','Child'], concern: ['Anxiety','Grief','Family conflict','Marital','Parenting','Premarital','Child issues','School issues','Pregnancy, prenatal and postpartum','Women’s issues','Relationship issues','Trauma','Infertility','Divorce'], lang: ['English','Arabic'], mode: ['Video','Audio'], fee: 1500, maghrib: false, chips: ['Family','Child','Audio','Arabic'] }
     ];
     THER[0].id = 'touseef'; THER[1].id = 'sister';
     SHURA.get('shura.liveExtra', []).forEach(x => { if (!THER.some(t => t.id === x.id)) THER.push({ id: x.id, name: x.name, role: x.role, line: x.line, img: x.gender === 'Sister' ? THER[1].img : THER[0].img, alt: 'Placeholder portrait', gender: x.gender, type: x.type, concern: x.concern, lang: x.langs, mode: x.mode, fee: x.fee, maghrib: false, chips: x.langs.slice(0, 2).concat(x.mode.slice(0, 1)) }); });
