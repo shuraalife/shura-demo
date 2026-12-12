@@ -113,7 +113,7 @@ BANPH = {
   'help.html': ('assets/img/ban-help.webp', 'Two people holding hands in quiet support'),
 }
 SVCIMG = {
-  'Individual therapy': ('svc-individual', 'A smiling woman in an olive hijab sitting at home on a sofa'),
+  'Individual therapy': ('svc-individual', 'A smiling man on a sofa talking on a video call from his laptop'),
   'Couple therapy': ('svc-couple', 'A husband and wife talking over tea at home'),
   'Family therapy': ('svc-family', 'A mother, father and young son sitting together at home'),
   'Child therapy': ('svc-child', 'A mother gently talking with her young daughter at home'),
