@@ -239,6 +239,11 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 }
 @media (prefers-reduced-motion:reduce){.th2on i{animation:none}}
 .thgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:24px}
+
+/* glassmorphism icons (Icons8) */
+.glimg img,.gicon>img.glimg1{width:100%;height:100%}
+.glimg img,img.glimg1{display:block;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,38,119,.16));transition:transform .4s cubic-bezier(.3,1.5,.6,1)}
+*:hover>.glimg img,*:hover>.gicon>img.glimg1,button:hover img.glimg1{transform:translateY(-3px) rotate(-4deg) scale(1.06)}
 </style>
 <script src="assets/entry.js"></script>
 </head>
@@ -331,7 +336,7 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
     <div role="group" class="gamegrid" aria-label="Choose an exercise" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px">
       <sc-for list="{{games}}" as="g" hint-placeholder-count="6">
         <button type="button" class="gamecard" onClick="{{g.pick}}" aria-pressed="{{g.on}}" style="text-align: left; padding: 18px; border-radius: 24px; border: 2px solid {{g.ring}}; background: {{t.surface}}; color: {{t.ink}}; display: flex; gap: 14px; align-items: center">
-          <span class="gicon" style="flex: none; width: 52px; height: 52px; border-radius: 16px; background: {{t.surfaceSolid}}; display: flex; align-items: center; justify-content: center; color: {{t.accent}}"><svg width="28" height="28" viewBox="0 -960 960 960" aria-hidden="true" fill="currentColor"><path d="{{g.icon}}"></path></svg></span>
+          <span class="gicon" style="flex: none; width: 52px; height: 52px; border-radius: 16px; background: transparent; display: flex; align-items: center; justify-content: center; color: {{t.accent}}"><img src="{{g.gimg}}" alt="" width="52" height="52" class="glimg1"></span>
           <span style="display: flex; flex-direction: column; gap: 3px; min-width: 0"><strong style="font-size: 16px">{{g.t}}</strong><span class="gamedesc" style="font-size: 13px; line-height: 1.45; color: {{t.ink2}}">{{g.d}}</span></span>
         </button>
       </sc-for>
@@ -1184,7 +1189,7 @@ class Component extends DCLogic {
       ['tasbih', 'Tasbih counter', 'A gentle digital tasbih for after ṣalāh or any quiet moment.', 'M419-80q-28 0-52.5-12T325-126L107-403l19-20q20-21 48-25t52 11l74 45v-328q0-17 11.5-28.5T340-760q17 0 29 11.5t12 28.5v472l-97-60 104 133q6 7 14 11t17 4h221q33 0 56.5-23.5T720-240v-160q0-17-11.5-28.5T680-440H461v-80h219q50 0 85 35t35 85v160q0 66-47 113T640-80H419ZM167-620q-13-22-20-47.5t-7-52.5q0-83 58.5-141.5T340-920q83 0 141.5 58.5T540-720q0 27-7 52.5T513-620l-69-40q8-14 12-28.5t4-31.5q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 17 4 31.5t12 28.5l-69 40Zm335 280Z']
     ];
     const G = S.game;
-    const games = GAMES.map(g => ({ t: g[1], d: g[2], icon: g[3], on: G === g[0] ? 'true' : 'false', ring: G === g[0] ? t.gold : 'transparent', pick: () => { if (this._bt) { clearInterval(this._bt); this._bt = null; } this.setState({ game: g[0], bOn: false, bPhase: 0 }); } }));
+    const games = GAMES.map(g => ({ t: g[1], d: g[2], icon: g[3], gimg: 'assets/img/icons/g-' + g[0] + '.webp', on: G === g[0] ? 'true' : 'false', ring: G === g[0] ? t.gold : 'transparent', pick: () => { if (this._bt) { clearInterval(this._bt); this._bt = null; } this.setState({ game: g[0], bOn: false, bPhase: 0 }); } }));
     const gameTitle = (GAMES.find(g => g[0] === G) || GAMES[0])[1];
     const mBefore = S.mBefore, mAfter = S.mAfter;
     const mNote = mAfter < mBefore ? 'Your anxiety came down by ' + (mBefore - mAfter) + '. Alḥamdulillāh.' : mAfter > mBefore ? 'That’s okay. Try a different exercise, or talk to one of our therapists.' : 'Rate how you feel now, do an exercise, then rate again.';

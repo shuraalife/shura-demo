@@ -139,6 +139,31 @@ def therapists_cards(s):
     s = s.replace(old, "const tlist = matched.map(p => ({ name: p.name, role: String(p.role || '').split(' · ')[0], mode: String(p.role || '').split(' · ')[1] || 'Online', ph: /assets\\/img\\/therapist-/.test(String(p.img || '')) ? 'ph' : '', chipList: (p.chips || []).slice(0, 3).map(c => ({ c: c })), line: p.line,")
     return s
 
+GL_ABOUT = {'Confidential & secure': 'lock.svg', 'Faith-integrated': 'puzzle.svg', 'Qualified professionals': 'check-mark.svg', 'Culturally sensitive': 'share-4.svg'}
+def glass_icons(f, s):
+    import re as _re
+    if f == 'about.html':
+        for t, ic in GL_ABOUT.items():
+            k = "{ t: '" + t + "', "
+            if s.count(k) == 1: s = s.replace(k, k + "gi: 'assets/img/icons/" + ic + "', ")
+        s, n = _re.subn(r'<span style="width: 50px; height: 50px; border-radius: 16px; background: \{\{a\.bg\}\};([^"]*)"><svg[^>]*><path d="\{\{a\.icon\}\}"></path></svg></span>',
+                        lambda m: '<span class="glimg" style="width: 54px; height: 54px;' + m.group(1) + '"><img src="{{a.gi}}" alt="" width="54" height="54"></span>', s)
+        assert n == 1, 'about icon'
+    if f == 'calm-corner.html':
+        old = "GAMES.map(g => ({ t: g[1], d: g[2], icon: g[3],"
+        assert s.count(old) == 1, 'games map'
+        s = s.replace(old, "GAMES.map(g => ({ t: g[1], d: g[2], icon: g[3], gimg: 'assets/img/icons/g-' + g[0] + '.webp',")
+        s, n = _re.subn(r'background: \{\{t\.surfaceSolid\}\}; (display: flex; align-items: center; justify-content: center; color: \{\{t\.accent\}\}")><svg[^>]*><path d="\{\{g\.icon\}\}"></path></svg>',
+                        lambda m: 'background: transparent; ' + m.group(1) + '><img src="{{g.gimg}}" alt="" width="52" height="52" class="glimg1">', s)
+        assert n == 1, 'game icon'
+    if f == 'welcome.html':
+        a = s.index('<sc-for list="{{trust}}"'); b = s.index('</sc-for>', a)
+        seg = s[a:b]
+        seg2, n = _re.subn(r'<svg\b[^>]*>.*?</svg>', '<img src="assets/img/icons/security-checked.webp" alt="" width="24" height="24" style="flex: none; margin-top: -1px" class="glimg1">', seg, count=1, flags=_re.S)
+        assert n == 1, 'welcome shields'
+        s = s[:a] + seg2 + s[b:]
+    return s
+
 SAKINA = [('#1E2522', '#143C9E'), ('#2F5D50', '#8F485C'), ('stroke="#EDB766"', 'stroke="#FFFFFF"'), ('#F4EFE8', '#FFFFFF'), ('#FBF8F3', '#F7F9FE'), ('#E2D9CA', '#C4C5D4'), ('#D3C9B8', '#C4C5D4')]
 
 def head_fix(s):
@@ -201,6 +226,7 @@ def do(f):
     if f == 'services.html': s = services_photos(s)
     if f == 'therapists.html': s = therapists_cards(s)
     s = fix_alts(s)
+    s = glass_icons(f, s)
     s = light_only(s)
     s = recolor(s)
     if f in STAFF:

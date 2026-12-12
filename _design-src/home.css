@@ -522,3 +522,8 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 .ftiles li:hover .g3 img,.fcard:hover .g3 img{transform:translateY(-3px) rotate(-4deg) scale(1.06)}
 .fcard.cobalt .g3 img,.fcard.navyc .g3 img{filter:drop-shadow(0 8px 16px rgba(0,0,30,.35))}
 .fcard.cobalt .gi.g3,.fcard.navyc .gi.g3{padding:7px;box-sizing:border-box;border-radius:18px!important;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(236,240,255,.85))!important;box-shadow:inset 0 1px 1px #FFF,0 10px 24px rgba(0,0,30,.28)!important}.fcard.cobalt .g3 img,.fcard.navyc .g3 img{filter:none}
+
+/* journey + service badges: Icons8 glass */
+.jic.g3{width:56px;height:56px;border-radius:0!important}
+.jst.s3 .jic.g3 img{filter:drop-shadow(0 8px 16px rgba(0,0,30,.4))}
+.svcard.sv2 .ic.g3{width:58px;height:58px;padding:6px;box-sizing:border-box;border-radius:18px!important;background:rgba(255,255,255,.92)!important;border:0!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 1px #FFF,0 10px 22px rgba(0,38,119,.18)!important}

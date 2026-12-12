@@ -239,6 +239,11 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 }
 @media (prefers-reduced-motion:reduce){.th2on i{animation:none}}
 .thgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:24px}
+
+/* glassmorphism icons (Icons8) */
+.glimg img,.gicon>img.glimg1{width:100%;height:100%}
+.glimg img,img.glimg1{display:block;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,38,119,.16));transition:transform .4s cubic-bezier(.3,1.5,.6,1)}
+*:hover>.glimg img,*:hover>.gicon>img.glimg1,button:hover img.glimg1{transform:translateY(-3px) rotate(-4deg) scale(1.06)}
 </style>
 <script src="assets/entry.js"></script>
 </head>
