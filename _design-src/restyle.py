@@ -114,8 +114,8 @@ BANPH = {
 }
 SVCIMG = {
   'Individual therapy': ('svc-individual', 'A smiling man on a sofa talking on a video call from his laptop'),
-  'Couple therapy': ('svc-couple', 'A husband and wife talking over tea at home'),
-  'Family therapy': ('svc-family', 'A mother, father and young son sitting together at home'),
+  'Couple therapy': ('svc-couple', 'A husband and wife looking at a laptop together at home'),
+  'Family therapy': ('svc-family', 'A mother, father and daughter sitting together with a laptop at home'),
   'Child therapy': ('svc-child', 'A mother gently talking with her young daughter at home'),
 }
 def services_photos(s):
