@@ -280,6 +280,11 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
 
 /* footer logo: white on navy */
 footer.ft .brand img,.ft .ftb img{filter:brightness(0) invert(1)}
+
+/* brand tagline under the wordmark */
+.brand span{display:flex;flex-direction:column;align-items:stretch;line-height:1;font-size:26px}
+.brand span::after{content:"HEART \00B7  MIND \00B7  FAITH";display:block;width:0;min-width:100%;margin-top:.28em;font-family:'Instrument Sans',system-ui,sans-serif;font-size:.31em;font-weight:600;letter-spacing:.1em;color:#6B5A85;text-align:justify;text-align-last:justify}
+footer.ft .brand span::after{color:#C9CFF0}
 </style>
 <script src="assets/entry.js"></script>
 </head>

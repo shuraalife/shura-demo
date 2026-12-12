@@ -608,6 +608,11 @@ img[src="assets/img/first-step.webp"]{object-position:50% 62%}
 
 /* footer logo: white on navy */
 footer.ft .brand img,.ft .ftb img{filter:brightness(0) invert(1)}
+
+/* brand tagline under the wordmark */
+.brand span{display:flex;flex-direction:column;align-items:stretch;line-height:1;font-size:26px}
+.brand span::after{content:"HEART \00B7  MIND \00B7  FAITH";display:block;width:0;min-width:100%;margin-top:.28em;font-family:'Instrument Sans',system-ui,sans-serif;font-size:.31em;font-weight:600;letter-spacing:.1em;color:#6B5A85;text-align:justify;text-align-last:justify}
+footer.ft .brand span::after{color:#C9CFF0}
 </style>
 <style>.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 <script src="assets/dc-lite.js" defer></script>
