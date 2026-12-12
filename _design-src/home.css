@@ -586,3 +586,4 @@ img[src="assets/img/first-step.webp"]{object-position:50% 62%}
 #about .abtxt .body{margin-bottom:0}
 #about .abtxt .h2{margin-bottom:14px}
 @media (min-width:901px){#about .collage{justify-content:space-between}}
+.ctacard .ctas{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
