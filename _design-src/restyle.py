@@ -250,6 +250,25 @@ def do(f):
             anchor = 'return Object.assign(nlVals, calmVals, userVals, {'
             assert s.count(anchor) == 1, f
             s = s.replace(anchor, HDRVALS + '    return Object.assign(v2, nlVals, calmVals, userVals, {')
+    if f == 'get-started.html':
+        import re as _rg
+        CK = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>'
+        def head(icon, eyebrow_html):
+            return '<div class="gshead"><span class="gsic g3"><img src="assets/img/icons/' + icon + '" alt="" width="64" height="64"></span>' + eyebrow_html + '</div>'
+        def lst(items):
+            return '<ul class="gsck">' + ''.join('<li>' + CK + '<span>' + t + '</span></li>' for t in items) + '</ul>'
+        s, n1 = _rg.subn(r'<div class="herorot"[^>]*>.*?</div>\s*', '', s, count=1, flags=_rg.S)
+        s, n2 = _rg.subn(r'<img src="assets/img/empty-c.webp"[^>]*>\s*', '', s, count=1)
+        assert n1 == 1 and n2 == 1, 'gs imgs'
+        # eyebrows -> icon header
+        s, n3 = _rg.subn(r'(<span style="[^"]*text-transform: uppercase[^"]*">For clients</span>)', lambda m: head('like.webp', m.group(1)), s, count=1)
+        s, n4 = _rg.subn(r'(<span style="[^"]*text-transform: uppercase[^"]*">For therapists</span>)', lambda m: head('verified-badge.webp', m.group(1)), s, count=1)
+        assert n3 == 1 and n4 == 1, 'gs eyebrows'
+        s = s.replace(' Your first session is free.</p>', '</p>', 1)
+        s, n5 = _rg.subn(r'(<span style="margin-top: auto;[^"]*">Begin as a client →</span>)', lambda m: lst(['Your first session is free', 'Matched with a therapist who fits you', 'Private sessions by video or audio']) + m.group(1), s, count=1)
+        s, n6 = _rg.subn(r'(<span style="margin-top: auto;[^"]*">Continue as a therapist →</span>)', lambda m: lst(['For licensed mental health professionals', 'Set your own hours and session fees', 'Secure portal with two-step sign-in']) + m.group(1), s, count=1)
+        assert n5 == 1 and n6 == 1, 'gs lists'
+        s = s.replace('style="padding: 18px 18px 26px; border-radius: 32px;', 'class="gscard" style="padding: 18px 18px 26px; border-radius: 32px;')
     if f == 'services.html':
         assert s.count("concern: 'Anxiety', svc: 0,") == 1, 'svc state'
         s = s.replace("concern: 'Anxiety', svc: 0,", "concern: 'Anxiety', svc: (() => { try { const m = { individual: 0, couple: 1, family: 2, child: 3 }; const k = new URLSearchParams(location.search).get('type'); return (k in m) ? m[k] : 0; } catch (e) { return 0; } })(),")

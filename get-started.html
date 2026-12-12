@@ -303,6 +303,18 @@ img.vic{width:52px;height:52px;margin-bottom:6px}
 @media (prefers-reduced-motion:no-preference){.tfic{animation:tfPop .5s cubic-bezier(.3,1.5,.6,1)}}
 @keyframes tfPop{from{transform:scale(.7) rotate(-8deg);opacity:.4}to{transform:none;opacity:1}}
 #types{scroll-margin-top:104px}
+
+/* Get started: icon + checklist cards */
+#dc-root a.gscard{padding:34px 34px 34px!important;gap:0!important;transition:transform .2s ease,box-shadow .2s ease}
+#dc-root a.gscard:hover{transform:translateY(-3px);box-shadow:0 22px 50px rgba(0,38,119,.14)!important}
+#dc-root a.gscard>div{padding:0!important;gap:12px!important}
+.gshead{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.gsic{width:72px;height:72px;flex:none;display:grid;place-items:center;border-radius:20px;background:linear-gradient(145deg,#F3F5FF,#E6EBFF);box-shadow:inset 0 0 0 1px rgba(20,60,158,.08)}
+.gsic img{width:52px;height:52px;filter:drop-shadow(0 6px 12px rgba(20,40,120,.18))}
+.gsck{list-style:none;margin:8px 0 22px;padding:16px 0 0;border-top:1px solid rgba(0,38,119,.08);display:flex;flex-direction:column;gap:12px}
+.gsck li{display:flex;align-items:flex-start;gap:12px;font-size:16px;line-height:1.45;color:#1F2A44}
+.gsck svg{flex:none;width:26px;height:26px;padding:4px;border-radius:50%;background:#E8EDFF;color:#143C9E;box-sizing:border-box}
+a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
 </style>
 <script src="assets/entry.js"></script>
 </head>
@@ -381,25 +393,20 @@ img.vic{width:52px;height:52px;margin-bottom:6px}
     <p style="margin: 0; font-size: 18px; line-height: 1.6; color: {{t.ink2}}">Choose the path that fits you. Everything you share with Shura stays private.</p>
   </div>
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: stretch">
-    <a href="welcome.html" style="padding: 18px 18px 26px; border-radius: 32px; background: {{t.surface}}; box-shadow: {{t.shadow}}; display: flex; flex-direction: column; gap: 14px">
-      <div class="herorot" style="position: relative; width: 100%; aspect-ratio: 4 / 3; max-height: max(200px, calc(100vh - 570px)); border-radius: 22px; overflow: hidden">
-        <img src="assets/img/session-sister.webp" alt="A smiling woman in a hijab and headphones in an online session on her laptop" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-        <img class="rotb" src="assets/img/session-brother.webp" alt="A man at home on a video call on his laptop, talking calmly with his therapist" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
-      </div>
+    <a href="welcome.html" class="gscard" style="padding: 18px 18px 26px; border-radius: 32px; background: {{t.surface}}; box-shadow: {{t.shadow}}; display: flex; flex-direction: column; gap: 14px">
       <div style="flex: 1; padding: 0 10px; display: flex; flex-direction: column; gap: 10px">
-        <span style="font-size: 13px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: {{t.gold}}">For clients</span>
+        <div class="gshead"><span class="gsic g3"><img src="assets/img/icons/like.webp" alt="" width="64" height="64"></span><span style="font-size: 13px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: {{t.gold}}">For clients</span></div>
         <h2 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: clamp(26px, 3vw, 36px); line-height: 1.15">I’m looking for support</h2>
-        <p style="margin: 0; font-size: 16px; line-height: 1.65; color: {{t.ink2}}">Check in with your heart, see how sessions work, and find a Muslim therapist who understands you. Your first session is free.</p>
-        <span style="margin-top: auto; align-self: flex-start; padding: 14px 24px; border-radius: 999px; font-size: 15px; font-weight: 600; background: {{t.btn}}; color: {{t.btnInk}}; box-shadow: {{t.btnShadow}}; border: 0">Begin as a client →</span>
+        <p style="margin: 0; font-size: 16px; line-height: 1.65; color: {{t.ink2}}">Check in with your heart, see how sessions work, and find a Muslim therapist who understands you.</p>
+        <ul class="gsck"><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Your first session is free</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Matched with a therapist who fits you</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Private sessions by video or audio</span></li></ul><span style="margin-top: auto; align-self: flex-start; padding: 14px 24px; border-radius: 999px; font-size: 15px; font-weight: 600; background: {{t.btn}}; color: {{t.btnInk}}; box-shadow: {{t.btnShadow}}; border: 0">Begin as a client →</span>
       </div>
     </a>
-    <a href="for-therapists.html" style="padding: 18px 18px 26px; border-radius: 32px; background: {{t.surface}}; box-shadow: {{t.shadow}}; display: flex; flex-direction: column; gap: 14px">
-      <img src="assets/img/empty-c.webp" alt="An open diary with a pen beside a cup of tea and a sprig of leaves" style="width: 100%; aspect-ratio: 4 / 3; max-height: max(200px, calc(100vh - 570px)); object-fit: cover; border-radius: 22px">
+    <a href="for-therapists.html" class="gscard" style="padding: 18px 18px 26px; border-radius: 32px; background: {{t.surface}}; box-shadow: {{t.shadow}}; display: flex; flex-direction: column; gap: 14px">
       <div style="flex: 1; padding: 0 10px; display: flex; flex-direction: column; gap: 10px">
-        <span style="font-size: 13px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: {{t.gold}}">For therapists</span>
+        <div class="gshead"><span class="gsic g3"><img src="assets/img/icons/verified-badge.webp" alt="" width="64" height="64"></span><span style="font-size: 13px; font-weight: 600; letter-spacing: .6px; text-transform: uppercase; color: {{t.gold}}">For therapists</span></div>
         <h2 style="margin: 0; font-family: Lora, serif; font-weight: 600; font-size: clamp(26px, 3vw, 36px); line-height: 1.15">I’m a therapist</h2>
         <p style="margin: 0; font-size: 16px; line-height: 1.65; color: {{t.ink2}}">Join our network of faith-sensitive healers, or sign in to your therapist portal.</p>
-        <span style="margin-top: auto; align-self: flex-start; padding: 14px 24px; border-radius: 999px; font-size: 15px; font-weight: 600; background: {{t.btn}}; color: {{t.btnInk}}; box-shadow: {{t.btnShadow}}; border: 0">Continue as a therapist →</span>
+        <ul class="gsck"><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>For licensed mental health professionals</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Set your own hours and session fees</span></li><li><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Secure portal with two-step sign-in</span></li></ul><span style="margin-top: auto; align-self: flex-start; padding: 14px 24px; border-radius: 999px; font-size: 15px; font-weight: 600; background: {{t.btn}}; color: {{t.btnInk}}; box-shadow: {{t.btnShadow}}; border: 0">Continue as a therapist →</span>
       </div>
     </a>
   </div>
