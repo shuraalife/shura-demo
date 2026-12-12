@@ -630,3 +630,7 @@ footer.ft .brand span::after{color:#C9CFF0}
 .nhero.cv{min-height:clamp(600px,calc(100svh - 118px),820px)}
 .cvgrid{padding:64px 0}
 @media (max-width:980px){.cvgrid{padding:min(78vw,420px) 0 40px}}
+
+/* "healing." plain pink, no shimmer or underline */
+.nhero h1 .acc{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#FFD9E0!important;color:#FFD9E0!important;animation:none!important}
+.nhero h1 .acc::after{display:none!important;content:none!important}
