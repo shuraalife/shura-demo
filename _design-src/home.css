@@ -565,3 +565,4 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 .strip .fcard p{color:var(--mut)}
 .strip .fcard .gi.g3{padding:7px;box-sizing:border-box;border-radius:18px!important;background:linear-gradient(145deg,#F3F5FF,#E6EBFF)!important;box-shadow:inset 0 0 0 1px rgba(20,60,158,.08)!important}
 .strip .fcard .g3 img{filter:drop-shadow(0 6px 12px rgba(20,40,120,.18))}
+img[src="assets/img/first-step.webp"]{object-position:50% 62%}
