@@ -41,5 +41,6 @@ s=s.replace(anchor, V2+'    return Object.assign(v2, nlVals, calmVals, userVals,
 mount='  componentDidMount() { '
 assert s.count(mount)==1
 s=s.replace(mount, mount + "try { const H = document.documentElement; const all = () => { H.classList.add('jin'); ['ab','bq'].forEach(k => H.classList.add('rv-' + k)); }; const fl = () => { const el = document.querySelector('.jflow'); if (!el) return false; if (!('IntersectionObserver' in window)) { all(); return true; } const io = new IntersectionObserver((es) => { es.forEach(x => { if (!x.isIntersecting) return; const k = x.target.getAttribute('data-rv'); H.classList.add(k ? 'rv-' + k : 'jin'); io.unobserve(x.target); }); }, { threshold: 0.25 }); io.observe(el); document.querySelectorAll('[data-rv]').forEach(n => io.observe(n)); return true; }; if (!fl()) setTimeout(fl, 300); } catch (e) { document.documentElement.classList.add('jin', 'rv-ab', 'rv-bq'); } ", 1)
+s=s.replace("alt: 'Illustrated placeholder portrait", "alt: 'Placeholder portrait").replace("alt: 'Illustrated placeholder of a bearded brother counsellor'", "alt: 'Placeholder photo of a smiling bearded man in a white coat (not Touseef)'").replace("alt: 'Illustrated placeholder of a sister counsellor in hijab'", "alt: 'Placeholder photo of a smiling woman in a hijab and white coat'")
 open(D+'index.html','w').write(s)
 print('written', len(s))

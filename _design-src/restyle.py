@@ -99,6 +99,9 @@ ALTS = {
   '{{img.hub}}': 'An open book on a wooden stand, resting on a prayer rug in warm light',
 }
 def fix_alts(s):
+    s = s.replace("alt: 'Illustrated placeholder portrait", "alt: 'Placeholder portrait")
+    s = s.replace("alt: 'Illustrated placeholder of a bearded brother counsellor'", "alt: 'Placeholder photo of a smiling bearded man in a white coat (not Touseef)'")
+    s = s.replace("alt: 'Illustrated placeholder of a sister counsellor in hijab'", "alt: 'Placeholder photo of a smiling woman in a hijab and white coat'")
     for src, alt in ALTS.items():
         s = re.sub(r'(<img\b[^>]*src="' + re.escape(src) + r'"[^>]*?alt=")[^"]*"', lambda m: m.group(1) + alt + '"', s)
     return s
