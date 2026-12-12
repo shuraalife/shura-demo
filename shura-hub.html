@@ -397,7 +397,6 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
     </div>
     <div role="group" aria-label="Content type" style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{hubTabs}}" as="h" hint-placeholder-count="3"><button type="button" onClick="{{h.pick}}" aria-pressed="{{h.on}}" style="padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; border: 0; background: {{h.bg}}; color: {{h.ink}}">{{h.t}}</button></sc-for></div>
   </div>
-  <img src="{{img.hub}}" alt="An open book on a wooden stand, resting on a prayer rug in warm light" width="1600" height="687" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 687; object-fit: cover; border-radius: 28px">
   <sc-if value="{{hubIsVerses}}" hint-placeholder-val="{{ true }}">
     <div role="group" aria-label="Topics" style="display: flex; flex-wrap: wrap; gap: 8px">
       <sc-for list="{{hubTopics}}" as="tp" hint-placeholder-count="6"><button type="button" onClick="{{tp.pick}}" aria-pressed="{{tp.on}}" style="padding: 9px 15px; border-radius: 999px; font-size: 14px; font-weight: 600; border: 1px solid {{tp.border}}; background: {{tp.bg}}; color: {{tp.ink}}">{{tp.label}}</button></sc-for>

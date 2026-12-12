@@ -250,6 +250,15 @@ def do(f):
             anchor = 'return Object.assign(nlVals, calmVals, userVals, {'
             assert s.count(anchor) == 1, f
             s = s.replace(anchor, HDRVALS + '    return Object.assign(v2, nlVals, calmVals, userVals, {')
+    if f in ('shura-hub.html', 'calm-corner.html'):
+        import re as _rh
+        key = 'hub' if f == 'shura-hub.html' else 'calm'
+        s, nh = _rh.subn(r'\s*<img src="\{\{img\.' + key + r'\}\}"[^>]*>', '', s, count=1)
+        assert nh == 1, 'hero img ' + f
+        if f == 'calm-corner.html':
+            _row = '<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end">'
+            assert s.count(_row) == 1, 'calm row'
+            s = s.replace(_row, _row.replace('align-items: flex-end', 'align-items: center'))
     if f == 'get-started.html':
         import re as _rg
         CK = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>'

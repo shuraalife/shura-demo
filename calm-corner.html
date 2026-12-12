@@ -391,7 +391,7 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
 <div style="height: 28px" aria-hidden="true"></div>
 <section id="calm" style="max-width: 1240px; margin: 0 auto; padding: 0 28px 72px">
   <div style="padding: clamp(22px, 4vw, 44px); border-radius: 36px; background: {{t.calmBg}}; display: flex; flex-direction: column; gap: 26px">
-    <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end">
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: center">
       <div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 8px; max-width: 640px">
         
         <p style="margin: 0; font-size: 16px; line-height: 1.6; color: {{t.ink2}}">Short, free exercises rooted in dhikr and tawakkul. Rate how you feel before and after, and watch your anxiety meter come down. Nothing here is saved.</p>
@@ -403,7 +403,6 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
         <span role="status" style="font-size: 13px; line-height: 1.5; color: {{t.ink2}}">{{mNote}}</span>
       </div>
     </div>
-    <img src="{{img.calm}}" alt="A woman in a teal hijab raising her open palms in duʿā" width="1600" height="687" style="display: block; width: 100%; height: auto; aspect-ratio: 1600 / 687; max-height: max(180px, 30vh); object-fit: cover; object-position: center 60%; border-radius: 26px">
     <div role="group" class="gamegrid" aria-label="Choose an exercise" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px">
       <sc-for list="{{games}}" as="g" hint-placeholder-count="6">
         <button type="button" class="gamecard" onClick="{{g.pick}}" aria-pressed="{{g.on}}" style="text-align: left; padding: 18px; border-radius: 24px; border: 2px solid {{g.ring}}; background: {{t.surface}}; color: {{t.ink}}; display: flex; gap: 14px; align-items: center">
