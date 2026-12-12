@@ -66,7 +66,6 @@
   <svg class="nhlines" viewBox="0 0 1440 760" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><path d="M1010 -20 C 900 140, 1180 220, 1090 380 S 1260 640, 1460 600" fill="none" stroke="#FFFFFF" stroke-opacity=".75" stroke-width="2"></path><path d="M1180 -30 C 1110 90, 1350 160, 1300 300 S 1380 480, 1470 470" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2"></path><path d="M760 790 C 900 640, 1120 700, 1240 560" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="2"></path><circle cx="1262" cy="372" r="11" fill="#FFFFFF"></circle><circle cx="884" cy="132" r="6" fill="#FFFFFF" fill-opacity=".8"></circle></svg>
   <div class="wrap nhgrid">
     <div class="nhtxt">
-      <p class="nheye">Faith-centred mental healthcare</p>
       <h1 id="hero-title">Where faith meets <span class="acc">healing</span></h1>
       <hr class="nhrule">
       <p class="nhlead">Private, licensed counselling with Muslim therapists who honour both your emotional well-being and your spiritual core, without having to translate your values first.</p>
@@ -74,8 +73,6 @@
       <p class="nhnote"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m424-296 282-282-56-56-226 226-114-114-56 56 170 170Zm56 216q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"></path></svg>Your first session is free</p>
     </div>
     <div class="nhart">
-      <div class="ncard nblue"><span class="nic"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h480q33 0 56.5 23.5T720-720v180l160-160v440L720-420v180q0 33-23.5 56.5T640-160H160Zm0-80h480v-480H160v480Zm0 0v-480 480Z"></path></svg></span><span><small>Online sessions</small><strong>Video or audio, anywhere</strong></span></div>
-      <div class="ncard npink"><strong class="count" aria-hidden="true"></strong><span class="sronly">100%</span><small>Confidential sessions</small></div>
     </div>
   </div>
 </section>
@@ -113,7 +110,7 @@
     <div class="collage">
       <div class="vid">
         <sc-if value="{{vidOff}}" hint-placeholder-val="{{ true }}">
-          <button type="button" class="vidbtn" onClick="{{playVid}}" aria-label="Play our 1½-minute introduction video"><img src="assets/img/video-cover.webp" alt="" width="1280" height="720"><span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span><span class="vidcap">Discover Shura · 1½ minutes</span></button>
+          <button type="button" class="vidbtn" onClick="{{playVid}}" aria-label="Play our introduction video"><img src="assets/img/video-cover.webp" alt="" width="1280" height="720"><span class="play" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg></span><span class="vidcap">Discover Shura</span></button>
         </sc-if>
         <sc-if value="{{vidOn}}" hint-placeholder-val="{{ false }}"><video src="assets/video/shura-intro.mp4" controls autoplay playsinline aria-label="Discover Shura, our introduction video"></video></sc-if>
       </div>
@@ -133,7 +130,7 @@
 <!-- SERVICES (gradient band) -->
 <section class="band" aria-labelledby="sv-title">
   <div class="wrap">
-    <div class="bandhead"><div><p class="eyebrow dark">Our services</p><h2 id="sv-title" class="h2">Here for your mind, here for your heart</h2></div><p class="body">Online sessions by video or audio with licensed Muslim therapists, who bring Islamic values into care if you’d like them to.</p></div>
+    <div class="bandhead"><div><p class="eyebrow dark">Our services</p><h2 id="sv-title" class="h2">Here for your mind, here for your heart</h2></div></div>
     <div class="cards4">
       <sc-for list="{{svCards}}" as="s" hint-placeholder-count="4">
         <a href="services.html" class="svcard"><span class="ic" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24"><path d="{{s.icon}}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span><strong>{{s.t}}</strong><span class="d">{{s.d}}</span><span class="more">Learn more →</span></a>
@@ -145,7 +142,7 @@
 <!-- THERAPISTS -->
 <section class="sec" aria-labelledby="th-title">
   <div class="wrap">
-    <div class="rowhead"><div><p class="eyebrow">Our therapists</p><h2 id="th-title" class="h2">Meet the people who listen</h2></div><a href="therapists.html" class="btn outline">See all therapists</a></div>
+    <div class="rowhead"><div><p class="eyebrow">Our therapists</p><h2 id="th-title" class="h2">Find the right person to talk to</h2></div><a href="therapists.html" class="btn outline">See all therapists</a></div>
     <div class="thgrid">
       <sc-for list="{{thCards}}" as="p" hint-placeholder-count="2">
         <article class="th2"><span class="th2img" data-ph="{{p.ph}}"><img src="{{p.img}}" alt="{{p.alt}}" width="640" height="620" loading="lazy"></span><div class="th2b"><div class="th2top"><div><h3>{{p.name}}</h3><span class="role">{{p.role}}</span></div><span class="th2on"><i aria-hidden="true"></i>{{p.mode}}</span></div><p>{{p.line}}</p><ul class="th2chips" aria-label="Specialities"><sc-for list="{{p.chipList}}" as="c" hint-placeholder-count="2"><li>{{c.c}}</li></sc-for></ul></div><div class="th2f"><span class="th2price"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" height="20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M20 3h-1V1h-2v2H7V1H5v2H4c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2m0 18H4V10h16zm0-13H4V5h16z"></path></svg><span>From <strong>{{p.fee}}</strong> per session</span></span><a href="book-a-session.html" onClick="{{p.book}}" class="btn navy th2btn"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" height="20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 10h14v2h2V6c0-1.1-.9-2-2-2h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h7v-2H5zm0-4h14v2H5zm17.84 10.28-.71.71-2.12-2.12.71-.71a.996.996 0 0 1 1.41 0l.71.71c.39.39.39 1.02 0 1.41m-3.54-.7 2.12 2.12-5.3 5.3H14v-2.12z"></path></svg>Book appointment</a></div></article>
