@@ -595,3 +595,31 @@ footer.ft .brand img,.ft .ftb img{filter:brightness(0) invert(1)}
 .brand span{display:flex;flex-direction:column;align-items:stretch;line-height:1;font-size:26px}
 .brand span::after{content:"HEART \00B7  MIND \00B7  FAITH";display:block;width:0;min-width:100%;margin-top:.28em;font-family:'Instrument Sans',system-ui,sans-serif;font-size:.31em;font-weight:600;letter-spacing:.1em;color:#3F5493;text-align:justify;text-align-last:justify}
 footer.ft .brand span::after{color:#C9CFF0}
+
+/* ===== Hero v3: HD arch image + glass feature bar ===== */
+.nhero.cv{min-height:clamp(600px,calc(100svh - 118px),820px);display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;background:#0A1D5A url(assets/img/hero-hd.webp) 78% center/cover no-repeat}
+.nhero.cv::before{background:linear-gradient(90deg,rgba(6,20,70,.45) 0%,rgba(6,20,70,.12) 42%,rgba(6,20,70,0) 62%),linear-gradient(180deg,rgba(6,20,70,0) 70%,rgba(6,20,70,.5) 100%)}
+.cvgrid{flex:1;align-items:center;align-content:center;padding:48px 0 40px}
+.cvl{max-width:600px}
+.hpill{display:inline-block;margin:0 0 22px;padding:9px 18px;border:1px solid rgba(255,255,255,.65);border-radius:99px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.06)}
+.nhero.cv h1{font-size:clamp(44px,5.6vw,84px);line-height:1.02;margin:0 0 22px}
+.hsub{margin:0 0 14px;font-family:'Wix Madefor Display',system-ui,sans-serif;font-weight:600;font-size:clamp(20px,2vw,28px);line-height:1.3;color:#fff}
+.hlead{margin:0 0 30px;max-width:470px;font-size:17px;line-height:1.6;color:rgba(255,255,255,.9)}
+.nhero.cv .btn.white,.nhero.cv .btn.line{padding-left:26px;padding-right:26px}
+.hbar{position:relative;z-index:1;background:rgba(8,24,84,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid rgba(255,255,255,.14)}
+.hbgrid{display:grid;grid-template-columns:repeat(4,1fr);padding:0}
+.hbi{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:18px 22px;color:#fff;position:relative}
+.hbi+.hbi::before{content:"";position:absolute;left:0;top:22px;bottom:22px;width:1px;background:rgba(255,255,255,.2)}
+.hbi svg{color:#fff;opacity:.95;margin-bottom:4px}
+.hbi strong{font-family:'Wix Madefor Display',system-ui,sans-serif;font-size:16px;font-weight:700}
+.hbi span{font-size:14px;line-height:1.4;color:rgba(255,255,255,.78);max-width:200px}
+@media (max-width:980px){
+  .nhero.cv{min-height:0;background:#0A1D5A url(assets/img/hero-hd-m.webp) center top/100% auto no-repeat}
+  .nhero.cv::before{background:linear-gradient(180deg,rgba(6,20,70,0) 0%,rgba(6,20,70,0) 30%,rgba(10,29,90,.85) 52%,#0A1D5A 62%)}
+  .cvgrid{padding:min(78vw,420px) 0 28px}
+  .nhero.cv h1{font-size:min(11vw,52px)}
+  .hbgrid{grid-template-columns:1fr 1fr}
+  .hbi{padding:20px 14px}
+  .hbi:nth-child(3)::before{display:none}
+  .hbi:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}
+}
