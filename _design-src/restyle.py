@@ -103,7 +103,7 @@ ALTS = {
 def fix_alts(s):
     s = s.replace("alt: 'Illustrated placeholder portrait", "alt: 'Placeholder portrait")
     s = s.replace("alt: 'Illustrated placeholder of a bearded brother counsellor'", "alt: 'Placeholder avatar until a photo is added'")
-    s = s.replace("alt: 'Illustrated placeholder of a sister counsellor in hijab'", "alt: 'Placeholder avatar of a woman in a hijab until a photo is added'")
+    s = s.replace("alt: 'Illustrated placeholder of a sister counsellor in hijab'", "alt: 'Placeholder avatar until a photo is added'")
     for src, alt in ALTS.items():
         s = re.sub(r'(<img\b[^>]*src="' + re.escape(src) + r'"[^>]*?alt=")[^"]*"', lambda m: m.group(1) + alt + '"', s)
     return s

@@ -162,7 +162,7 @@
     "radius": "28px cards / 20px inner"
   },
   "avatars": {
-    "note": "Therapist placeholders drawn in-house in the same glass style (_design-src/render_avatars.py)",
+    "note": "Therapist placeholders: Icons8 glassmorphism user icon (supplied by the client) on tinted tiles; female is the same icon recoloured pink",
     "files": [
       "assets/img/therapist-brother.webp",
       "assets/img/therapist-sister.webp"
