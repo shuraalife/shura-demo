@@ -12,10 +12,10 @@
       <div class="dd {{ddSvc.cls}}">
         <button type="button" class="nl" aria-expanded="{{ddSvc.exp}}" aria-controls="dd-svc" onClick="{{ddSvc.toggle}}">Services <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
         <div class="ddm" id="dd-svc">
-          <a href="services.html"><strong>Individual therapy</strong><span>One-to-one support for you</span></a>
-          <a href="services.html"><strong>Couple therapy</strong><span>Marriage and pre-marriage</span></a>
-          <a href="services.html"><strong>Family therapy</strong><span>Healing together at home</span></a>
-          <a href="services.html"><strong>Child therapy</strong><span>Children and teenagers</span></a>
+          <a href="services.html?type=individual#types"><strong>Individual therapy</strong><span>One-to-one support for you</span></a>
+          <a href="services.html?type=couple#types"><strong>Couple therapy</strong><span>Marriage and pre-marriage</span></a>
+          <a href="services.html?type=family#types"><strong>Family therapy</strong><span>Healing together at home</span></a>
+          <a href="services.html?type=child#types"><strong>Child therapy</strong><span>Children and teenagers</span></a>
           <a href="get-started.html"><strong>How it works</strong><span>From sign-up to first session</span></a>
         </div>
       </div>
@@ -127,7 +127,7 @@
     <div class="bandhead"><div><p class="eyebrow dark">Our services</p><h2 id="sv-title" class="h2">Here for your mind, here for your heart</h2></div></div>
     <div class="cards4">
       <sc-for list="{{svCards}}" as="s" hint-placeholder-count="4">
-        <a href="services.html" class="svcard sv2"><span class="svph"><img src="{{s.img}}" alt="" width="800" height="600" loading="lazy"></span><span class="ic g3" aria-hidden="true"><img src="{{s.gimg}}" alt="" width="58" height="58"></span><strong>{{s.t}}</strong><span class="d">{{s.d}}</span><span class="more">Learn more →</span></a>
+        <a href="services.html?type={{s.k}}#types" class="svcard sv2"><span class="svph"><img src="{{s.img}}" alt="" width="800" height="600" loading="lazy"></span><span class="ic g3" aria-hidden="true"><img src="{{s.gimg}}" alt="" width="58" height="58"></span><strong>{{s.t}}</strong><span class="d">{{s.d}}</span><span class="more">Learn more →</span></a>
       </sc-for>
     </div>
   </div>

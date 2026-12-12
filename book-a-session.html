@@ -266,6 +266,7 @@ img.vic{width:52px;height:52px;margin-bottom:6px}
 .tfnote img{width:20px;height:20px}
 @media (prefers-reduced-motion:no-preference){.tfic{animation:tfPop .5s cubic-bezier(.3,1.5,.6,1)}}
 @keyframes tfPop{from{transform:scale(.7) rotate(-8deg);opacity:.4}to{transform:none;opacity:1}}
+#types{scroll-margin-top:104px}
 </style>
 <script src="assets/entry.js"></script>
 </head>
@@ -285,10 +286,10 @@ img.vic{width:52px;height:52px;margin-bottom:6px}
       <div class="dd">
         <button type="button" class="nl" aria-controls="dd-svc">Services <svg width="12" height="12" viewBox="0 -960 960 960" aria-hidden="true" fill="currentColor"><path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"></path></svg></button>
         <div class="ddm" id="dd-svc">
-          <a href="services.html"><strong>Individual therapy</strong><span>One-to-one support for you</span></a>
-          <a href="services.html"><strong>Couple therapy</strong><span>Marriage and pre-marriage</span></a>
-          <a href="services.html"><strong>Family therapy</strong><span>Healing together at home</span></a>
-          <a href="services.html"><strong>Child therapy</strong><span>Children and teenagers</span></a>
+          <a href="services.html?type=individual#types"><strong>Individual therapy</strong><span>One-to-one support for you</span></a>
+          <a href="services.html?type=couple#types"><strong>Couple therapy</strong><span>Marriage and pre-marriage</span></a>
+          <a href="services.html?type=family#types"><strong>Family therapy</strong><span>Healing together at home</span></a>
+          <a href="services.html?type=child#types"><strong>Child therapy</strong><span>Children and teenagers</span></a>
           <a href="get-started.html"><strong>How it works</strong><span>From sign-up to first session</span></a>
         </div>
       </div>

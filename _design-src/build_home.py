@@ -54,7 +54,7 @@ else:
 
 _sv = "svCards: SV.map((x, i) => ({ t: x.t, d: x.d, icon: SVI[i % 4] }))"
 assert s.count(_sv) == 1, 'svCards'
-s = s.replace(_sv, "svCards: SV.map((x, i) => ({ t: x.t, d: x.d, icon: SVI[i % 4], img: ['assets/img/svc-individual.webp', 'assets/img/svc-couple.webp', 'assets/img/svc-family.webp', 'assets/img/svc-child.webp'][i % 4], gimg: ['assets/img/icons/user-male-circle.webp', 'assets/img/icons/couple-heart.webp', 'assets/img/icons/family3.webp', 'assets/img/icons/children.webp'][i % 4] }))")
+s = s.replace(_sv, "svCards: SV.map((x, i) => ({ t: x.t, d: x.d, icon: SVI[i % 4], img: ['assets/img/svc-individual.webp', 'assets/img/svc-couple.webp', 'assets/img/svc-family.webp', 'assets/img/svc-child.webp'][i % 4], gimg: ['assets/img/icons/user-male-circle.webp', 'assets/img/icons/couple-heart.webp', 'assets/img/icons/family3.webp', 'assets/img/icons/children.webp'][i % 4], k: ['individual', 'couple', 'family', 'child'][i % 4] }))")
 
 if 'assets/entry.js' not in s:
     s = s.replace('</head>', '<script src="assets/entry.js"></script>\n</head>', 1)

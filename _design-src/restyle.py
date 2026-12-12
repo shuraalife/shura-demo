@@ -251,6 +251,10 @@ def do(f):
             assert s.count(anchor) == 1, f
             s = s.replace(anchor, HDRVALS + '    return Object.assign(v2, nlVals, calmVals, userVals, {')
     if f == 'services.html':
+        assert s.count("concern: 'Anxiety', svc: 0,") == 1, 'svc state'
+        s = s.replace("concern: 'Anxiety', svc: 0,", "concern: 'Anxiety', svc: (() => { try { const m = { individual: 0, couple: 1, family: 2, child: 3 }; const k = new URLSearchParams(location.search).get('type'); return (k in m) ? m[k] : 0; } catch (e) { return 0; } })(),")
+        assert s.count('componentDidMount() {') == 1, 'svc mount'
+        s = s.replace('componentDidMount() {', "componentDidMount() { try { if (location.hash === '#types') { setTimeout(() => { const el = document.getElementById('types'); if (el) el.scrollIntoView({ block: 'start' }); }, 120); } } catch (e) {}", 1)
         s = services_photos(s)
 
         # star-shaped hero -> rounded photo card in the current theme
@@ -267,7 +271,7 @@ def do(f):
         tabs = s[s.index('<sc-for list="{{serviceTabs}}"', a):s.index('</sc-for>', s.index('<sc-for list="{{serviceTabs}}"', a)) + 9]
         tabs = tabs.replace('style="padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; border: 0; background: {{v.bg}}; color: {{v.ink}}"', 'class="svxtab" style="background: {{v.bg}}; color: {{v.ink}}"')
         pts = s[s.index('<sc-for list="{{svc.points}}"', a):s.index('</sc-for>', s.index('<sc-for list="{{svc.points}}"', a)) + 9]
-        new = ('<div class="svx">'
+        new = ('<div class="svx" id="types">'
                '<div class="svxhead"><p class="svxlead">Comprehensive mental health services tailored to your needs, rooted in Islamic values.</p>'
                '<span class="svxfree"><img src="assets/img/icons/lock.svg" alt="" width="28" height="28"><span><strong>First session free</strong> with any therapist</span></span></div>'
                '<div class="svxtabs" role="group" aria-label="Choose a service">' + tabs + '</div>'
