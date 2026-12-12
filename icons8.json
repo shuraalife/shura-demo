@@ -16,9 +16,6 @@
       "ask-question": {
         "file": "assets/img/icons/ask-question.webp"
       },
-      "baby": {
-        "file": "assets/img/icons/baby.webp"
-      },
       "calendar": {
         "file": "assets/img/icons/calendar.webp"
       },
@@ -33,6 +30,10 @@
       },
       "collaboration": {
         "file": "assets/img/icons/collaboration.webp"
+      },
+      "couple-heart": {
+        "file": "assets/img/icons/couple-heart.webp",
+        "note": "composed from glassmorphism group-background-selected + like"
       },
       "deciduous-tree": {
         "file": "assets/img/icons/deciduous-tree.webp"
