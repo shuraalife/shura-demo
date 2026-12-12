@@ -358,6 +358,28 @@ footer.ft .brand span::after{color:#C9CFF0}
   .th2f{padding-left:0!important}
   .th2btn{width:100%;justify-content:center;padding:15px 22px!important;font-size:17px!important}
 }
+
+/* therapist cards: compact, three across */
+.thgrid,.thgrid2{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:none!important;gap:22px!important;align-items:stretch}
+@media (max-width:1060px){.thgrid,.thgrid2{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:680px){.thgrid,.thgrid2{grid-template-columns:1fr!important}}
+.th2{grid-template-columns:92px minmax(0,1fr)!important;grid-template-rows:auto auto 1fr auto!important;gap:0 16px!important;padding:22px 22px 24px!important;border-radius:26px!important;align-content:start}
+.th2img{width:92px!important;height:92px!important;margin-top:2px!important;border-radius:20px!important;box-shadow:0 8px 18px rgba(70,80,190,.18)!important}
+.th2img img{border-radius:20px!important}
+.th2b{display:contents!important}
+.th2top{grid-column:2;grid-row:1;flex-direction:column!important;align-items:flex-start!important;gap:8px!important;min-width:0}
+.th2top h2,.th2top h3{font-size:22px!important;gap:8px!important;flex-wrap:wrap}
+.th2vb{width:24px!important;height:24px!important}
+.th2 .role{font-size:15px!important;margin-top:4px!important}
+.th2 .role::before{width:17px;height:17px}
+.th2on{padding:6px 12px!important;font-size:13px!important}
+.th2b p{grid-column:1 / -1;grid-row:2;margin:16px 0 0!important;font-size:15.5px!important;line-height:1.5}
+.th2chips{grid-column:1 / -1;grid-row:3;margin:14px 0 0!important;align-content:flex-start;gap:8px!important}
+.th2chips li{padding:8px 14px!important;font-size:14px!important;gap:8px!important}
+.th2chips li::before{width:17px;height:17px}
+.th2f{grid-column:1 / -1!important;grid-row:4;padding:20px 0 0!important}
+.th2btn{width:100%;justify-content:center;padding:14px 20px!important;font-size:16px!important}
+.th2::after{height:56px}
 </style>
 <script src="assets/entry.js"></script>
 </head>
