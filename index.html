@@ -713,7 +713,7 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
     <div class="fcard blush"><span class="gi g3"><img src="assets/img/icons/lock.svg" alt="" width="64" height="64"></span><h2>Confidential &amp; secure</h2><p>Your privacy is a sacred trust. Sessions are private and your records are protected.</p></div>
     <div class="fcard soft"><span class="gi g3"><img src="assets/img/icons/scroll.svg" alt="" width="64" height="64"></span><h2>Faith-integrated</h2><p>Evidence-based psychology woven thoughtfully with Islamic principles, if you’d like it.</p></div>
     <div class="fcard cobalt"><span class="gi g3"><img src="assets/img/icons/verified-badge.webp" alt="" width="64" height="64"></span><h2>Qualified therapists</h2><p>Licensed, experienced Muslim therapists committed to your growth.</p></div>
-    <a href="calm-corner.html" class="fcard navyc"><span class="gi g3"><img src="assets/img/icons/moon.webp" alt="" width="64" height="64"></span><h2>Calm Corner tools</h2><p>Breathing with dhikr and calm exercises, free and available anytime.</p></a>
+    <a href="calm-corner.html" class="fcard navyc"><span class="gi g3"><img src="assets/img/icons/moon.webp" alt="" width="64" height="64"></span><h2>Calm Corner tools</h2><p>Breathing with dhikr and calm exercises, free and available any time.</p></a>
   </div>
 </section>
 
@@ -728,7 +728,7 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
     <div class="ctacard">
       <p class="ar" lang="ar">أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ</p>
       <p class="en">“Unquestionably, by the remembrance of Allāh hearts are assured.” <span>Ar-Raʿd 13:28 · Saheeh International</span></p>
-      <h2 id="cta-title" class="h2">Take the first step toward a calmer heart</h2>
+      <h2 id="cta-title" class="h2">Take the first step towards a calmer heart</h2>
       <div class="ctas center"><a href="get-started.html" class="btn white">Get started</a><a href="therapists.html" class="btn line">Find a therapist</a></div>
     </div>
   </div>
@@ -801,7 +801,7 @@ const SHURA = (() => {
   const g = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
   const s = (k, v) => { try { if (v === null || v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const THER = [
-    { id: 'touseef', name: 'Touseef', role: 'Licensed therapist · Online', line: 'Supports clients with CBT through faith-centered care.', img: 'assets/img/therapist-brother.webp', fee: 1200, gender: 'Brother', chips: ['CBT', 'English', '50-minute sessions'] },
+    { id: 'touseef', name: 'Touseef', role: 'Licensed therapist · Online', line: 'Supports clients with CBT through faith-centred care.', img: 'assets/img/therapist-brother.webp', fee: 1200, gender: 'Brother', chips: ['CBT', 'English', '50-minute sessions'] },
     { id: 'sister', name: 'Sister therapist (sample)', role: 'Sample profile · Online', line: 'Family, child and couple support with faith-sensitive care.', img: 'assets/img/therapist-sister.webp', fee: 1500, gender: 'Sister', chips: ['Family', 'Arabic', '50-minute sessions'] }
   ];
   const api = {
@@ -1331,7 +1331,7 @@ class Component extends DCLogic {
     const MOODS = [
       ['grateful','Grateful','#FFD983',sm,'Alḥamdulillāh! Gratitude is a gift. Hold on to this moment.','وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰٓ','“And your Lord is going to give you, and you will be satisfied.”','Aḍ-Ḍuḥā 93:5','Tasbih counter'],
       ['calm','Calm','#9FD8BE',sm,'May Allah keep your heart at peace. A good moment to remember Him.','أَلَا بِذِكْرِ ٱللَّهِ تَطْمَئِنُّ ٱلْقُلُوبُ','“Unquestionably, by the remembrance of Allāh hearts are assured.”','Ar-Raʿd 13:28','Tasbih counter'],
-      ['anxious','Anxious','#F5B38F',wob,'Anxiety is heavy, and you are not alone with it. Even Prophets felt fear.','قَالَ لَا تَخَافَآ ۖ إِنَّنِى مَعَكُمَآ أَسْمَعُ وَأَرَىٰ','[Allāh] said, “Fear not. Indeed, I am with you both; I hear and I see.”','Ṭā Hā 20:46','Breathe with dhikr'],
+      ['anxious','Anxious','#F5B38F',wob,'Anxiety is heavy, and you are not alone with it. Even the Prophets felt fear.','قَالَ لَا تَخَافَآ ۖ إِنَّنِى مَعَكُمَآ أَسْمَعُ وَأَرَىٰ','[Allāh] said, “Fear not. Indeed, I am with you both; I hear and I see.”','Ṭā Hā 20:46','Breathe with dhikr'],
       ['sad','Sad','#A9C6EC',frown,'Sadness is not weakness. The Prophet ﷺ himself wept. Let’s sit with it gently.','قَالَ إِنَّمَآ أَشْكُوا۟ بَثِّى وَحُزْنِىٓ إِلَى ٱللَّهِ','He said, “I only complain of my suffering and my grief to Allāh…”','Yūsuf 12:86','Tawakkul lantern'],
       ['overwhelmed','Overwhelmed','#C7B8EE',wob,'When everything feels too much, take one breath and one small step.','فَإِنَّ مَعَ ٱلْعُسْرِ يُسْرًا إِنَّ مَعَ ٱلْعُسْرِ يُسْرًا','“For indeed, with hardship [will be] ease [i.e., relief]. Indeed, with hardship [will be] ease.”','Ash-Sharḥ 94:5–6','Worry sorter'],
       ['lonely','Lonely','#CFD4DC',flat,'You may feel alone, but Allah is nearer to you than you think.','وَإِذَا سَأَلَكَ عِبَادِى عَنِّى فَإِنِّى قَرِيبٌ','“And when My servants ask you, [O Muḥammad], concerning Me - indeed I am near.”','Al-Baqarah 2:186','5-4-3-2-1 grounding'],
@@ -1347,7 +1347,7 @@ class Component extends DCLogic {
     const concerns = CON.map(c => { const on = S.concern === c; return { label: c, on: on ? 'true' : 'false', bg: on ? (N ? 'rgba(237,183,102,.2)' : '#1E2522') : 'transparent', ink: on ? (N ? '#EDB766' : '#FFFFFF') : t.ink2, border: on ? 'transparent' : t.line2, pick: () => this.setState({ concern: c }) }; });
     const steps = [
       { n: '1', t: 'Sign up', d: 'Create your secure account to get started on your journey.', bg: P[1] },
-      { n: '2', t: 'Match with a therapist', d: "We'll recommend therapists who align with your needs, or you can browse and choose your own.", bg: P[0] },
+      { n: '2', t: 'Match with a therapist', d: "We’ll recommend therapists who align with your needs, or you can browse and choose your own.", bg: P[0] },
       { n: '3', t: 'Begin your journey', d: 'Book your first session and start your path towards healing and well-being.', bg: P[3] }
     ];
     const approach = [
@@ -1359,7 +1359,7 @@ class Component extends DCLogic {
 
     // ---- Therapist directory with working filters ----
     const THER = [
-      { name: 'Touseef', role: 'Licensed therapist · Online', line: 'Supports clients with CBT through faith-centered care.', img: 'assets/img/therapist-brother.webp', alt: 'Placeholder avatar until a photo is added', gender: 'Brother', type: ['Individual','Couple'], concern: ['Anxiety','Depression','Stress','Faith & doubts','Coping skills','Self-esteem','Sleep or insomnia','Spirituality','Career guidance','Men’s issues','Anger management','Internet addiction'], lang: ['English'], mode: ['Video'], fee: 1200, maghrib: true, chips: ['CBT','Individual','Video','English'] },
+      { name: 'Touseef', role: 'Licensed therapist · Online', line: 'Supports clients with CBT through faith-centred care.', img: 'assets/img/therapist-brother.webp', alt: 'Placeholder avatar until a photo is added', gender: 'Brother', type: ['Individual','Couple'], concern: ['Anxiety','Depression','Stress','Faith & doubts','Coping skills','Self-esteem','Sleep or insomnia','Spirituality','Career guidance','Men’s issues','Anger management','Internet addiction'], lang: ['English'], mode: ['Video'], fee: 1200, maghrib: true, chips: ['CBT','Individual','Video','English'] },
       { name: 'Sister therapist (sample)', role: 'Sample profile · Online', line: 'Family, child and couple support with faith-sensitive care.', img: 'assets/img/therapist-sister.webp', alt: 'Placeholder avatar of a woman in a hijab until a photo is added', gender: 'Sister', type: ['Individual','Family','Child'], concern: ['Anxiety','Grief','Family conflict','Marital','Parenting','Premarital','Child issues','School issues','Pregnancy, prenatal and postpartum','Women’s issues','Relationship issues','Trauma','Infertility','Divorce'], lang: ['English','Arabic'], mode: ['Video','Audio'], fee: 1500, maghrib: false, chips: ['Family','Child','Audio','Arabic'] }
     ];
     THER[0].id = 'touseef'; THER[1].id = 'sister';
@@ -1421,10 +1421,10 @@ class Component extends DCLogic {
 
     // ---- Services ----
     const SV = [
-      { t: 'Individual therapy', d: 'One-on-one sessions focused on your personal mental health journey.', price: priceRange + ' per session', points: ['Personalized treatment plans','Anxiety & depression management','Stress management techniques','Islamic spiritual guidance','Goal setting & achievement'] },
-      { t: 'Couple therapy', d: 'Support for couples, rooted in Islamic values.', price: '[YOUR PRICE]', points: ['[Feature from your services page]','[Feature]','[Feature]'] },
-      { t: 'Family therapy', d: 'Support for families working through difficulties together.', price: '[YOUR PRICE]', points: ['[Feature from your services page]','[Feature]','[Feature]'] },
-      { t: 'Child therapy', d: 'Support for children and teenagers.', price: '[YOUR PRICE]', points: ['[Feature from your services page]','[Feature]','[Feature]'] }
+      { t: 'Individual therapy', d: 'One-on-one sessions focused on your personal mental health journey.', price: priceRange + ' per session', points: ['Personalised treatment plans','Anxiety & depression management','Stress management techniques','Islamic spiritual guidance','Goal setting & achievement'] },
+      { t: 'Couple therapy', d: 'Support for couples, rooted in Islamic values.', price: priceRange + ' per session', points: ['Communication and conflict resolution','Pre-marriage guidance','Rebuilding trust and closeness'] },
+      { t: 'Family therapy', d: 'Support for families working through difficulties together.', price: priceRange + ' per session', points: ['Healthier communication at home','Parenting support','Working through family conflict'] },
+      { t: 'Child therapy', d: 'Support for children and teenagers.', price: priceRange + ' per session', points: ['Anxiety, mood and behaviour','School and friendship worries','Parents involved, with consent'] }
     ];
     const svc = SV[S.svc] || SV[0];
     const serviceTabs = SV.map((s, i) => { const on = S.svc === i; return { t: s.t, on: on ? 'true' : 'false', bg: on ? (N ? 'rgba(237,183,102,.22)' : '#1E2522') : t.surfaceSolid, ink: on ? (N ? '#EDB766' : '#FFFFFF') : t.ink2, pick: () => this.setState({ svc: i }) }; });
@@ -1536,7 +1536,7 @@ class Component extends DCLogic {
     const values = [{ t: 'Rahmah', en: 'Compassion' }, { t: 'Amanah', en: 'Trust' }, { t: 'Ihsan', en: 'Excellence' }, { t: 'Inclusivity', en: 'Every Muslim welcome' }];
     const trust = [
       { t: 'Encrypted and protected', d: 'Encrypted at rest and in transit, on secure servers.' },
-      { t: 'Only your therapist', d: 'Database rules stop anyone else reading your notes.' },
+      { t: 'Only your therapist', d: 'Database rules stop anyone else from reading your notes.' },
       { t: 'You stay in control', d: 'Download or delete your data any time.' },
       { t: 'Discreet by design', d: 'Neutral name on bank statements and emails.' },
       { t: 'Secure payments', d: 'Handled by a certified payment provider; we never see your card details.' },
@@ -1546,7 +1546,7 @@ class Component extends DCLogic {
       ['How are sessions conducted?', 'All sessions are conducted securely online through video or audio calls, ensuring your privacy and convenience. You can connect from anywhere in the world.'],
       ['Is my information kept private?', 'Absolutely. We adhere to strict confidentiality standards. Your personal information and session details are encrypted and securely stored.'],
       ['How do payments work?', 'Payments are one-time, per session, with no interest or hidden charges. Prices are shown in your local currency, and you can pay by card or a local payment method through our secure checkout.'],
-      ["What does 'spiritual integration' mean?", 'It means our therapists are trained to incorporate Islamic principles, values, and concepts like Sabr (patience), Tawakkul (trust in God), and Shukr (gratitude) into their therapeutic methods, if you are comfortable with it.'],
+      ["What does ‘spiritual integration’ mean?", 'It means our therapists are trained to incorporate Islamic principles, values, and concepts like Sabr (patience), Tawakkul (trust in God), and Shukr (gratitude) into their therapeutic methods, if you are comfortable with it.'],
       ['Can I choose my therapist?', 'Yes. You can browse our directory of licensed therapists, read their profiles, and choose someone who you feel is the right fit for you. We also provide recommendations based on your intake form.']
     ];
     const faqs = FAQ.map((f, i) => { const o = S.faq === i; return { q: f[0], a: f[1], isOpen: o, open: o ? 'true' : 'false', sign: o ? '−' : '+', toggle: () => this.setState({ faq: o ? -1 : i }) }; });
@@ -1638,7 +1638,7 @@ class Component extends DCLogic {
     // ---- Signed-in user (demo store) ----
     const userVals = { signedIn: !!U, notSignedIn: !U, userFirst: U ? (U.name || 'me').split(' ')[0] : '', signOut: () => { SHURA.signOut(); this.setState({ uTick: (S.uTick || 0) + 1 }); } };
     // ---- Newsletter & social ----
-    const NLT = ['Reflections & verses', 'Wellbeing tips', 'Events & workshops', 'New therapists & services', 'For therapists'];
+    const NLT = ['Reflections & verses', 'Well-being tips', 'Events & workshops', 'New therapists & services', 'For therapists'];
     const nlTopics = NLT.map(x => { const on = (S.nlPick || []).includes(x); return { t: x, mark: on ? '✓ ' : '', on: on ? 'true' : 'false', bg: on ? t.ink : 'transparent', ink: on ? t.page2 : t.ink, border: on ? t.ink : t.line2, pick: () => this.setState({ nlPick: on ? S.nlPick.filter(y => y !== x) : (S.nlPick || []).concat(x) }) }; });
     const nlOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((S.nlEmail || '').trim());
     // Add each real profile link here when ready; an empty url shows "Coming soon".

@@ -1,3 +1,6 @@
+import sys
+sys.path.insert(0, '/home/claude/v2')
+import text_fixes
 import re
 D='/home/claude/shura-demo/'
 src=open('/home/claude/orig/index.html').read()
@@ -56,5 +59,6 @@ s = s.replace(_sv, "svCards: SV.map((x, i) => ({ t: x.t, d: x.d, icon: SVI[i % 4
 if 'assets/entry.js' not in s:
     s = s.replace('</head>', '<script src="assets/entry.js"></script>\n</head>', 1)
     s = s.replace('</body>', '<script src="assets/reveal.js" defer></script>\n</body>', 1)
+s=text_fixes.apply(s)
 open(D+'index.html','w').write(s)
 print('written', len(s))

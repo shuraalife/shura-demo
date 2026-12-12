@@ -1,4 +1,6 @@
-import re, os
+import re, os, sys
+sys.path.insert(0, '/home/claude/v2')
+import text_fixes
 O = '/home/claude/orig/'; D = '/home/claude/shura-demo/'
 CSS = open('/home/claude/v2/common.css').read()
 TPL = open('/home/claude/v2/home_tpl.html').read()
@@ -256,7 +258,7 @@ def do(f):
         s, n1 = _re2.subn(r'<svg class="starspin".*?</svg>', '', s, count=1, flags=_re2.S)
         old = '<div style="position: absolute; inset: 0; filter: drop-shadow({{t.heroDrop}})"><div style="width: 100%; height: 100%; clip-path: url(#star8); background: linear-gradient(160deg, #F4D9A0, #B98C45); padding: 5px; box-sizing: border-box"><div class="herorot" style="position: relative; width: 100%; height: 100%; clip-path: url(#star8)">'
         n2 = s.count(old)
-        s = s.replace(old, '<div class="svhero" style="position: absolute; inset: 0"><div class="svframe"><div class="herorot" style="position: relative; width: 100%; height: 100%; border-radius: 24px; overflow: hidden">')
+        s = s.replace(old, '<div class="svhero" style="position: absolute; inset: 0"><span class="svbadge" role="img" aria-label="Private and confidential"><img src="assets/img/icons/lock.svg" alt="" width="64" height="64"></span><div class="svframe"><div class="herorot" style="position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden">')
         assert n1 == 1 and n2 == 1, ('services hero', n1, n2)
         s = s.replace('<h3 style="margin: 0; font-family: Lora, serif; font-size: 28px; font-weight: 600">{{svc.t}}</h3>', '<h2 style="margin: 0; font-family: Lora, serif; font-size: 28px; font-weight: 600">{{svc.t}}</h2>')
     if f == 'therapists.html': s = therapists_cards(s)
@@ -269,6 +271,7 @@ def do(f):
     if f == 'about.html':
         s = s.replace('color: #8F485C', 'color: #FFFFFF')
     s = s.replace('.demo-bar{position:sticky;top:0;z-index:50;background:#143C9E', '.demo-bar{position:sticky;top:0;z-index:50;background:#181C20')  # demo-bar fix
+    s = text_fixes.apply(s)
     open(D + f, 'w').write(s)
     return f
 
