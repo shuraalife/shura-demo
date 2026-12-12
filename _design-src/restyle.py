@@ -109,7 +109,7 @@ def fix_alts(s):
     return s
 BANPH = {
   'about.html': ('assets/img/ban-about.webp', 'Two women in hijab talking warmly on a sofa over tea'),
-  'for-therapists.html': ('assets/img/ban-therapists.webp', 'A man working from home with a laptop, on a phone call'),
+  'for-therapists.html': ('assets/img/ban-therapists.webp', 'A row of chairs with the words Join our team written across them'),
   'help.html': ('assets/img/ban-help.webp', 'Two people holding hands in quiet support'),
 }
 SVCIMG = {
