@@ -512,3 +512,13 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 @keyframes gFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-2deg)}}
 @media (prefers-reduced-motion:reduce){.gicon{animation:none}}
 .ccard{justify-content:flex-start;gap:28px}.ccard>a{margin-left:auto}
+
+/* full-colour glass icons (Icons8 + supplied set): no CSS glass behind them */
+.g3::before,.g3::after{display:none!important}
+.g3 img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,38,119,.16));transition:transform .4s cubic-bezier(.3,1.5,.6,1)}
+.gi.g3{width:60px;height:60px}
+.fti.g3{width:50px;height:50px;border-radius:0!important}
+.ftiles li:hover .fti.g3{transform:none}
+.ftiles li:hover .g3 img,.fcard:hover .g3 img{transform:translateY(-3px) rotate(-4deg) scale(1.06)}
+.fcard.cobalt .g3 img,.fcard.navyc .g3 img{filter:drop-shadow(0 8px 16px rgba(0,0,30,.35))}
+.fcard.cobalt .gi.g3,.fcard.navyc .gi.g3{padding:7px;box-sizing:border-box;border-radius:18px!important;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(236,240,255,.85))!important;box-shadow:inset 0 1px 1px #FFF,0 10px 24px rgba(0,0,30,.28)!important}.fcard.cobalt .g3 img,.fcard.navyc .g3 img{filter:none}
