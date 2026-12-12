@@ -546,6 +546,20 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 .jic.g3{width:56px;height:56px;border-radius:0!important}
 .jst.s3 .jic.g3 img{filter:drop-shadow(0 8px 16px rgba(0,0,30,.4))}
 .svcard.sv2 .ic.g3{width:58px;height:58px;padding:6px;box-sizing:border-box;border-radius:18px!important;background:rgba(255,255,255,.92)!important;border:0!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 1px 1px #FFF,0 10px 22px rgba(0,38,119,.18)!important}
+/* journey: glass cards over soft colour glows */
+.journey{position:relative;overflow:hidden;isolation:isolate}
+.journey::before,.journey::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(10px);pointer-events:none}
+.journey::before{width:min(46vw,620px);aspect-ratio:1;left:-6%;top:30%;background:radial-gradient(circle at 40% 40%,#8FA6FF 0%,rgba(143,166,255,.55) 45%,rgba(143,166,255,0) 70%)}
+.journey::after{width:min(42vw,560px);aspect-ratio:1;right:-4%;top:12%;background:radial-gradient(circle at 50% 50%,#FFB3C6 0%,rgba(255,179,198,.55) 45%,rgba(255,179,198,0) 70%)}
+.journey .wrap{position:relative}
+.journey .wrap::before{content:"";position:absolute;z-index:-1;width:min(30vw,380px);aspect-ratio:1;left:38%;bottom:-8%;border-radius:50%;background:radial-gradient(circle,#C9B8FF 0%,rgba(201,184,255,.5) 45%,rgba(201,184,255,0) 70%);filter:blur(8px);pointer-events:none}
+.jst{-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25),0 18px 40px rgba(0,38,119,.12)}
+.jst.s1{background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(220,226,255,.45))}
+.jst.s2{background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(255,214,225,.45))}
+.jst.s3{background:linear-gradient(150deg,rgba(32,64,170,.78),rgba(0,30,105,.82));border-color:rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 40px rgba(0,20,80,.28)}
+.jst::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.35) 0%,rgba(255,255,255,0) 38%)}
+.jst.s3::after{background:linear-gradient(120deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 40%)}
+.jst>*{position:relative;z-index:1}
 </style>
 <style>.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 <script src="assets/dc-lite.js" defer></script>
