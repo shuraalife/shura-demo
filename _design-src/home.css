@@ -502,3 +502,13 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 .jin .jst.s3 li:last-child .jic{animation:none}
 /* service badge sits on the photo */
 .svcard.sv2 .ic{width:58px;height:58px;margin:-34px 0 6px 22px}
+/* 3D glass icons from the supplied set */
+.gicon{display:block;flex:none;height:auto;pointer-events:none;user-select:none}
+.gmoon{width:clamp(84px,9vw,120px);margin:-6px 0 -6px -6px;animation:gFloat 6s ease-in-out infinite}
+.ccard{flex-wrap:nowrap}
+.ccard>div{flex:1 1 auto;min-width:0}
+@media (max-width:760px){.ccard{flex-wrap:wrap}.gmoon{width:84px}}
+.genv{width:64px;margin:-8px -4px -8px 0;animation:gFloat 6s ease-in-out -2s infinite}
+@keyframes gFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.gicon{animation:none}}
+.ccard{justify-content:flex-start;gap:28px}.ccard>a{margin-left:auto}

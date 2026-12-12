@@ -521,6 +521,16 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 .jin .jst.s3 li:last-child .jic{animation:none}
 /* service badge sits on the photo */
 .svcard.sv2 .ic{width:58px;height:58px;margin:-34px 0 6px 22px}
+/* 3D glass icons from the supplied set */
+.gicon{display:block;flex:none;height:auto;pointer-events:none;user-select:none}
+.gmoon{width:clamp(84px,9vw,120px);margin:-6px 0 -6px -6px;animation:gFloat 6s ease-in-out infinite}
+.ccard{flex-wrap:nowrap}
+.ccard>div{flex:1 1 auto;min-width:0}
+@media (max-width:760px){.ccard{flex-wrap:wrap}.gmoon{width:84px}}
+.genv{width:64px;margin:-8px -4px -8px 0;animation:gFloat 6s ease-in-out -2s infinite}
+@keyframes gFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.gicon{animation:none}}
+.ccard{justify-content:flex-start;gap:28px}.ccard>a{margin-left:auto}
 </style>
 <style>.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 <script src="assets/dc-lite.js" defer></script>
@@ -694,7 +704,7 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 
 <!-- CALM CTA -->
 <section class="calmcta" aria-labelledby="cc-title">
-  <div class="wrap"><div class="ccard"><div><p class="eyebrow">Calm Corner</p><h2 id="cc-title">Not ready for a session? Pause here for a moment.</h2><p class="body">Try breathing with dhikr, the worry sorter and other calm tools. They are free and nothing is saved.</p></div><a href="calm-corner.html" class="btn navy">Enter Calm Corner</a></div></div>
+  <div class="wrap"><div class="ccard"><img class="gicon gmoon" src="assets/img/icons/moon.webp" alt="" width="320" height="320" loading="lazy"><div><p class="eyebrow">Calm Corner</p><h2 id="cc-title">Not ready for a session? Pause here for a moment.</h2><p class="body">Try breathing with dhikr, the worry sorter and other calm tools. They are free and nothing is saved.</p></div><a href="calm-corner.html" class="btn navy">Enter Calm Corner</a></div></div>
 </section>
 
 <!-- VERSE CTA -->
@@ -722,7 +732,7 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 </section>
 
 <!-- NEWSLETTER -->
-<section class="nlline" aria-labelledby="nl-title"><h2 id="nl-title">Stay close to Shura</h2><a href="newsletter.html" class="btn navy sm">Subscribe to our newsletter →</a></section>
+<section class="nlline" aria-labelledby="nl-title"><img class="gicon genv" src="assets/img/icons/envelope.webp" alt="" width="320" height="320" loading="lazy"><h2 id="nl-title">Stay close to Shura</h2><a href="newsletter.html" class="btn navy sm">Subscribe to our newsletter →</a></section>
 
 
 </main>
