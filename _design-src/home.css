@@ -342,3 +342,18 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
   .jsteps li:not(:last-child)::after{top:62px;left:27px;right:auto;bottom:-16px;width:2px;height:auto;background:repeating-linear-gradient(180deg,#8F485C 0 6px,transparent 6px 11px)}
   .jst.s3 .jsteps li:not(:last-child)::after{background:repeating-linear-gradient(180deg,#FFD9E0 0 6px,transparent 6px 11px)}
 }
+
+/* big step numerals */
+.bignum{position:relative;margin:0;padding-top:clamp(46px,5vw,58px)}
+.bignum .bn{position:absolute;top:0;left:-3px;font-family:'Wix Madefor Display',system-ui,sans-serif;font-weight:800;font-size:clamp(76px,8vw,104px);line-height:.9;letter-spacing:-.06em;background:linear-gradient(180deg,#3D63D1 0%,rgba(61,99,209,.55) 55%,rgba(61,99,209,0) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none;user-select:none}
+.bignum h3,.bignum{z-index:0}
+.bignum h3{position:relative;z-index:1}
+.jph.bignum{flex-direction:row;font-size:24px;line-height:1.15}
+.jph.bignum>:not(.bn){position:relative;z-index:1}
+.jph.bignum{isolation:isolate}
+.jph.bignum::after{content:none}
+.jst.s2 .bn{background-image:linear-gradient(180deg,#C0607A 0%,rgba(192,96,122,.5) 55%,rgba(192,96,122,0) 100%)}
+.jst.s3 .bn{background-image:linear-gradient(180deg,#7F9CFF 0%,rgba(127,156,255,.5) 55%,rgba(127,156,255,0) 100%)}
+.steps3 .bignum h3{font-size:22px;font-weight:700}
+.bignum .bn{color:transparent!important}
+.jph.bignum{gap:0}
