@@ -458,7 +458,7 @@ footer.ft .brand span::after{color:#C9CFF0}
       <a href="help.html" class="nl">Help</a>
     </nav>
     <div class="hdact">
-      <sc-if value="{{notSignedIn}}" hint-placeholder-val="{{ true }}"><a href="sign-in.html" class="btn outline sm login">Log in</a><a href="sign-in.html" class="btn navy sm">Sign up</a></sc-if>
+      <sc-if value="{{notSignedIn}}" hint-placeholder-val="{{ true }}"><a href="sign-in.html" class="btn outline sm login">Log in</a><a href="get-started.html" class="btn navy sm">Sign up</a></sc-if>
       <sc-if value="{{signedIn}}" hint-placeholder-val="{{ false }}"><a href="my-space.html" class="btn outline sm login">My space</a><button type="button" class="nl login" onClick="{{signOut}}">Sign out</button><a href="book-a-session.html" class="btn navy sm">Book a session</a></sc-if>
       <button type="button" class="burger" aria-expanded="{{menuExp}}" aria-controls="mnav" onClick="{{toggleMenu}}"><svg width="22" height="22" viewBox="0 -960 960 960" aria-hidden="true" fill="currentColor"><path d="{{menuIcon}}"></path></svg><span class="sronly">{{menuLabel}}</span></button>
     </div>
@@ -479,7 +479,7 @@ footer.ft .brand span::after{color:#C9CFF0}
       <a href="help.html">Help</a>
       <sc-if value="{{notSignedIn}}" hint-placeholder-val="{{ true }}"><a href="sign-in.html">Log in</a></sc-if>
       <sc-if value="{{signedIn}}" hint-placeholder-val="{{ false }}"><a href="my-space.html">My space</a><button type="button" class="msign" onClick="{{signOut}}">Sign out</button></sc-if>
-      <a href="sign-in.html" class="btn navy">Sign up</a>
+      <a href="get-started.html" class="btn navy">Sign up</a>
       <a href="book-a-session.html" class="btn outline">Book a session</a>
     </nav>
   </sc-if>
