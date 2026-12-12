@@ -643,6 +643,11 @@ footer.ft .brand span::after{color:#C9CFF0}
 }
 
 .hbi img{width:48px;height:48px;object-fit:contain;margin-bottom:4px;filter:drop-shadow(0 6px 12px rgba(0,10,50,.45))}
+
+/* hero without the feature bar */
+.nhero.cv{min-height:clamp(600px,calc(100svh - 118px),820px)}
+.cvgrid{padding:64px 0}
+@media (max-width:980px){.cvgrid{padding:min(78vw,420px) 0 40px}}
 </style>
 <style>.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 <script src="assets/dc-lite.js" defer></script>
@@ -725,12 +730,6 @@ footer.ft .brand span::after{color:#C9CFF0}
       <p class="nhnote"><svg width="20" height="20" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m424-296 282-282-56-56-226 226-114-114-56 56 170 170Zm56 216q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.500T763-763q54 54 85.500 127T880-480q0 83-31.500 156T763-197q-54 54-127 85.500T480-80Zm0-80q134 0 227-93t93-227q0-134-93-227t-227-93q-134 0-227 93t-93 227q0 134 93 227t227 93Zm0-320Z"/></svg>Your first session is free</p>
     </div>
   </div>
-  <div class="hbar"><div class="wrap hbgrid">
-    <div class="hbi"><img loading="lazy" decoding="async" src="assets/img/icons/security-checked.webp" alt="" width="48" height="48"><strong>Safe &amp; Confidential</strong><span>Your privacy is our priority</span></div>
-    <div class="hbi"><img loading="lazy" decoding="async" src="assets/img/icons/waxing-crescent.webp" alt="" width="48" height="48"><strong>Faith-aligned care</strong><span>Therapy that respects your values</span></div>
-    <div class="hbi"><img loading="lazy" decoding="async" src="assets/img/icons/verified-badge.webp" alt="" width="48" height="48"><strong>Qualified therapists</strong><span>Experienced, licensed professionals</span></div>
-    <div class="hbi"><img loading="lazy" decoding="async" src="assets/img/icons/like.webp" alt="" width="48" height="48"><strong>Holistic support</strong><span>For your mind, heart, and spiritual well-being</span></div>
-  </div></div>
 </section>
 <!-- JOURNEY -->
 <section class="sec journey" aria-labelledby="j-title">
