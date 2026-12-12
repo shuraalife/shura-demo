@@ -260,6 +260,23 @@ def do(f):
         n2 = s.count(old)
         s = s.replace(old, '<div class="svhero" style="position: absolute; inset: 0"><span class="svbadge" role="img" aria-label="Private and confidential"><img src="assets/img/icons/lock.svg" alt="" width="64" height="64"></span><div class="svframe"><div class="herorot" style="position: relative; width: 100%; height: 100%; border-radius: 50%; overflow: hidden">')
         assert n1 == 1 and n2 == 1, ('services hero', n1, n2)
+
+        # services tabs: banner-style card (photo left, details right) instead of the two-column panel
+        a = s.index('<div style="padding: 44px; border-radius: 36px; background: {{t.c1}}; display: flex; flex-wrap: wrap; gap: 36px">')
+        b = s.index('</section>', a)
+        tabs = s[s.index('<sc-for list="{{serviceTabs}}"', a):s.index('</sc-for>', s.index('<sc-for list="{{serviceTabs}}"', a)) + 9]
+        tabs = tabs.replace('style="padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 600; border: 0; background: {{v.bg}}; color: {{v.ink}}"', 'class="svxtab" style="background: {{v.bg}}; color: {{v.ink}}"')
+        pts = s[s.index('<sc-for list="{{svc.points}}"', a):s.index('</sc-for>', s.index('<sc-for list="{{svc.points}}"', a)) + 9]
+        new = ('<div class="svx">'
+               '<div class="svxhead"><p class="svxlead">Comprehensive mental health services tailored to your needs, rooted in Islamic values.</p>'
+               '<span class="svxfree"><img src="assets/img/icons/lock.svg" alt="" width="28" height="28"><span><strong>First session free</strong> with any therapist</span></span></div>'
+               '<div class="svxtabs" role="group" aria-label="Choose a service">' + tabs + '</div>'
+               '<article class="svxcard">'
+               '<div class="svxph"><img src="{{svc.img}}" alt="{{svc.alt}}" width="800" height="600"><span class="svxprice">{{svc.price}}</span></div>'
+               '<div class="svxbody"><h2>{{svc.t}}</h2><p>{{svc.d}}</p><ul class="svxpts">' + pts + '</ul>'
+               '<a href="therapists.html" class="svxcta">Find your therapist</a></div>'
+               '</article></div>\n')
+        s = s[:a] + new + s[b:]
         s = s.replace('<h3 style="margin: 0; font-family: Lora, serif; font-size: 28px; font-weight: 600">{{svc.t}}</h3>', '<h2 style="margin: 0; font-family: Lora, serif; font-size: 28px; font-weight: 600">{{svc.t}}</h2>')
     if f == 'therapists.html': s = therapists_cards(s)
     s = fix_alts(s)
