@@ -126,6 +126,19 @@ def services_photos(s):
     s = s.replace(h3, '<img class="svcph" src="{{svc.img}}" alt="{{svc.alt}}" width="800" height="600">\n      ' + h3)
     return s
 
+TH2ART = '<article class="th2"><span class="th2img" data-ph="{{p.ph}}"><img src="{{p.img}}" alt="{{p.alt}}" width="640" height="620" loading="lazy"></span><div class="th2b"><div class="th2top"><div><h2>{{p.name}}</h2><span class="role">{{p.role}}</span></div><span class="th2on"><i aria-hidden="true"></i>{{p.mode}}</span></div><p>{{p.line}}</p><ul class="th2chips" aria-label="Specialities"><sc-for list="{{p.chipList}}" as="c" hint-placeholder-count="2"><li>{{c.c}}</li></sc-for></ul></div><div class="th2f"><a href="book-a-session.html" onClick="{{p.book}}" class="btn navy th2btn"><svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" height="20" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M5 10h14v2h2V6c0-1.1-.9-2-2-2h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20a2 2 0 0 0 2 2h7v-2H5zm0-4h14v2H5zm17.84 10.28-.71.71-2.12-2.12.71-.71a.996.996 0 0 1 1.41 0l.71.71c.39.39.39 1.02 0 1.41m-3.54-.7 2.12 2.12-5.3 5.3H14v-2.12z"></path></svg>Book appointment</a></div></article>'
+def therapists_cards(s):
+    import re as _re
+    grid = '<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px">\n    <sc-for list="{{tlist}}"'
+    assert s.count(grid) == 1, 'grid'
+    s = s.replace(grid, '<div class="thgrid2">\n    <sc-for list="{{tlist}}"')
+    s, n = _re.subn(r'<article style="padding: 22px; border-radius: 28px;.*?</article>', lambda m: TH2ART, s, count=1, flags=_re.S)
+    assert n == 1, 'article'
+    old = "const tlist = matched.map(p => ({ name: p.name, role: p.role, line: p.line,"
+    assert s.count(old) == 1, 'map'
+    s = s.replace(old, "const tlist = matched.map(p => ({ name: p.name, role: String(p.role || '').split(' · ')[0], mode: String(p.role || '').split(' · ')[1] || 'Online', ph: /assets\\/img\\/therapist-/.test(String(p.img || '')) ? 'ph' : '', chipList: (p.chips || []).slice(0, 3).map(c => ({ c: c })), line: p.line,")
+    return s
+
 SAKINA = [('#1E2522', '#143C9E'), ('#2F5D50', '#8F485C'), ('stroke="#EDB766"', 'stroke="#FFFFFF"'), ('#F4EFE8', '#FFFFFF'), ('#FBF8F3', '#F7F9FE'), ('#E2D9CA', '#C4C5D4'), ('#D3C9B8', '#C4C5D4')]
 
 def head_fix(s):
@@ -134,6 +147,9 @@ def head_fix(s):
     s = s.replace(':focus-visible{outline:3px solid #C98B2F!important;outline-offset:2px}', '')
     s = s.replace('content="#1E2522"', 'content="#143C9E"')
     s = s.replace('</head>', '<style>\n' + CSS + '</style>\n</head>', 1)
+    if 'assets/entry.js' not in s:
+        s = s.replace('</head>', '<script src="assets/entry.js"></script>\n</head>', 1)
+        s = s.replace('</body>', '<script src="assets/reveal.js" defer></script>\n</body>', 1)
     return s
 
 def sakina(s):
@@ -183,6 +199,7 @@ def do(f):
             assert s.count(anchor) == 1, f
             s = s.replace(anchor, HDRVALS + '    return Object.assign(v2, nlVals, calmVals, userVals, {')
     if f == 'services.html': s = services_photos(s)
+    if f == 'therapists.html': s = therapists_cards(s)
     s = fix_alts(s)
     s = light_only(s)
     s = recolor(s)
