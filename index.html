@@ -585,6 +585,16 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 .strip .fcard .gi.g3{padding:7px;box-sizing:border-box;border-radius:18px!important;background:linear-gradient(145deg,#F3F5FF,#E6EBFF)!important;box-shadow:inset 0 0 0 1px rgba(20,60,158,.08)!important}
 .strip .fcard .g3 img{filter:drop-shadow(0 6px 12px rgba(20,40,120,.18))}
 img[src="assets/img/first-step.webp"]{object-position:50% 62%}
+
+/* About: video + tiles left, text and quote balanced right */
+#about .two{align-items:center}
+#about .collage{height:auto;gap:24px}
+#about .collage .ftiles{margin:0}
+#about .abtxt{display:flex;flex-direction:column;justify-content:center}
+#about .abtxt .bq{margin-top:28px;padding:28px 30px 26px;border-radius:24px;background:#FFFFFF;border:1px solid rgba(0,38,119,.08);box-shadow:0 14px 36px rgba(0,38,119,.08);position:relative}
+#about .abtxt .bq .bqm{top:-38px;left:22px;font-size:130px}
+#about .abtxt .bq{padding-top:34px}
+#about .abtxt .sign{margin-top:22px}
 </style>
 <style>.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 <script src="assets/dc-lite.js" defer></script>
@@ -703,13 +713,12 @@ img[src="assets/img/first-step.webp"]{object-position:50% 62%}
         </sc-if>
         <sc-if value="{{vidOn}}" hint-placeholder-val="{{ false }}"><video src="assets/video/shura-intro.mp4" controls autoplay playsinline aria-label="Discover Shura, our introduction video"></video></sc-if>
       </div>
-      <img class="abimg" src="assets/img/about-calm.webp" alt="A young woman in a hijab relaxing at home with tea and her laptop" width="1280" height="600" loading="lazy">
+      <ul class="ftiles" data-rv="ab"><li><span class="fti g3"><img src="assets/img/icons/scroll.svg" alt="" width="48" height="48"></span><span><strong>Faith-integrated care</strong><small>Islamic values woven into therapy</small></span></li><li><span class="fti g3"><img src="assets/img/icons/verified-badge.webp" alt="" width="48" height="48"></span><span><strong>Qualified professionals</strong><small>Licensed, carefully vetted therapists</small></span></li><li><span class="fti g3"><img src="assets/img/icons/lock.svg" alt="" width="48" height="48"></span><span><strong>Confidential and secure</strong><small>Private by design, always</small></span></li><li><span class="fti g3"><img src="assets/img/icons/worldwide-location.webp" alt="" width="48" height="48"></span><span><strong>Culturally sensitive</strong><small>Care that understands your world</small></span></li></ul>
     </div>
     <div class="abtxt">
       <p class="eyebrow">About Shura</p>
       <h2 id="ab-title" class="h2">A sanctuary for mind, heart and soul</h2>
       <p class="body">True well-being comes when mental health and faith are cared for together. Shura pairs evidence-based therapy with the wisdom of Islamic teaching, so your care is both professionally sound and spiritually affirming.</p>
-      <ul class="ftiles" data-rv="ab"><li><span class="fti g3"><img src="assets/img/icons/scroll.svg" alt="" width="48" height="48"></span><span><strong>Faith-integrated care</strong><small>Islamic values woven into therapy</small></span></li><li><span class="fti g3"><img src="assets/img/icons/verified-badge.webp" alt="" width="48" height="48"></span><span><strong>Qualified professionals</strong><small>Licensed, carefully vetted therapists</small></span></li><li><span class="fti g3"><img src="assets/img/icons/lock.svg" alt="" width="48" height="48"></span><span><strong>Confidential and secure</strong><small>Private by design, always</small></span></li><li><span class="fti g3"><img src="assets/img/icons/worldwide-location.webp" alt="" width="48" height="48"></span><span><strong>Culturally sensitive</strong><small>Care that understands your world</small></span></li></ul>
       <figure class="bq" data-rv="bq"><span class="bqm" aria-hidden="true">“</span><blockquote class="quote">It’s not about choosing between psychology and Islam. It’s about seeing how beautifully they can work together.</blockquote></figure>
       <div class="sign"><span><strong>Asma Fathima</strong><small>Founder, Shura</small></span><a href="about.html" class="btn navy">Read our story</a></div>
     </div>
