@@ -576,3 +576,13 @@ img[src="assets/img/first-step.webp"]{object-position:50% 62%}
 #about .abtxt .bq .bqm{top:-38px;left:22px;font-size:130px}
 #about .abtxt .bq{padding-top:34px}
 #about .abtxt .sign{margin-top:22px}
+#about .two{align-items:stretch}
+#about .abtxt{justify-content:space-between}
+#about .abtxt .eyebrow{margin-top:0}
+#about .abtxt .bq{margin-top:20px}
+#about .abtxt .sign{margin-top:18px}
+#about .abtxt .bq{margin-top:14px;padding:30px 28px 22px}
+#about .abtxt .sign{margin-top:14px}
+#about .abtxt .body{margin-bottom:0}
+#about .abtxt .h2{margin-bottom:14px}
+@media (min-width:901px){#about .collage{justify-content:space-between}}
