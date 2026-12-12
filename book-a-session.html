@@ -11,7 +11,6 @@
 <meta property="og:description" content="Book a session with your Shura therapist in your local time zone.">
 <meta property="og:image" content="assets/img/video-cover.jpg">
 <meta name="theme-color" content="#143C9E">
-<link rel="icon" href="assets/img/icon.png">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -292,7 +291,7 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
 <div style="flex: 1 0 auto; background: #F7F9FE; color: #181C20; font-family: Inter, system-ui, sans-serif">
   <header class="hd">
   <div class="wrap hdrow">
-    <a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.png" alt="" width="46" height="31"><span>SHURA</span></a>
+    <a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.webp" alt="" width="46" height="31"><span>SHURA</span></a>
     <nav class="nav" aria-label="Main">
       <a href="index.html" class="nl">Home</a>
       <a href="about.html" class="nl">About us</a>
@@ -348,7 +347,7 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
 
   <div style="max-width: 1200px; margin: 0 auto; padding: 8px 28px 56px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
     <aside style="flex: 1 1 300px; max-width: 380px; padding: 22px; border-radius: 26px; background: #FFFFFF; box-shadow: 0 1px 2px rgba(0,38,119,.04), 0 10px 28px rgba(0,38,119,.07); display: flex; flex-direction: column; gap: 14px">
-      <img src="{{th.img}}" alt="Placeholder portrait of {{th.name}}" style="width: 100%; height: 220px; object-fit: cover; object-position: center 20%; border-radius: 20px">
+      <img loading="lazy" decoding="async" src="{{th.img}}" alt="Placeholder portrait of {{th.name}}" style="width: 100%; height: 220px; object-fit: cover; object-position: center 20%; border-radius: 20px">
       <div style="display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-size: 22px; font-weight: 700">{{th.name}}</h2><span style="font-size: 14px; color: #444652">{{th.role}}</span></div>
       <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #444652">{{th.line}}</p>
       <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{th.chips}}" as="c" hint-placeholder-count="3"><span style="padding: 5px 10px; border-radius: 999px; background: #F1F4F9; font-size: 12px; font-weight: 600">{{c}}</span></sc-for></div>
@@ -418,7 +417,7 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
 
       <sc-if value="{{is.done}}" hint-placeholder-val="{{ false }}">
         <section style="display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
-          <img src="assets/img/booking-confirmed.webp" alt="A calendar with a check mark beside a lantern and a cup of tea" style="flex: 0 0 220px; width: 220px; height: 216px; object-fit: cover; border-radius: 24px">
+          <img loading="lazy" decoding="async" src="assets/img/booking-confirmed.webp" alt="A calendar with a check mark beside a lantern and a cup of tea" style="flex: 0 0 220px; width: 220px; height: 216px; object-fit: cover; border-radius: 24px">
           <div style="flex: 1 1 320px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
             <h2 style="margin: 0; font-family: Lora, serif; font-size: 30px; font-weight: 600">Your session is booked</h2>
             <p style="margin: 0; font-size: 16px; line-height: 1.6; color: #444652">{{when}} with {{th.name}}. We’ve emailed you the details and will remind you a day before and an hour before.</p>
@@ -437,7 +436,7 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
 </div>
 <footer class="ft">
   <div class="wrap ftgrid">
-    <div class="ftb"><a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.png" alt="" width="46" height="31"><span>SHURA</span></a><p>Where faith meets healing.</p><p class="small"><em>“Unquestionably, by the remembrance of Allāh hearts are assured.”</em> (13:28)</p></div>
+    <div class="ftb"><a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.webp" alt="" width="46" height="31"><span>SHURA</span></a><p>Where faith meets healing.</p><p class="small"><em>“Unquestionably, by the remembrance of Allāh hearts are assured.”</em> (13:28)</p></div>
     <div><h2>Navigate</h2><a href="about.html">About us</a><a href="services.html">Services</a><a href="therapists.html">Our therapists</a><a href="shura-hub.html">Shura Hub</a></div>
     <div><h2>Support</h2><a href="help.html">FAQ</a><a href="help.html">Crisis help</a><a href="help.html">Privacy and grievance officer</a><a href="for-therapists.html">Join as a therapist</a><a href="staff-sign-in.html">Staff sign-in</a></div>
     <div><h2>Connect</h2><a href="mailto:connect@shura.health">connect@shura.health</a><a href="newsletter.html">Newsletter</a><span class="small">Social media: coming soon</span></div>

@@ -11,7 +11,6 @@
 <meta property="og:description" content="Qur’anic verses and reflections for the heart, grouped by topic.">
 <meta property="og:image" content="assets/img/video-cover.jpg">
 <meta name="theme-color" content="#143C9E">
-<link rel="icon" href="assets/img/icon.png">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -331,7 +330,7 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
 <!-- Header -->
 <header class="hd">
   <div class="wrap hdrow">
-    <a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.png" alt="" width="46" height="31"><span>SHURA</span></a>
+    <a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.webp" alt="" width="46" height="31"><span>SHURA</span></a>
     <nav class="nav" aria-label="Main" onKeyDown="{{ddKey}}">
       <a href="index.html" class="nl">Home</a>
       <a href="about.html" class="nl">About us</a>
@@ -428,7 +427,7 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
     <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; align-items: start">
       <sc-for list="{{postCards}}" as="p" hint-placeholder-count="3">
         <article style="border-radius: 28px; background: {{p.bg}}; overflow: hidden; display: flex; flex-direction: column">
-          <sc-if value="{{p.hasCover}}" hint-placeholder-val="{{ false }}"><img src="{{p.cover}}" alt="{{p.coverAlt}}" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover"></sc-if>
+          <sc-if value="{{p.hasCover}}" hint-placeholder-val="{{ false }}"><img loading="lazy" decoding="async" src="{{p.cover}}" alt="{{p.coverAlt}}" style="display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover"></sc-if>
           <div style="padding: 24px 26px; display: flex; flex-direction: column; gap: 12px">
             <span style="font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: {{t.accent}}">{{p.topic}}</span>
             <h2 style="margin: 0; font-family: Lora, serif; font-size: 22px; font-weight: 600; line-height: 1.3">{{p.title}}</h2>
@@ -437,7 +436,7 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
             <sc-for list="{{p.auds}}" as="a" hint-placeholder-count="0"><sc-if value="{{a.ready}}" hint-placeholder-val="{{ false }}"><audio controls preload="metadata" src="{{a.url}}" aria-label="{{a.name}}" style="display: block; width: 100%"></audio></sc-if></sc-for>
             <sc-if value="{{p.open}}" hint-placeholder-val="{{ false }}">
               <sc-for list="{{p.paras}}" as="x" hint-placeholder-count="2"><p style="margin: 0; font-size: 15px; line-height: 1.75; color: {{t.ink}}">{{x.t}}</p></sc-for>
-              <sc-for list="{{p.extra}}" as="m" hint-placeholder-count="0"><sc-if value="{{m.ready}}" hint-placeholder-val="{{ false }}"><img src="{{m.url}}" alt="{{p.coverAlt}}" style="display: block; width: 100%; border-radius: 18px"></sc-if></sc-for>
+              <sc-for list="{{p.extra}}" as="m" hint-placeholder-count="0"><sc-if value="{{m.ready}}" hint-placeholder-val="{{ false }}"><img loading="lazy" decoding="async" src="{{m.url}}" alt="{{p.coverAlt}}" style="display: block; width: 100%; border-radius: 18px"></sc-if></sc-for>
               <sc-for list="{{p.pdfs}}" as="d" hint-placeholder-count="0"><sc-if value="{{d.ready}}" hint-placeholder-val="{{ false }}"><a href="{{d.url}}" target="_blank" rel="noopener" aria-label="{{d.label}}" style="align-self: flex-start; display: inline-flex; gap: 8px; align-items: center; padding: 10px 16px; border-radius: 999px; border: 1px solid {{t.line2}}; color: {{t.ink}}; font-size: 14px; font-weight: 600; text-decoration: none"><svg width="18" height="18" viewBox="0 -960 960 960" aria-hidden="true" fill="currentColor"><path d="M320-240h320v-80H320v80Zm0-160h320v-80H320v80ZM240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h320l240 240v480q0 33-23.5 56.5T720-80H240Zm280-520v-200H240v640h480v-440H520ZM240-800v200-200 640-640Z"></path></svg>{{d.name}}</a></sc-if></sc-for>
             </sc-if>
             <sc-if value="{{p.hasMore}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{p.toggle}}" aria-expanded="{{p.exp}}" style="align-self: flex-start; border: 0; background: transparent; padding: 6px 0; font-size: 14px; font-weight: 600; color: {{t.accent}}">{{p.more}}</button></sc-if>
@@ -451,7 +450,7 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
 </section>
 <footer class="ft">
   <div class="wrap ftgrid">
-    <div class="ftb"><a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.png" alt="" width="46" height="31"><span>SHURA</span></a><p>Where faith meets healing.</p><p class="small"><em>“Unquestionably, by the remembrance of Allāh hearts are assured.”</em> (13:28)</p></div>
+    <div class="ftb"><a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.webp" alt="" width="46" height="31"><span>SHURA</span></a><p>Where faith meets healing.</p><p class="small"><em>“Unquestionably, by the remembrance of Allāh hearts are assured.”</em> (13:28)</p></div>
     <div><h2>Navigate</h2><a href="about.html">About us</a><a href="services.html">Services</a><a href="therapists.html">Our therapists</a><a href="shura-hub.html">Shura Hub</a></div>
     <div><h2>Support</h2><a href="help.html">FAQ</a><a href="help.html">Crisis help</a><a href="help.html">Privacy and grievance officer</a><a href="for-therapists.html">Join as a therapist</a><a href="staff-sign-in.html">Staff sign-in</a></div>
     <div><h2>Connect</h2><a href="mailto:connect@shura.health">connect@shura.health</a><a href="newsletter.html">Newsletter</a><span class="small">Social media: coming soon</span></div>

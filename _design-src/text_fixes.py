@@ -71,10 +71,32 @@ def drop_calm(s):
     return s
 
 
+# images above the fold stay eager; everything else loads when scrolled to
+EAGER = ('logo-mark', 'ban-about', 'ban-help', 'ban-therapists')
+_IMGTAG = _re.compile(r'<img (?![^>]*loading=)([^>]*?)>')
+
+
+def lazyify(s):
+    def one(m):
+        attrs = m.group(1)
+        if any(k in attrs for k in EAGER):
+            if 'ban-' in attrs and 'fetchpriority' not in attrs:
+                return '<img fetchpriority="high" ' + attrs + '>'
+            return m.group(0)
+        return '<img loading="lazy" decoding="async" ' + attrs + '>'
+    return _IMGTAG.sub(one, s)
+
+
 def apply(s):
     for a, b in FIXES:
         s = s.replace(a, b)
     s = drop_calm(s)
+    s = s.replace('assets/img/logo-mark.png', 'assets/img/logo-mark.webp')
+    s = lazyify(s)
+    # one favicon link, not two
+    _fav = '<link rel="icon" href="assets/img/icon.png">\n'
+    while s.count(_fav) > 1:
+        s = s.replace(_fav, '', 1)
     # Services tabs: fill the [YOUR PRICE] / [Feature] placeholders
     for name, pts in SERVICE_POINTS.items():
         pat = _re.compile(r"(\{ t: '" + _re.escape(name) + r"',[^}]*?)price: '\[YOUR PRICE\]', points: \['\[Feature from your services page\]','\[Feature\]','\[Feature\]'\]")

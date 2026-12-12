@@ -11,7 +11,6 @@
 <meta property="og:description" content="Shura’s mission, values and approach: evidence-based therapy in harmony with Islamic faith.">
 <meta property="og:image" content="assets/img/video-cover.jpg">
 <meta name="theme-color" content="#143C9E">
-<link rel="icon" href="assets/img/icon.png">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -331,7 +330,7 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
 <!-- Header -->
 <header class="hd">
   <div class="wrap hdrow">
-    <a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.png" alt="" width="46" height="31"><span>SHURA</span></a>
+    <a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.webp" alt="" width="46" height="31"><span>SHURA</span></a>
     <nav class="nav" aria-label="Main" onKeyDown="{{ddKey}}">
       <a href="index.html" class="nl">Home</a>
       <a href="about.html" aria-current="page" class="nl on">About us</a>
@@ -384,7 +383,7 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
     </nav>
   </sc-if>
 </header>
-<section class="pbanner withph"><svg class="curves" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 300 C 260 200, 420 420, 760 320 S 1240 140, 1500 240" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2"></path><path d="M980 -20 C 1080 80, 1320 60, 1460 150" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="2"></path></svg><div class="wrap"><nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="index.html">Home</a></li><li><span aria-current="page">About us</span></li></ol></nav><h1>About us</h1><img class="banph" src="assets/img/ban-about.webp" alt="Two women in hijab talking warmly on a sofa over tea" width="1200" height="900"></div></section>
+<section class="pbanner withph"><svg class="curves" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 300 C 260 200, 420 420, 760 320 S 1240 140, 1500 240" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2"></path><path d="M980 -20 C 1080 80, 1320 60, 1460 150" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="2"></path></svg><div class="wrap"><nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="index.html">Home</a></li><li><span aria-current="page">About us</span></li></ol></nav><h1>About us</h1><img fetchpriority="high" class="banph" src="assets/img/ban-about.webp" alt="Two women in hijab talking warmly on a sofa over tea" width="1200" height="900"></div></section>
 
 
 <!-- Opening hero (client artwork) -->
@@ -395,7 +394,7 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
     <p style="margin: 0; font-size: 17px; line-height: 1.7; color: {{t.ink2}}">At Shura, we believe that true well-being is achieved when mental health is nurtured in harmony with one's spiritual core. Our approach integrates evidence-based psychological practices with the timeless wisdom of Islamic teachings, offering a path to healing that is both professionally sound and spiritually affirming. We provide a space for reflection, growth, and finding serenity.</p>
   </div>
   <div onClick="{{playVid}}" style="cursor: pointer; flex: 1 1 460px; min-width: 0; aspect-ratio: 16 / 9; border-radius: 30px; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 4px; padding: 0 28px 24px 116px; text-align: left; color: #FFFFFF">
-    <img src="assets/img/video-cover.jpg" alt="Still from the Shura intro video: Your first step is free. Begin today at shura.life." style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+    <img loading="lazy" decoding="async" src="assets/img/video-cover.jpg" alt="Still from the Shura intro video: Your first step is free. Begin today at shura.life." style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
     <span aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,19,21,0) 62%, rgba(10,19,21,.78))"></span>
     <button type="button" onClick="{{playVid}}" aria-label="Play the Shura intro video" style="cursor: pointer; z-index: 1; position: absolute; left: 26px; bottom: 22px; width: 72px; height: 72px; border-radius: 50%; border: 0; background: rgba(10,19,21,.55); box-shadow: 0 0 0 8px rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; color: #FFFFFF"><svg width="30" height="30" viewBox="0 -960 960 960" aria-hidden="true" fill="currentColor"><path d="M320-200v-560l440 280-440 280Zm80-280Zm0 134 210-134-210-134v268Z"></path></svg></button>
         <strong style="position: relative; font-family: Lora, serif; font-size: 26px">Discover Shura</strong>
@@ -418,7 +417,7 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px">
       <sc-for list="{{values}}" as="v" hint-placeholder-count="4">
         <div class="dust" style="padding: 26px 14px; border-radius: 22px; background: rgba(255,255,255,.07); display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center">
-          <img class="glimg1 vic" src="{{v.gi}}" alt="" width="56" height="56"><strong style="font-family: Lora, serif; font-size: 22px; color: #FFFFFF">{{v.t}}</strong>
+          <img loading="lazy" decoding="async" class="glimg1 vic" src="{{v.gi}}" alt="" width="56" height="56"><strong style="font-family: Lora, serif; font-size: 22px; color: #FFFFFF">{{v.t}}</strong>
           <span style="font-size: 14px; opacity: .8">{{v.en}}</span>
         </div>
       </sc-for>
@@ -437,7 +436,7 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
   <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px">
     <sc-for list="{{approach}}" as="a" hint-placeholder-count="4">
       <div style="padding: 26px; border-radius: 26px; background: {{t.surface}}; box-shadow: {{t.shadow}}; display: flex; flex-direction: column; gap: 10px">
-        <span class="glimg" style="width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; color: {{t.accent}}"><img src="{{a.gi}}" alt="" width="54" height="54"></span>
+        <span class="glimg" style="width: 54px; height: 54px; display: flex; align-items: center; justify-content: center; color: {{t.accent}}"><img loading="lazy" decoding="async" src="{{a.gi}}" alt="" width="54" height="54"></span>
         <h3 style="margin: 0; font-size: 19px; font-weight: 600">{{a.t}}</h3>
         <p style="margin: 0; font-size: 15px; line-height: 1.6; color: {{t.ink2}}">{{a.d}}</p>
       </div>
@@ -465,7 +464,7 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
 <!-- FAQ -->
 <footer class="ft">
   <div class="wrap ftgrid">
-    <div class="ftb"><a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.png" alt="" width="46" height="31"><span>SHURA</span></a><p>Where faith meets healing.</p><p class="small"><em>“Unquestionably, by the remembrance of Allāh hearts are assured.”</em> (13:28)</p></div>
+    <div class="ftb"><a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.webp" alt="" width="46" height="31"><span>SHURA</span></a><p>Where faith meets healing.</p><p class="small"><em>“Unquestionably, by the remembrance of Allāh hearts are assured.”</em> (13:28)</p></div>
     <div><h2>Navigate</h2><a href="about.html">About us</a><a href="services.html">Services</a><a href="therapists.html">Our therapists</a><a href="shura-hub.html">Shura Hub</a></div>
     <div><h2>Support</h2><a href="help.html">FAQ</a><a href="help.html">Crisis help</a><a href="help.html">Privacy and grievance officer</a><a href="for-therapists.html">Join as a therapist</a><a href="staff-sign-in.html">Staff sign-in</a></div>
     <div><h2>Connect</h2><a href="mailto:connect@shura.health">connect@shura.health</a><a href="newsletter.html">Newsletter</a><span class="small">Social media: coming soon</span></div>
