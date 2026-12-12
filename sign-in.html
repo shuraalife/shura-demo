@@ -496,7 +496,7 @@ img.vic{width:52px;height:52px;margin-bottom:6px}
 <footer style="border-top: 1px solid #C4C5D4; background: #F7F9FE; color: #444652; font-family: Inter, system-ui, sans-serif">
   <div style="max-width: 1240px; margin: 0 auto; padding: 24px 28px 28px; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; font-size: 14px">
     <a href="index.html" aria-label="Shura home" style="color: #181C20; text-decoration: none"><span style="display: inline-flex; flex-direction: column; align-items: center; gap: 2px"><img src="assets/img/logo-mark.png" alt="" width="44" height="30" style="display: block; width: 44px; height: 30px"><span aria-hidden="true" style="font-family: Lora, serif; font-size: 10px; font-weight: 600; letter-spacing: 4px; padding-left: 4px">SHURA</span></span></a>
-    <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 22px"><a href="help.html" style="color: #444652">Help &amp; FAQ</a><a href="help.html" style="color: #444652">Privacy &amp; grievance</a><a href="help.html" style="color: #444652">Terms</a><a href="help.html" style="color: #444652">Cancellations &amp; refunds</a><a href="help.html" style="color: #444652">Crisis help</a></nav>
+    <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 22px"><a href="help.html" style="color: #444652">Help &amp; FAQ</a><a href="help.html" style="color: #444652">Privacy &amp; Grievance</a><a href="help.html" style="color: #444652">Terms</a><a href="help.html" style="color: #444652">Cancellations &amp; Refunds</a><a href="help.html" style="color: #444652">Crisis help</a></nav>
     <span style="display: flex; flex-direction: column; gap: 2px; font-size: 13px"><span>connect@shura.health</span><span>© 2026 Shura. All rights reserved.</span></span>
   </div>
 </footer>
@@ -892,7 +892,7 @@ const SHURA_MAP = [
   [/school|exam|study|studies|college|university|grades|homework/, ['School issues', 'Education and learning disabilities']],
   [/learning (difficult|disab)|dyslexi/, ['Education and learning disabilities']],
   [/job|career|work|boss|office|unemploy|business/, ['Career guidance', 'Stress']],
-  [/faith|iman|imaan|doubt|religio|islam|deen|prayer|salah|spiritual|allah|god/, ['Faith & doubts', 'Spirituality']],
+  [/faith|iman|imaan|doubt|religio|islam|deen|prayer|salah|spiritual|allah|god/, ['Faith & Doubts', 'Spirituality']],
   [/waswas|wasw|intrusive thought|ocd|obsess|compuls|checking again|keep washing/, ['Obsessive-compulsive disorder (OCD)']],
   [/trauma|ptsd|flashback|accident|war|refugee/, ['Trauma', 'Post-traumatic stress disorder (PTSD)']],
   [/sexual abuse|molest|rape|assault/, ['Sexual abuse', 'Trauma']],
@@ -970,7 +970,7 @@ function sakinaVals(c) {
     { k: /emergenc|urgent|crisis|helpline|hotline|help now|not safe|unsafe|in danger|abuse/, r: { a: 'If you or someone else is in danger, please call your local emergency number now. For free, confidential support any time, our Help page lists helplines for several countries. Shura is not an emergency service, but we are here for you when you’re ready.', l: [['Crisis helplines', 'help.html'], ['Grounding exercise', 'calm-corner.html']], crisis: true } },
     { k: /^(hi|hello|hey|salaam|salam|assalam|as.?salamu|asalam)/, r: { a: 'Wa ʿalaykum as-salām. I’m Sakina, Shura’s helper. I can answer quick questions about sessions, prices, booking, privacy and more. What would you like to know?' } },
     { k: /price|\bcosts?\b|\bfees?\b|how much|charge|expensive|afford|\bfree\b/, r: { a: 'Your first session is free. After that, sessions are usually ' + money(800) + ' – ' + money(2000) + ', depending on the therapist. Each profile shows the exact price in your currency before you book.', l: [['See therapists', 'therapists.html'], ['Services', 'services.html']] } },
-    { k: /\bpay|\bcard\b|\bupi\b|wallet|refund|money back/, r: { a: 'You pay once per session, with no subscriptions or hidden charges, by card or a local payment method through our secure checkout. Cancel at least 4 hours before for a full refund (5–7 business days). If your therapist cancels, you always get a full refund.', l: [['Cancellations & refunds', 'help.html']] } },
+    { k: /\bpay|\bcard\b|\bupi\b|wallet|refund|money back/, r: { a: 'You pay once per session, with no subscriptions or hidden charges, by card or a local payment method through our secure checkout. Cancel at least 4 hours before for a full refund (5–7 business days). If your therapist cancels, you always get a full refund.', l: [['Cancellations & Refunds', 'help.html']] } },
     { k: /my (next |upcoming )?(session|appointment|booking)s?\b|upcoming|join (my )?(call|session)|session link|my therapist/, r: { a: 'Your upcoming sessions, the join link and messages with your therapist are all in My space. The join button opens 10 minutes before your session.', l: [['Open My space', 'my-space.html']] } },
     { k: /cancel|reschedul|change (my )?(session|time|booking)|miss/, r: { a: 'You can cancel or reschedule from My space. Cancel at least 4 hours before your session for a full refund. Cancelling later, or not joining, isn’t refunded, and a late-cancelled free session counts as used.', l: [['My space', 'my-space.html'], ['Full policy', 'help.html']] } },
     { k: /\bbook|appointment|\bschedul|\bslots?\b|\bget started|\bstart\b|\bbegin|sign ?up|register|join a session/, r: { a: 'Booking takes about two minutes: choose a therapist, pick an open slot (shown in your local time), and confirm. Your first session is free.', l: [['Get started', 'get-started.html'], ['Book a session', 'book-a-session.html']] } },
@@ -984,7 +984,7 @@ function sakinaVals(c) {
     { k: /under ?18|\bteen|\bchild|\bkids?\b|\bparent|\bminor|guardian|\bson\b|daughter/, r: { a: 'Under-18s are welcome. A parent or guardian gives consent first. They see bookings and payments, but not what is said in sessions unless there is a serious safety risk.', l: [['Get started', 'get-started.html']] } },
     { k: /anxi|panic|stress|breath|\bcalm|overwhelm|can.?t sleep|worr|\bsad\b|lonely|depress/, r: { a: 'I’m sorry it feels heavy right now. The Calm Corner has short exercises that can help in the moment: guided breathing, 5-4-3-2-1 grounding, a worry sorter and a tasbih counter. If this keeps coming back, talking with a therapist can really help.', l: [['Open Calm Corner', 'calm-corner.html'], ['Find a therapist', 'therapists.html']] } },
     { k: /\bverses?\b|\bayah|\bayat|\bhub\b|article|podcast|\breading\b/, r: { a: 'Shura Hub has Qur’an verses with short reflections, grouped by topic: patience, anxiety, forgiveness, strength and more.', l: [['Open Shura Hub', 'shura-hub.html']] } },
-    { k: /contact|email|human|person|support team|talk to (someone|a person)|complain|grievance/, r: { a: 'You can reach our team at connect@shura.health. For privacy requests, our grievance officer is listed on the Help page.', l: [['Help & support', 'help.html']] } },
+    { k: /contact|email|human|person|support team|talk to (someone|a person)|complain|grievance/, r: { a: 'You can reach our team at connect@shura.health. For privacy requests, our grievance officer is listed on the Help page.', l: [['Help & Support', 'help.html']] } },
     { k: /what is shura|about (you|shura|us)|who (are|runs)|founder|mission/, r: { a: 'Shura is an online mental-health platform where faith meets healing. It connects you with licensed Muslim therapists, and was founded by Asma Fathima.', l: [['About us', 'about.html']] } },
     { k: /thank|jazak|shukran|\bbye\b/, r: { a: 'Wa iyyākum. Take care of yourself. I’m here whenever you have another question.' } }
   ];
@@ -1067,7 +1067,7 @@ class Component extends DCLogic {
       if (U && U.email === email && U.prefs) { SHURA.saveUser(Object.assign({}, U, { provider })); const r = SHURA.get('shura.returnTo', ''); SHURA.set('shura.returnTo', null); SHURA.go(r || 'my-space.html'); return; }
       this.setState({ email, name: name || S.name, provider, step: provider === 'google' ? 2 : 1, gDlg: false, emErr: '', gErr: '' }); top();
     };
-    const COMMON = ['Anxiety', 'Depression', 'Stress', 'Family conflict', 'Marital', 'Grief', 'Faith & doubts', 'Trauma', 'Anger management', 'Sleep or insomnia', 'Self-esteem', 'Relationship issues', 'Career guidance', 'School issues', 'Parenting'];
+    const COMMON = ['Anxiety', 'Depression', 'Stress', 'Family conflict', 'Marital', 'Grief', 'Faith & Doubts', 'Trauma', 'Anger management', 'Sleep or insomnia', 'Self-esteem', 'Relationship issues', 'Career guidance', 'School issues', 'Parenting'];
     const shown = COMMON.concat(S.topics.filter(x => !COMMON.includes(x)));
     const U0 = SHURA.user();
     const codeFull = S.code.every(d => /^\d$/.test(d));

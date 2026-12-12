@@ -276,7 +276,7 @@ img.vic{width:52px;height:52px;margin-bottom:6px}
 
 <div style="min-height: 100vh; display: flex; flex-direction: column; background: #F7F9FE">
 <div style="flex: 1 0 auto; background: #F7F9FE; color: #181C20; font-family: Inter, system-ui, sans-serif">
-  <div class="ubar"><div class="wrap ubrow"><span class="ubl"><span><svg width="16" height="16" viewBox="0 -960 960 960" aria-hidden="true" fill="currentColor"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h480q33 0 56.5 23.5T720-720v180l160-160v440L720-420v180q0 33-23.5 56.5T640-160H160Zm0-80h480v-480H160v480Zm0 0v-480 480Z"></path></svg>Online sessions by video or audio</span><span class="ubmail"><svg width="16" height="16" viewBox="0 -960 960 960" aria-hidden="true" fill="currentColor"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"></path></svg><a href="mailto:connect@shura.health">connect@shura.health</a></span></span><a href="help.html" class="ubcrisis">Crisis &amp; support</a></div></div>
+  <div class="ubar"><div class="wrap ubrow"><span class="ubl"><span><svg width="16" height="16" viewBox="0 -960 960 960" aria-hidden="true" fill="currentColor"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h480q33 0 56.5 23.5T720-720v180l160-160v440L720-420v180q0 33-23.5 56.5T640-160H160Zm0-80h480v-480H160v480Zm0 0v-480 480Z"></path></svg>Online sessions by video or audio</span><span class="ubmail"><svg width="16" height="16" viewBox="0 -960 960 960" aria-hidden="true" fill="currentColor"><path d="M160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h640q33 0 56.5 23.5T880-720v480q0 33-23.5 56.5T800-160H160Zm320-280L160-640v400h640v-400L480-440Zm0-80 320-200H160l320 200ZM160-640v-80 480-400Z"></path></svg><a href="mailto:connect@shura.health">connect@shura.health</a></span></span><a href="help.html" class="ubcrisis">Crisis &amp; Support</a></div></div>
 <header class="hd">
   <div class="wrap hdrow">
     <a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.png" alt="" width="46" height="31"><span>SHURA</span></a>
@@ -823,7 +823,7 @@ const SHURA_MAP = [
   [/school|exam|study|studies|college|university|grades|homework/, ['School issues', 'Education and learning disabilities']],
   [/learning (difficult|disab)|dyslexi/, ['Education and learning disabilities']],
   [/job|career|work|boss|office|unemploy|business/, ['Career guidance', 'Stress']],
-  [/faith|iman|imaan|doubt|religio|islam|deen|prayer|salah|spiritual|allah|god/, ['Faith & doubts', 'Spirituality']],
+  [/faith|iman|imaan|doubt|religio|islam|deen|prayer|salah|spiritual|allah|god/, ['Faith & Doubts', 'Spirituality']],
   [/waswas|wasw|intrusive thought|ocd|obsess|compuls|checking again|keep washing/, ['Obsessive-compulsive disorder (OCD)']],
   [/trauma|ptsd|flashback|accident|war|refugee/, ['Trauma', 'Post-traumatic stress disorder (PTSD)']],
   [/sexual abuse|molest|rape|assault/, ['Sexual abuse', 'Trauma']],
@@ -901,7 +901,7 @@ function sakinaVals(c) {
     { k: /emergenc|urgent|crisis|helpline|hotline|help now|not safe|unsafe|in danger|abuse/, r: { a: 'If you or someone else is in danger, please call your local emergency number now. For free, confidential support any time, our Help page lists helplines for several countries. Shura is not an emergency service, but we are here for you when you’re ready.', l: [['Crisis helplines', 'help.html'], ['Grounding exercise', 'calm-corner.html']], crisis: true } },
     { k: /^(hi|hello|hey|salaam|salam|assalam|as.?salamu|asalam)/, r: { a: 'Wa ʿalaykum as-salām. I’m Sakina, Shura’s helper. I can answer quick questions about sessions, prices, booking, privacy and more. What would you like to know?' } },
     { k: /price|\bcosts?\b|\bfees?\b|how much|charge|expensive|afford|\bfree\b/, r: { a: 'Your first session is free. After that, sessions are usually ' + money(800) + ' – ' + money(2000) + ', depending on the therapist. Each profile shows the exact price in your currency before you book.', l: [['See therapists', 'therapists.html'], ['Services', 'services.html']] } },
-    { k: /\bpay|\bcard\b|\bupi\b|wallet|refund|money back/, r: { a: 'You pay once per session, with no subscriptions or hidden charges, by card or a local payment method through our secure checkout. Cancel at least 4 hours before for a full refund (5–7 business days). If your therapist cancels, you always get a full refund.', l: [['Cancellations & refunds', 'help.html']] } },
+    { k: /\bpay|\bcard\b|\bupi\b|wallet|refund|money back/, r: { a: 'You pay once per session, with no subscriptions or hidden charges, by card or a local payment method through our secure checkout. Cancel at least 4 hours before for a full refund (5–7 business days). If your therapist cancels, you always get a full refund.', l: [['Cancellations & Refunds', 'help.html']] } },
     { k: /my (next |upcoming )?(session|appointment|booking)s?\b|upcoming|join (my )?(call|session)|session link|my therapist/, r: { a: 'Your upcoming sessions, the join link and messages with your therapist are all in My space. The join button opens 10 minutes before your session.', l: [['Open My space', 'my-space.html']] } },
     { k: /cancel|reschedul|change (my )?(session|time|booking)|miss/, r: { a: 'You can cancel or reschedule from My space. Cancel at least 4 hours before your session for a full refund. Cancelling later, or not joining, isn’t refunded, and a late-cancelled free session counts as used.', l: [['My space', 'my-space.html'], ['Full policy', 'help.html']] } },
     { k: /\bbook|appointment|\bschedul|\bslots?\b|\bget started|\bstart\b|\bbegin|sign ?up|register|join a session/, r: { a: 'Booking takes about two minutes: choose a therapist, pick an open slot (shown in your local time), and confirm. Your first session is free.', l: [['Get started', 'get-started.html'], ['Book a session', 'book-a-session.html']] } },
@@ -915,7 +915,7 @@ function sakinaVals(c) {
     { k: /under ?18|\bteen|\bchild|\bkids?\b|\bparent|\bminor|guardian|\bson\b|daughter/, r: { a: 'Under-18s are welcome. A parent or guardian gives consent first. They see bookings and payments, but not what is said in sessions unless there is a serious safety risk.', l: [['Get started', 'get-started.html']] } },
     { k: /anxi|panic|stress|breath|\bcalm|overwhelm|can.?t sleep|worr|\bsad\b|lonely|depress/, r: { a: 'I’m sorry it feels heavy right now. The Calm Corner has short exercises that can help in the moment: guided breathing, 5-4-3-2-1 grounding, a worry sorter and a tasbih counter. If this keeps coming back, talking with a therapist can really help.', l: [['Open Calm Corner', 'calm-corner.html'], ['Find a therapist', 'therapists.html']] } },
     { k: /\bverses?\b|\bayah|\bayat|\bhub\b|article|podcast|\breading\b/, r: { a: 'Shura Hub has Qur’an verses with short reflections, grouped by topic: patience, anxiety, forgiveness, strength and more.', l: [['Open Shura Hub', 'shura-hub.html']] } },
-    { k: /contact|email|human|person|support team|talk to (someone|a person)|complain|grievance/, r: { a: 'You can reach our team at connect@shura.health. For privacy requests, our grievance officer is listed on the Help page.', l: [['Help & support', 'help.html']] } },
+    { k: /contact|email|human|person|support team|talk to (someone|a person)|complain|grievance/, r: { a: 'You can reach our team at connect@shura.health. For privacy requests, our grievance officer is listed on the Help page.', l: [['Help & Support', 'help.html']] } },
     { k: /what is shura|about (you|shura|us)|who (are|runs)|founder|mission/, r: { a: 'Shura is an online mental-health platform where faith meets healing. It connects you with licensed Muslim therapists, and was founded by Asma Fathima.', l: [['About us', 'about.html']] } },
     { k: /thank|jazak|shukran|\bbye\b/, r: { a: 'Wa iyyākum. Take care of yourself. I’m here whenever you have another question.' } }
   ];
@@ -964,7 +964,7 @@ class Component extends DCLogic {
     const used = all.some(b => b.status === 'booked' || b.lateCancel || new Date(b.start).getTime() < Date.now());
     const free = !used;
     const fee = money(th.fee), feeLess = '− ' + money(th.fee), toPay = free ? money(0) : money(th.fee);
-    const names = ['Time', 'Review & pay', 'Booked'];
+    const names = ['Time', 'Review & Pay', 'Booked'];
     const steps = names.map((t, i) => ({ t: (i + 1) + '. ' + t, bg: i === S.step ? '#143C9E' : i < S.step ? '#E3E7FF' : '#F1F4F9', ink: i === S.step ? '#FFFFFF' : '#444652' }));
     const base = new Date(); base.setHours(0, 0, 0, 0); base.setDate(base.getDate() + 1);
     const dayAt = (i) => { const d = new Date(base); d.setDate(d.getDate() + i); return d; };

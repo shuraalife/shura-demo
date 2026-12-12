@@ -50,4 +50,8 @@ def apply(s):
     for name, pts in SERVICE_POINTS.items():
         pat = _re.compile(r"(\{ t: '" + _re.escape(name) + r"',[^}]*?)price: '\[YOUR PRICE\]', points: \['\[Feature from your services page\]','\[Feature\]','\[Feature\]'\]")
         s = pat.sub(lambda m: m.group(1) + "price: priceRange + ' per session', points: [" + ",".join("'" + p + "'" for p in pts) + "]", s)
+    # Short labels joined by '&' in Title Case: 'Faith & doubts' -> 'Faith & Doubts'
+    s = _AMP.sub(lambda m: m.group(1) + m.group(2) + m.group(3) + ' '.join(w[:1].upper() + w[1:] for w in m.group(4).split(' ')) + m.group(5), s)
     return s
+
+_AMP = _re.compile(r"(['\">])([A-Z][a-z]+)( (?:&amp;|&) )([a-z]+(?: [a-z]+)?)(['\"<])")
