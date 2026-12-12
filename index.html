@@ -405,6 +405,34 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
   html:not(.jin) .jflow .jsteps li::after{transform:scaleY(0)}
   .jflow .jsteps li::after{transform-origin:center top}
 }
+
+/* about: video only, feature tiles, big quote */
+.collage{padding:0}
+.collage .vid{box-shadow:0 30px 60px rgba(0,38,119,.20)}
+.ftiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 4px;padding:0;list-style:none}
+@media (max-width:520px){.ftiles{grid-template-columns:1fr}}
+.ftiles li{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:#FFFFFF;border:1px solid #E3E6F0;transition:transform .35s cubic-bezier(.2,0,0,1),box-shadow .35s ease,border-color .35s ease}
+.ftiles li:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,38,119,.10);border-color:#C9D2F5}
+.fti{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#DCE1FF,#F1F4FF);color:#143C9E}
+.ftiles li:nth-child(2) .fti,.ftiles li:nth-child(3) .fti{background:linear-gradient(145deg,#FFD9E0,#FFF1F4);color:#8F485C}
+.ftiles li:hover .fti{transform:rotate(-6deg) scale(1.06)}
+.fti{transition:transform .35s cubic-bezier(.3,1.5,.6,1)}
+.ftiles strong{display:block;font-family:'Wix Madefor Display',system-ui,sans-serif;font-size:16px;font-weight:700;color:#181C20;line-height:1.25}
+.ftiles small{display:block;font-size:14px;color:#444652;line-height:1.35;margin-top:2px}
+.bq{position:relative;margin:8px 0 0;padding:48px 0 0 4px}
+.bqm{position:absolute;top:-22px;left:-6px;font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:170px;line-height:1;background:linear-gradient(180deg,#C0607A 0%,rgba(192,96,122,.45) 50%,rgba(192,96,122,0) 85%);-webkit-background-clip:text;background-clip:text;color:transparent;pointer-events:none;user-select:none}
+.bq .quote{position:relative;z-index:1;border:0;padding:0;font-style:normal;font-weight:600;font-size:clamp(19px,1.7vw,22px);line-height:1.5;color:#181C20}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.rv-ab) .ftiles li{opacity:0;transform:translateY(18px)}
+  .ftiles li{transition:opacity .6s ease,transform .7s cubic-bezier(.2,0,0,1),box-shadow .35s ease,border-color .35s ease}
+  .rv-ab .ftiles li:nth-child(2){transition-delay:.12s,.12s,0s,0s}.rv-ab .ftiles li:nth-child(3){transition-delay:.24s,.24s,0s,0s}.rv-ab .ftiles li:nth-child(4){transition-delay:.36s,.36s,0s,0s}
+  html:not(.rv-ab) .fti{transform:scale(.5) rotate(-20deg)}
+  .rv-ab .ftiles li .fti{transition-delay:.2s}.rv-ab .ftiles li:nth-child(2) .fti{transition-delay:.32s}.rv-ab .ftiles li:nth-child(3) .fti{transition-delay:.44s}.rv-ab .ftiles li:nth-child(4) .fti{transition-delay:.56s}
+  html:not(.rv-bq) .bqm{opacity:0;transform:translateY(24px) scale(.85)}
+  .bqm{transform-origin:left bottom;transition:opacity .8s ease,transform 1s cubic-bezier(.2,0,0,1)}
+  html:not(.rv-bq) .bq .quote{opacity:0;transform:translateY(10px)}
+  .bq .quote{transition:opacity .8s ease .2s,transform .8s ease .2s}
+}
 </style>
 <style>.demo-bar{position:sticky;top:0;z-index:50;background:#1E2522;color:#F3EEE4;font:500 13px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:7px 12px}</style>
 <script src="assets/dc-lite.js" defer></script>
@@ -531,19 +559,13 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
         </sc-if>
         <sc-if value="{{vidOn}}" hint-placeholder-val="{{ false }}"><video src="assets/video/shura-intro.mp4" controls autoplay playsinline aria-label="Discover Shura, our introduction video"></video></sc-if>
       </div>
-      <img class="small" src="assets/img/session-brother.webp" alt="A man at home on a video call on his laptop, talking calmly with his therapist" width="1672" height="941">
     </div>
     <div class="abtxt">
       <p class="eyebrow">About Shura</p>
       <h2 id="ab-title" class="h2">A sanctuary for mind, heart and soul</h2>
-      <p class="body">We believe true well-being comes when mental health is nurtured in harmony with your spiritual core. Shura brings evidence-based psychology together with the timeless wisdom of Islamic teachings, a path to healing that is professionally sound and spiritually affirming.</p>
-      <ul class="checks">
-        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#143C9E"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Faith-integrated care</li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#143C9E"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Qualified professionals</li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#143C9E"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Confidential and secure</li>
-        <li><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#143C9E"></circle><path d="M7 12.5l3 3 7-7" fill="none" stroke="#FFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Culturally sensitive</li>
-      </ul>
-      <blockquote class="quote">“It’s not about choosing between psychology and Islam. It’s about seeing how beautifully they can work together.”</blockquote>
+      <p class="body">True well-being comes when mental health and faith are cared for together. Shura pairs evidence-based therapy with the wisdom of Islamic teaching, so your care is both professionally sound and spiritually affirming.</p>
+      <ul class="ftiles" data-rv="ab"><li><span class="fti"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M560-564v-68q33-14 67.5-21t72.5-7q26 0 51 4t49 10v64q-24-9-48.5-13.5T700-600q-38 0-73 9.5T560-564Zm0 220v-68q33-14 67.5-21t72.5-7q26 0 51 4t49 10v64q-24-9-48.5-13.5T700-380q-38 0-73 9t-67 27Zm0-110v-68q33-14 67.5-21t72.5-7q26 0 51 4t49 10v64q-24-9-48.5-13.5T700-490q-38 0-73 9.5T560-454ZM260-320q47 0 91.5 10.5T440-278v-394q-41-24-87-36t-93-12q-36 0-71.5 7T120-692v396q35-12 69.5-18t70.5-6Zm260 42q44-21 88.5-31.5T700-320q36 0 70.5 6t69.5 18v-396q-33-14-68.5-21t-71.5-7q-47 0-93 12t-87 36v394Zm-40 118q-48-38-104-59t-116-21q-42 0-82.5 11T100-198q-21 11-40.5-1T40-234v-482q0-11 5.5-21T62-752q46-24 96-36t102-12q58 0 113.5 15T480-740q51-30 106.5-45T700-800q52 0 102 12t96 36q11 5 16.5 15t5.5 21v482q0 23-19.5 35t-40.5 1q-37-20-77.5-31T700-240q-60 0-116 21t-104 59ZM280-494Z"/></svg></span><span><strong>Faith-integrated care</strong><small>Islamic values woven into therapy</small></span></li><li><span class="fti"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M595-355q-35-35-35-85t35-85q35-35 85-35t85 35q35 35 35 85t-35 85q-35 35-85 35t-85-35Zm113.5-56.5Q720-423 720-440t-11.5-28.5Q697-480 680-480t-28.5 11.5Q640-457 640-440t11.5 28.5Q663-400 680-400t28.5-11.5ZM440-40v-116q0-21 10-39.5t28-29.5q32-19 67.5-31.5T618-275l62 75 62-75q37 6 72 18.5t67 31.5q18 11 28.5 29.5T920-156v116H440Zm79-80h123l-54-66q-18 5-35 13t-34 17v36Zm199 0h122v-36q-16-10-33-17.5T772-186l-54 66Zm-76 0Zm76 0Zm-518 0q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v200q-16-20-35-38t-45-24v-138H200v560h166q-3 11-4.5 22t-1.5 22v36H200Zm80-480h280q26-20 57-30t63-10v-40H280v80Zm0 160h200q0-21 4.5-41t12.5-39H280v80Zm0 160h138q11-9 23.5-16t25.5-13v-51H280v80Zm-80 80v-560 137-17 440Zm480-240Z"/></svg></span><span><strong>Qualified professionals</strong><small>Licensed, carefully vetted therapists</small></span></li><li><span class="fti"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m438-338 226-226-57-57-169 169-84-84-57 57 141 141Zm42 258q-139-35-229.5-159.5T160-516v-244l320-120 320 120v244q0 152-90.5 276.5T480-80Zm0-84q104-33 172-132t68-220v-189l-240-90-240 90v189q0 121 68 220t172 132Zm0-316Z"/></svg></span><span><strong>Confidential and secure</strong><small>Private by design, always</small></span></li><li><span class="fti"><svg width="24" height="24" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M40-160v-160q0-34 23.5-57t56.5-23h131q20 0 38 10t29 27q29 39 71.5 61t90.5 22q49 0 91.5-22t70.5-61q13-17 30.5-27t36.5-10h131q34 0 57 23t23 57v160H640v-91q-35 25-75.5 38T480-200q-43 0-84-13.5T320-252v92H40Zm440-160q-38 0-72-17.5T351-386q-17-25-42.5-39.5T253-440q22-37 93-58.5T480-520q63 0 134 21.5t93 58.5q-29 0-55 14.5T609-386q-22 32-56 49t-73 17ZM160-440q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T280-560q0 50-34.5 85T160-440Zm640 0q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T920-560q0 50-34.5 85T800-440ZM480-560q-50 0-85-35t-35-85q0-51 35-85.5t85-34.5q51 0 85.5 34.5T600-680q0 50-34.5 85T480-560Z"/></svg></span><span><strong>Culturally sensitive</strong><small>Care that understands your world</small></span></li></ul>
+      <figure class="bq" data-rv="bq"><span class="bqm" aria-hidden="true">“</span><blockquote class="quote">It’s not about choosing between psychology and Islam. It’s about seeing how beautifully they can work together.</blockquote></figure>
       <div class="sign"><span><strong>Asma Fathima</strong><small>Founder, Shura</small></span><a href="about.html" class="btn navy">Read our story</a></div>
     </div>
   </div>
@@ -1553,7 +1575,7 @@ class Component extends DCLogic {
       hubTabs, hubTopics, hubIsVerses, hubEmpty, hubHas, postsHas, postCards, hubWhat, hubCards, hubMore, hubLeft, hubShowMore, values, trust, faqs, partner, voiceDots });
   }
   setSkin(v) { this.setState({ skin: v }); try { localStorage.setItem('shura.skin', v); } catch (e) {} }
-  componentDidMount() { try { const fl = () => { const el = document.querySelector('.jflow'); if (!el) return false; if (!('IntersectionObserver' in window)) { document.documentElement.classList.add('jin'); return true; } const io = new IntersectionObserver((es) => { if (es.some(x => x.isIntersecting)) { document.documentElement.classList.add('jin'); io.disconnect(); } }, { threshold: 0.25 }); io.observe(el); return true; }; if (!fl()) setTimeout(fl, 300); } catch (e) { document.documentElement.classList.add('jin'); } this._onStore = (e) => { if (e.key === 'shura.skin' && (e.newValue === 'light' || e.newValue === 'dark')) this.setState({ skin: e.newValue }); if (e.key === 'shura.admin.hub') this.setState({ hubTick: Date.now() }); }; try { window.addEventListener('storage', this._onStore); } catch (e) {} }
+  componentDidMount() { try { const H = document.documentElement; const all = () => { H.classList.add('jin'); ['ab','bq'].forEach(k => H.classList.add('rv-' + k)); }; const fl = () => { const el = document.querySelector('.jflow'); if (!el) return false; if (!('IntersectionObserver' in window)) { all(); return true; } const io = new IntersectionObserver((es) => { es.forEach(x => { if (!x.isIntersecting) return; const k = x.target.getAttribute('data-rv'); H.classList.add(k ? 'rv-' + k : 'jin'); io.unobserve(x.target); }); }, { threshold: 0.25 }); io.observe(el); document.querySelectorAll('[data-rv]').forEach(n => io.observe(n)); return true; }; if (!fl()) setTimeout(fl, 300); } catch (e) { document.documentElement.classList.add('jin', 'rv-ab', 'rv-bq'); } this._onStore = (e) => { if (e.key === 'shura.skin' && (e.newValue === 'light' || e.newValue === 'dark')) this.setState({ skin: e.newValue }); if (e.key === 'shura.admin.hub') this.setState({ hubTick: Date.now() }); }; try { window.addEventListener('storage', this._onStore); } catch (e) {} }
   componentWillUnmount() { if (this._bt) clearInterval(this._bt); try { window.removeEventListener('storage', this._onStore); } catch (e) {} }
 }
 // sakina:start
