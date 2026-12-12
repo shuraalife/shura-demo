@@ -14,7 +14,6 @@ PAGES = {
   'services.html':       ('svc', [('Services', None)], 'move', None),
   'therapists.html':     ('therapists.html', [('Therapists', None)], 'move', None),
   'shura-hub.html':      ('res', [('Resources', ''), ('Shura Hub', None)], 'move', None),
-  'calm-corner.html':    ('res', [('Resources', ''), ('Calm Corner', None)], 'move', None),
   'help.html':           ('help.html', [('Help', None)], 'move', None),
   'newsletter.html':     ('res', [('Resources', ''), ('Newsletter', None)], 'move', None),
   'get-started.html':    ('svc', [('Get started', None)], 'move', None),
@@ -168,13 +167,6 @@ def glass_icons(f, s):
             k = '<strong style="font-size: 18px">' + t + '</strong>'
             assert s.count(k) == 1, t
             s = s.replace(k, '<img class="glimg1 vic" src="assets/img/icons/' + ic + '.webp" alt="" width="52" height="52">' + k)
-    if f == 'calm-corner.html':
-        old = "GROW.map(([id, k, tt, d, cta]) => ({ k, t: tt, d,"
-        assert s.count(old) == 1, 'grow'
-        s = s.replace(old, "GROW.map(([id, k, tt, d, cta]) => ({ k, t: tt, d, gi: 'assets/img/icons/w-' + id + '.webp',")
-        old = '<span style="font-size: 12px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; color: {{t.accent}}">{{w.k}}</span>'
-        assert s.count(old) == 1, 'grow tpl'
-        s = s.replace(old, '<img class="glimg1 vic" src="{{w.gi}}" alt="" width="56" height="56">' + old)
     if f == 'about.html':
         for t, ic in GL_ABOUT.items():
             k = "{ t: '" + t + "', "
@@ -182,13 +174,6 @@ def glass_icons(f, s):
         s, n = _re.subn(r'<span style="width: 50px; height: 50px; border-radius: 16px; background: \{\{a\.bg\}\};([^"]*)"><svg[^>]*><path d="\{\{a\.icon\}\}"></path></svg></span>',
                         lambda m: '<span class="glimg" style="width: 54px; height: 54px;' + m.group(1) + '"><img src="{{a.gi}}" alt="" width="54" height="54"></span>', s)
         assert n == 1, 'about icon'
-    if f == 'calm-corner.html':
-        old = "GAMES.map(g => ({ t: g[1], d: g[2], icon: g[3],"
-        assert s.count(old) == 1, 'games map'
-        s = s.replace(old, "GAMES.map(g => ({ t: g[1], d: g[2], icon: g[3], gimg: 'assets/img/icons/g-' + g[0] + '.webp',")
-        s, n = _re.subn(r'background: \{\{t\.surfaceSolid\}\}; (display: flex; align-items: center; justify-content: center; color: \{\{t\.accent\}\}")><svg[^>]*><path d="\{\{g\.icon\}\}"></path></svg>',
-                        lambda m: 'background: transparent; ' + m.group(1) + '><img src="{{g.gimg}}" alt="" width="52" height="52" class="glimg1">', s)
-        assert n == 1, 'game icon'
     return s
 
 SAKINA = [('#1E2522', '#143C9E'), ('#2F5D50', '#8F485C'), ('stroke="#EDB766"', 'stroke="#FFFFFF"'), ('#F4EFE8', '#FFFFFF'), ('#FBF8F3', '#F7F9FE'), ('#E2D9CA', '#C4C5D4'), ('#D3C9B8', '#C4C5D4')]
@@ -250,15 +235,11 @@ def do(f):
             anchor = 'return Object.assign(nlVals, calmVals, userVals, {'
             assert s.count(anchor) == 1, f
             s = s.replace(anchor, HDRVALS + '    return Object.assign(v2, nlVals, calmVals, userVals, {')
-    if f in ('shura-hub.html', 'calm-corner.html'):
+    if f in ('shura-hub.html',):
         import re as _rh
-        key = 'hub' if f == 'shura-hub.html' else 'calm'
+        key = 'hub'
         s, nh = _rh.subn(r'\s*<img src="\{\{img\.' + key + r'\}\}"[^>]*>', '', s, count=1)
         assert nh == 1, 'hero img ' + f
-        if f == 'calm-corner.html':
-            _row = '<div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; align-items: flex-end">'
-            assert s.count(_row) == 1, 'calm row'
-            s = s.replace(_row, _row.replace('align-items: flex-end', 'align-items: center'))
     if f == 'get-started.html':
         import re as _rg
         CK = '<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>'

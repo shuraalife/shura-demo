@@ -34,6 +34,10 @@ FIXES = [
     # typographic quotes in visible copy
     ("We'll recommend therapists who align with your needs", "We’ll recommend therapists who align with your needs"),
     ("What does 'spiritual integration' mean?", "What does ‘spiritual integration’ mean?"),
+    # Calm Corner page removed
+    ("I’m sorry it feels heavy right now. The Calm Corner has short exercises that can help in the moment: guided breathing, 5-4-3-2-1 grounding, a worry sorter and a tasbih counter. If this keeps coming back, talking with a therapist can really help.",
+     "I’m sorry it feels heavy right now. Slow breathing, grounding yourself in what is around you, and a few quiet moments of dhikr can ease the weight. If this keeps coming back, talking with a therapist can really help."),
+    ("choosing a therapist and Calm Corner exercises.", "choosing a therapist and what to expect from a session."),
 ]
 
 import re as _re
@@ -43,9 +47,34 @@ SERVICE_POINTS = {
     'Child therapy': ['Anxiety, mood and behaviour', 'School and friendship worries', 'Parents involved, with consent'],
 }
 
+CALM_DROP = [
+    '<a href="calm-corner.html"><strong>Calm Corner</strong><span>Breathing, dhikr and calm tools</span></a>',
+    '<a href="calm-corner.html" class="sub">Calm Corner</a>',
+    '<a href="calm-corner.html">Calm Corner</a>',
+    ", ['Grounding exercise', 'calm-corner.html']",
+    "['Open Calm Corner', 'calm-corner.html'], ",
+    "['Calm Corner', 'calm-corner.html?edit=1', 'calm-corner'], ",
+    "'calm-corner': 'calm-corner.html', ",
+    "'Calm Corner': 'calm-corner.html', ",
+    "Calm: 'calm-corner', ",
+    "'calm-corner': 'Calm Corner', ",
+]
+
+
+def drop_calm(s):
+    for frag in CALM_DROP:
+        s = s.replace(frag, '')
+    # welcome page: the exercise button under Sakina's reply
+    s = _re.sub(r'\s*<a href="calm-corner\.html" style="align-self[^>]*>\{\{reply\.game\}\}[^<]*</a>', '', s)
+    # my-space side nav list
+    s = s.replace("['Home', 'My sessions', 'Therapists', 'Calm Corner', 'Help']", "['Home', 'My sessions', 'Therapists', 'Help']")
+    return s
+
+
 def apply(s):
     for a, b in FIXES:
         s = s.replace(a, b)
+    s = drop_calm(s)
     # Services tabs: fill the [YOUR PRICE] / [Feature] placeholders
     for name, pts in SERVICE_POINTS.items():
         pat = _re.compile(r"(\{ t: '" + _re.escape(name) + r"',[^}]*?)price: '\[YOUR PRICE\]', points: \['\[Feature from your services page\]','\[Feature\]','\[Feature\]'\]")

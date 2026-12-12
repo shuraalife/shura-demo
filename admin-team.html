@@ -536,8 +536,8 @@ const SHURA_CROP = (() => {
 // ---- Website editor: Super admin and Content editor can change words, swap pictures and remove parts of public pages ----
 const SHURA_EDIT = (() => {
   const KEY = 'shura.site.edits';
-  const ALIAS = { Main: 'index', About: 'about', Services: 'services', Therapists: 'therapists', Hub: 'shura-hub', Calm: 'calm-corner', Help: 'help', Newsletter: 'newsletter', Start: 'get-started', Begin: 'welcome', Auth: 'sign-in', Booking: 'book-a-session', Client: 'my-space', Join: 'for-therapists' };
-  const NAMES = { index: 'Home', about: 'About us', services: 'Services', therapists: 'Therapists', 'shura-hub': 'Shura Hub', 'calm-corner': 'Calm Corner', help: 'Help', newsletter: 'Newsletter', 'get-started': 'Get started', welcome: 'Client welcome', 'sign-in': 'Sign in', 'book-a-session': 'Book a session', 'my-space': 'My space', 'for-therapists': 'For therapists', '*': 'Every page' };
+  const ALIAS = { Main: 'index', About: 'about', Services: 'services', Therapists: 'therapists', Hub: 'shura-hub', Help: 'help', Newsletter: 'newsletter', Start: 'get-started', Begin: 'welcome', Auth: 'sign-in', Booking: 'book-a-session', Client: 'my-space', Join: 'for-therapists' };
+  const NAMES = { index: 'Home', about: 'About us', services: 'Services', therapists: 'Therapists', 'shura-hub': 'Shura Hub', help: 'Help', newsletter: 'Newsletter', 'get-started': 'Get started', welcome: 'Client welcome', 'sign-in': 'Sign in', 'book-a-session': 'Book a session', 'my-space': 'My space', 'for-therapists': 'For therapists', '*': 'Every page' };
   const STAFFPG = /^(admin|admin-team|staff-sign-in|therapist-portal|Admin|AdminTeam|StaffLogin|Therapist)$/;
   const page = () => { let f = ''; try { f = decodeURIComponent(location.pathname.split('/').pop() || ''); } catch (e) {} f = f.replace(/\.dc\.html$|\.html$/, '') || 'index'; return ALIAS[f] || f; };
   const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();

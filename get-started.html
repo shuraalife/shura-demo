@@ -350,7 +350,7 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
         <button type="button" class="nl" aria-expanded="{{ddRes.exp}}" aria-controls="dd-res" onClick="{{ddRes.toggle}}">Resources <svg width="12" height="12" viewBox="0 -960 960 960" aria-hidden="true" fill="currentColor"><path d="M480-345 240-585l56-56 184 184 184-184 56 56-240 240Z"></path></svg></button>
         <div class="ddm" id="dd-res">
           <a href="shura-hub.html"><strong>Shura Hub</strong><span>Articles, podcasts, videos, verses</span></a>
-          <a href="calm-corner.html"><strong>Calm Corner</strong><span>Breathing, dhikr and calm tools</span></a>
+          
           <a href="newsletter.html"><strong>Newsletter</strong><span>Stay close to Shura</span></a>
           <a href="for-therapists.html"><strong>For therapists</strong><span>Join our team</span></a>
         </div>
@@ -373,7 +373,7 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
       <a href="therapists.html">Therapists</a>
       <span class="mh">Resources</span>
       <a href="shura-hub.html" class="sub">Shura Hub</a>
-      <a href="calm-corner.html" class="sub">Calm Corner</a>
+      
       <a href="newsletter.html" class="sub">Newsletter</a>
       <a href="for-therapists.html" class="sub">For therapists</a>
       <a href="help.html">Help</a>
@@ -416,7 +416,7 @@ a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
 <footer class="ft">
   <div class="wrap ftgrid">
     <div class="ftb"><a href="index.html" class="brand" aria-label="Shura home"><img src="assets/img/logo-mark.png" alt="" width="46" height="31"><span>SHURA</span></a><p>Where faith meets healing.</p><p class="small"><em>“Unquestionably, by the remembrance of Allāh hearts are assured.”</em> (13:28)</p></div>
-    <div><h2>Navigate</h2><a href="about.html">About us</a><a href="services.html">Services</a><a href="therapists.html">Our therapists</a><a href="shura-hub.html">Shura Hub</a><a href="calm-corner.html">Calm Corner</a></div>
+    <div><h2>Navigate</h2><a href="about.html">About us</a><a href="services.html">Services</a><a href="therapists.html">Our therapists</a><a href="shura-hub.html">Shura Hub</a></div>
     <div><h2>Support</h2><a href="help.html">FAQ</a><a href="help.html">Crisis help</a><a href="help.html">Privacy and grievance officer</a><a href="for-therapists.html">Join as a therapist</a><a href="staff-sign-in.html">Staff sign-in</a></div>
     <div><h2>Connect</h2><a href="mailto:connect@shura.health">connect@shura.health</a><a href="newsletter.html">Newsletter</a><span class="small">Social media: coming soon</span></div>
   </div>
@@ -619,8 +619,8 @@ const SHURA_CROP = (() => {
 // ---- Website editor: Super admin and Content editor can change words, swap pictures and remove parts of public pages ----
 const SHURA_EDIT = (() => {
   const KEY = 'shura.site.edits';
-  const ALIAS = { Main: 'index', About: 'about', Services: 'services', Therapists: 'therapists', Hub: 'shura-hub', Calm: 'calm-corner', Help: 'help', Newsletter: 'newsletter', Start: 'get-started', Begin: 'welcome', Auth: 'sign-in', Booking: 'book-a-session', Client: 'my-space', Join: 'for-therapists' };
-  const NAMES = { index: 'Home', about: 'About us', services: 'Services', therapists: 'Therapists', 'shura-hub': 'Shura Hub', 'calm-corner': 'Calm Corner', help: 'Help', newsletter: 'Newsletter', 'get-started': 'Get started', welcome: 'Client welcome', 'sign-in': 'Sign in', 'book-a-session': 'Book a session', 'my-space': 'My space', 'for-therapists': 'For therapists', '*': 'Every page' };
+  const ALIAS = { Main: 'index', About: 'about', Services: 'services', Therapists: 'therapists', Hub: 'shura-hub', Help: 'help', Newsletter: 'newsletter', Start: 'get-started', Begin: 'welcome', Auth: 'sign-in', Booking: 'book-a-session', Client: 'my-space', Join: 'for-therapists' };
+  const NAMES = { index: 'Home', about: 'About us', services: 'Services', therapists: 'Therapists', 'shura-hub': 'Shura Hub', help: 'Help', newsletter: 'Newsletter', 'get-started': 'Get started', welcome: 'Client welcome', 'sign-in': 'Sign in', 'book-a-session': 'Book a session', 'my-space': 'My space', 'for-therapists': 'For therapists', '*': 'Every page' };
   const STAFFPG = /^(admin|admin-team|staff-sign-in|therapist-portal|Admin|AdminTeam|StaffLogin|Therapist)$/;
   const page = () => { let f = ''; try { f = decodeURIComponent(location.pathname.split('/').pop() || ''); } catch (e) {} f = f.replace(/\.dc\.html$|\.html$/, '') || 'index'; return ALIAS[f] || f; };
   const norm = (s) => String(s || '').replace(/\s+/g, ' ').trim();
@@ -886,10 +886,10 @@ function sakinaVals(c) {
   } catch (e) {}
   const RATE = { INR: 1, USD: 0.0118, GBP: 0.0093, EUR: 0.0108, CAD: 0.0165, AUD: 0.018, NZD: 0.02, AED: 0.0433, SAR: 0.0442, QAR: 0.0429, MYR: 0.052, SGD: 0.0156, PKR: 3.3, BDT: 1.42, ZAR: 0.21, TRY: 0.48, IDR: 190 };
   const money = (inr) => { const v = inr * RATE[cur]; const r = v >= 1000 ? Math.round(v / 50) * 50 : v >= 100 ? Math.round(v / 5) * 5 : Math.round(v); try { return new Intl.NumberFormat(loc, { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(r); } catch (e) { return cur + ' ' + r; } };
-  const CRISIS = { a: 'I’m really glad you reached out. If you might act on these thoughts or you’re in danger, please call your local emergency number now, or contact a free helpline for your country. You don’t have to go through this alone, and talking to someone right now can help.', l: [['Crisis helplines', 'help.html'], ['Grounding exercise', 'calm-corner.html']], crisis: true };
+  const CRISIS = { a: 'I’m really glad you reached out. If you might act on these thoughts or you’re in danger, please call your local emergency number now, or contact a free helpline for your country. You don’t have to go through this alone, and talking to someone right now can help.', l: [['Crisis helplines', 'help.html']], crisis: true };
   const KB = [
     { k: /suicid|kill (my|me)|end (my|it all)|want to die|don.?t want to (live|be here)|self.?harm|hurt(ing)? myself|harm(ing)? myself|cut(ting)? myself|overdose|no reason to live/, r: CRISIS },
-    { k: /emergenc|urgent|crisis|helpline|hotline|help now|not safe|unsafe|in danger|abuse/, r: { a: 'If you or someone else is in danger, please call your local emergency number now. For free, confidential support any time, our Help page lists helplines for several countries. Shura is not an emergency service, but we are here for you when you’re ready.', l: [['Crisis helplines', 'help.html'], ['Grounding exercise', 'calm-corner.html']], crisis: true } },
+    { k: /emergenc|urgent|crisis|helpline|hotline|help now|not safe|unsafe|in danger|abuse/, r: { a: 'If you or someone else is in danger, please call your local emergency number now. For free, confidential support any time, our Help page lists helplines for several countries. Shura is not an emergency service, but we are here for you when you’re ready.', l: [['Crisis helplines', 'help.html']], crisis: true } },
     { k: /^(hi|hello|hey|salaam|salam|assalam|as.?salamu|asalam)/, r: { a: 'Wa ʿalaykum as-salām. I’m Sakina, Shura’s helper. I can answer quick questions about sessions, prices, booking, privacy and more. What would you like to know?' } },
     { k: /price|\bcosts?\b|\bfees?\b|how much|charge|expensive|afford|\bfree\b/, r: { a: 'Your first session is free. After that, sessions are usually ' + money(800) + ' – ' + money(2000) + ', depending on the therapist. Each profile shows the exact price in your currency before you book.', l: [['See therapists', 'therapists.html'], ['Services', 'services.html']] } },
     { k: /\bpay|\bcard\b|\bupi\b|wallet|refund|money back/, r: { a: 'You pay once per session, with no subscriptions or hidden charges, by card or a local payment method through our secure checkout. Cancel at least 4 hours before for a full refund (5–7 business days). If your therapist cancels, you always get a full refund.', l: [['Cancellations & Refunds', 'help.html']] } },
@@ -904,13 +904,13 @@ function sakinaVals(c) {
     { k: /islam|faith|quran|qur.an|hadith|deen|spiritual|religio|dua|prayer|salah/, r: { a: 'You choose how much faith is part of your care: faith-integrated (your therapist may draw on Qur’an and Hadith), faith-aware (respects your values without actively bringing faith in), or no preference. Therapy stays evidence-based either way.', l: [['Our approach', 'about.html']] } },
     { k: /video|audio|online|call|chat|how (are|do) sessions|zoom|in.?person/, r: { a: 'Sessions are online by secure video or audio call, so you can join from anywhere. Sessions are 50 minutes. You can also message your therapist between sessions in My space.', l: [['Services', 'services.html']] } },
     { k: /under ?18|\bteen|\bchild|\bkids?\b|\bparent|\bminor|guardian|\bson\b|daughter/, r: { a: 'Under-18s are welcome. A parent or guardian gives consent first. They see bookings and payments, but not what is said in sessions unless there is a serious safety risk.', l: [['Get started', 'get-started.html']] } },
-    { k: /anxi|panic|stress|breath|\bcalm|overwhelm|can.?t sleep|worr|\bsad\b|lonely|depress/, r: { a: 'I’m sorry it feels heavy right now. The Calm Corner has short exercises that can help in the moment: guided breathing, 5-4-3-2-1 grounding, a worry sorter and a tasbih counter. If this keeps coming back, talking with a therapist can really help.', l: [['Open Calm Corner', 'calm-corner.html'], ['Find a therapist', 'therapists.html']] } },
+    { k: /anxi|panic|stress|breath|\bcalm|overwhelm|can.?t sleep|worr|\bsad\b|lonely|depress/, r: { a: 'I’m sorry it feels heavy right now. Slow breathing, grounding yourself in what is around you, and a few quiet moments of dhikr can ease the weight. If this keeps coming back, talking with a therapist can really help.', l: [['Find a therapist', 'therapists.html']] } },
     { k: /\bverses?\b|\bayah|\bayat|\bhub\b|article|podcast|\breading\b/, r: { a: 'Shura Hub has Qur’an verses with short reflections, grouped by topic: patience, anxiety, forgiveness, strength and more.', l: [['Open Shura Hub', 'shura-hub.html']] } },
     { k: /contact|email|human|person|support team|talk to (someone|a person)|complain|grievance/, r: { a: 'You can reach our team at connect@shura.health. For privacy requests, our grievance officer is listed on the Help page.', l: [['Help & Support', 'help.html']] } },
     { k: /what is shura|about (you|shura|us)|who (are|runs)|founder|mission/, r: { a: 'Shura is an online mental-health platform where faith meets healing. It connects you with licensed Muslim therapists, and was founded by Asma Fathima.', l: [['About us', 'about.html']] } },
     { k: /thank|jazak|shukran|\bbye\b/, r: { a: 'Wa iyyākum. Take care of yourself. I’m here whenever you have another question.' } }
   ];
-  const FALLBACK = { a: 'I’m not sure about that one yet. I can help with prices, booking, cancellations, privacy, choosing a therapist and Calm Corner exercises. For anything else, our team is at connect@shura.health. I can’t give medical or clinical advice; a therapist is the right person for that.', l: [['Help & FAQ', 'help.html']] };
+  const FALLBACK = { a: 'I’m not sure about that one yet. I can help with prices, booking, cancellations, privacy, choosing a therapist and what to expect from a session. For anything else, our team is at connect@shura.health. I can’t give medical or clinical advice; a therapist is the right person for that.', l: [['Help & FAQ', 'help.html']] };
   const answer = (q) => { const t = q.toLowerCase(); for (const e of KB) if (e.k.test(t)) return e.r; return FALLBACK; };
   const ask = (q) => {
     q = (q || '').trim(); if (!q) return;

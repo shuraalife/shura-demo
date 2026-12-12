@@ -51,24 +51,6 @@
       "forest": {
         "file": "assets/img/icons/forest.webp"
       },
-      "g-breathe": {
-        "file": "assets/img/icons/g-breathe.webp"
-      },
-      "g-ground": {
-        "file": "assets/img/icons/g-ground.webp"
-      },
-      "g-lantern": {
-        "file": "assets/img/icons/g-lantern.webp"
-      },
-      "g-pop": {
-        "file": "assets/img/icons/g-pop.webp"
-      },
-      "g-sort": {
-        "file": "assets/img/icons/g-sort.webp"
-      },
-      "g-tasbih": {
-        "file": "assets/img/icons/g-tasbih.webp"
-      },
       "gender-neutral-user": {
         "file": "assets/img/icons/gender-neutral-user.webp"
       },
@@ -138,15 +120,6 @@
       "verified-badge": {
         "file": "assets/img/icons/verified-badge.webp"
       },
-      "w-check": {
-        "file": "assets/img/icons/w-check.webp"
-      },
-      "w-goals": {
-        "file": "assets/img/icons/w-goals.webp"
-      },
-      "w-quiz": {
-        "file": "assets/img/icons/w-quiz.webp"
-      },
       "waxing-crescent": {
         "file": "assets/img/icons/waxing-crescent.webp"
       },
@@ -169,5 +142,6 @@
     ]
   },
   "family3": "Family icon supplied by the client (glassmorphism three-person group)",
-  "individual": "Client-supplied glass person icon, recoloured from orange to the site purple/blue"
+  "individual": "Client-supplied glass person icon, recoloured from orange to the site purple/blue",
+  "removed": "Calm Corner page removed; its g-* and w-* icon copies deleted"
 }
