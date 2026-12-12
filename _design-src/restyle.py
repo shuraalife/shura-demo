@@ -277,8 +277,42 @@ def do(f):
                '<a href="therapists.html" class="svxcta">Find your therapist</a></div>'
                '</article></div>\n')
         s = s[:a] + new + s[b:]
+
+        # one-to-one section: topic chips drive a live "topic finder" card
+        js_anchor = "    const steps = [\n"
+        assert s.count(js_anchor) >= 1, 'tf js'
+        tfjs = ("    const TFX = { 'Anxiety': ['leaf.webp', 'Feeling anxious does not mean your faith is weak. A therapist can help you calm racing thoughts, with faith alongside if you wish.'],"
+                " 'Depression': ['light.webp', 'Low mood can make everything feel heavy. Gentle, practical steps and someone who listens can help you find light again.'],"
+                " 'Stress': ['scales.webp', 'When life piles up, a therapist helps you sort what you can change from what you can leave with Allah.'],"
+                " 'Marriage': ['couple-heart.webp', 'Before nikah or years in, couples can learn to listen, repair and grow closer.'],"
+                " 'Family': ['family3.webp', 'Family life can be tender and tense. Therapy helps everyone feel heard at home.'],"
+                " 'Grief': ['like.webp', 'Grief is love with nowhere to go. You do not have to carry loss alone.'],"
+                " 'Faith & doubts': ['scroll.svg', 'Questions about faith are human. Talk them through with someone who respects your deen.'],"
+                " 'Child & teen': ['children.webp', 'Young people deserve a safe space too, with a parent involved and consent first.'] };\n"
+                "    const tfC = S.concern || 'Anxiety'; const tfAll = (SHURA.therapists || []); const tfX = TFX[tfC] || TFX['Anxiety'];\n"
+                "    const tf = { title: tfC, icon: 'assets/img/icons/' + tfX[0], msg: tfX[1], av: tfAll.slice(0, 3).map(p => ({ img: p.img })), count: tfAll.length + (tfAll.length === 1 ? ' therapist' : ' therapists') + ' available now', href: 'therapists.html?need=' + encodeURIComponent(tfC), cta: 'See therapists for ' + tfC.toLowerCase() };\n")
+        s = s.replace(js_anchor, tfjs + js_anchor, 1)
+        s = s.replace("moods, reply, concerns, steps, approach, priceRange,", "moods, reply, concerns, tf, steps, approach, priceRange,", 1)
+        sec = s.index('<section aria-label="One-to-one online therapy"')
+        # drop the duplicate button + price line on the left
+        lb = s.index('<div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">', sec)
+        le = s.index('</div>', s.index('</span>', lb)) + 6
+        s = s[:lb] + s[le:]
+        rc = s.index('<div style="flex: 1.4 1 560px; min-width: 0">', sec)
+        se = s.index('</section>', rc)
+        card = ('<div class="tfwrap"><div class="tfcard" aria-live="polite">'
+                '<div class="tftop"><img class="tfic" src="{{tf.icon}}" alt="" width="72" height="72"><div><span class="tfeye">Support with</span><h3>{{tf.title}}</h3></div></div>'
+                '<p class="tfmsg">{{tf.msg}}</p>'
+                '<div class="tfav"><span class="tfstack"><sc-for list="{{tf.av}}" as="a" hint-placeholder-count="2"><img src="{{a.img}}" alt="" width="48" height="48"></sc-for></span><span>{{tf.count}}</span></div>'
+                '<a class="tfcta" href="{{tf.href}}">{{tf.cta}} <span aria-hidden="true">→</span></a>'
+                '<p class="tfnote"><img src="assets/img/icons/lock.svg" alt="" width="20" height="20">Private · first session free · then {{priceRange}}</p>'
+                '</div></div>\n  </div>\n')
+        s = s[:rc] + card + s[se:]
         s = s.replace('<h3 style="margin: 0; font-family: Lora, serif; font-size: 28px; font-weight: 600">{{svc.t}}</h3>', '<h2 style="margin: 0; font-family: Lora, serif; font-size: 28px; font-weight: 600">{{svc.t}}</h2>')
-    if f == 'therapists.html': s = therapists_cards(s)
+    if f == 'therapists.html':
+        s = therapists_cards(s)
+        assert s.count("concern: 'Anxiety', svc: 0,") == 1, 'ther state'
+        s = s.replace("concern: 'Anxiety', svc: 0,", "concern: 'Anxiety', need: (() => { try { return new URLSearchParams(location.search).get('need') || ''; } catch (e) { return ''; } })(), svc: 0,", 1)
     s = fix_alts(s)
     s = glass_icons(f, s)
     s = light_only(s)
