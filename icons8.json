@@ -1,0 +1,99 @@
+{
+  "version": 2,
+  "icons": {
+    "pack": "glassmorphism",
+    "sizes": [
+      48,
+      56,
+      60
+    ],
+    "color": "native (colour pack)",
+    "note": "Illustrative icons only. Small UI controls (menus, chevrons, play, calendar, checks) stay on Material Symbols Outlined glyphs; colour glass packs turn to mud at 16-24px. moon/envelope/idcard come from the supplied 3D glass set and sit only in standalone spots.",
+    "items": {
+      "check-mark": {
+        "file": "assets/img/icons/check-mark.svg"
+      },
+      "children-faces": {
+        "file": "assets/img/icons/children-faces.webp"
+      },
+      "collaboration": {
+        "file": "assets/img/icons/collaboration.webp"
+      },
+      "deciduous-tree": {
+        "file": "assets/img/icons/deciduous-tree.webp"
+      },
+      "envelope": {
+        "file": "assets/img/icons/envelope.webp"
+      },
+      "experiment-trial": {
+        "file": "assets/img/icons/experiment-trial.webp"
+      },
+      "g-breathe": {
+        "file": "assets/img/icons/g-breathe.webp"
+      },
+      "g-ground": {
+        "file": "assets/img/icons/g-ground.webp"
+      },
+      "g-lantern": {
+        "file": "assets/img/icons/g-lantern.webp"
+      },
+      "g-pop": {
+        "file": "assets/img/icons/g-pop.webp"
+      },
+      "g-sort": {
+        "file": "assets/img/icons/g-sort.webp"
+      },
+      "g-tasbih": {
+        "file": "assets/img/icons/g-tasbih.webp"
+      },
+      "gender-neutral-user": {
+        "file": "assets/img/icons/gender-neutral-user.webp"
+      },
+      "hand-planting": {
+        "file": "assets/img/icons/hand-planting.webp"
+      },
+      "idcard": {
+        "file": "assets/img/icons/idcard.webp"
+      },
+      "light": {
+        "file": "assets/img/icons/light.webp"
+      },
+      "like": {
+        "file": "assets/img/icons/like.webp"
+      },
+      "lock": {
+        "file": "assets/img/icons/lock.svg"
+      },
+      "moon": {
+        "file": "assets/img/icons/moon.webp"
+      },
+      "open-book": {
+        "file": "assets/img/icons/open-book.webp"
+      },
+      "parent-guardian": {
+        "file": "assets/img/icons/parent-guardian.webp"
+      },
+      "puzzle": {
+        "file": "assets/img/icons/puzzle.svg"
+      },
+      "scroll": {
+        "file": "assets/img/icons/scroll.svg"
+      },
+      "security-checked": {
+        "file": "assets/img/icons/security-checked.webp"
+      },
+      "share-4": {
+        "file": "assets/img/icons/share-4.svg"
+      },
+      "speech-bubble": {
+        "file": "assets/img/icons/speech-bubble.webp"
+      }
+    }
+  },
+  "illustrations": {},
+  "tokens": {
+    "accent": "--p",
+    "ink": "--ink",
+    "radius": "28px cards / 20px inner"
+  }
+}

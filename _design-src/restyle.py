@@ -223,7 +223,9 @@ def do(f):
             anchor = 'return Object.assign(nlVals, calmVals, userVals, {'
             assert s.count(anchor) == 1, f
             s = s.replace(anchor, HDRVALS + '    return Object.assign(v2, nlVals, calmVals, userVals, {')
-    if f == 'services.html': s = services_photos(s)
+    if f == 'services.html':
+        s = services_photos(s)
+        s = s.replace('<h3 style="margin: 0; font-family: Lora, serif; font-size: 28px; font-weight: 600">{{svc.t}}</h3>', '<h2 style="margin: 0; font-family: Lora, serif; font-size: 28px; font-weight: 600">{{svc.t}}</h2>')
     if f == 'therapists.html': s = therapists_cards(s)
     s = fix_alts(s)
     s = glass_icons(f, s)
