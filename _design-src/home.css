@@ -634,3 +634,16 @@ footer.ft .brand span::after{color:#C9CFF0}
 /* "healing." plain pink, no shimmer or underline */
 .nhero h1 .acc{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:#FFD9E0!important;color:#FFD9E0!important;animation:none!important}
 .nhero h1 .acc::after{display:none!important;content:none!important}
+
+/* ===== Home: tighter rhythm + clear section bands ===== */
+.sec,.band{padding-top:clamp(44px,5.6vw,72px)!important;padding-bottom:clamp(44px,5.6vw,72px)!important}
+.sec+.sec{padding-top:clamp(44px,5.6vw,72px)!important}
+.bandhead,.rowhead{margin-bottom:28px!important}
+.sphead{margin-bottom:24px}
+.nlline{padding-top:36px!important;padding-bottom:40px!important}
+/* alternating backgrounds with hairline dividers */
+section[aria-labelledby="hw-title"],section[aria-labelledby="th-title"],section[aria-labelledby="bl-title"]{background:#FFFFFF}
+section[aria-labelledby="ab-title"],section[aria-labelledby="cta-title"],section[aria-labelledby="nl-title"]{background:#F4F6FF}
+section[aria-labelledby="hw-title"],section[aria-labelledby="ab-title"],section[aria-labelledby="th-title"],section[aria-labelledby="cta-title"],section[aria-labelledby="bl-title"],section[aria-labelledby="nl-title"],.band{border-top:1px solid rgba(0,38,119,.09)}
+section[aria-labelledby="hw-title"]{border-top:0}
+section[aria-labelledby="hw-title"] .stepspanel,section[aria-labelledby="th-title"] .th2,section[aria-labelledby="bl-title"] .post{border:1px solid rgba(0,38,119,.12)}
