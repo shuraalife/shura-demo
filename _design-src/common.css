@@ -252,3 +252,6 @@ img.vic{width:52px;height:52px;margin-bottom:6px}
 .gsck svg{flex:none;width:26px;height:26px;padding:4px;border-radius:50%;background:#E8EDFF;color:#143C9E;box-sizing:border-box}
 a.gscard:nth-child(2) .gsck svg{background:#FFE4EA;color:#8F485C}
 .pbanner img[src="assets/img/ban-therapists.webp"]{object-position:50% 100%}
+
+/* footer logo: white on navy */
+footer.ft .brand img,.ft .ftb img{filter:brightness(0) invert(1)}

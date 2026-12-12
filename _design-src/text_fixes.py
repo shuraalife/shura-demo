@@ -87,11 +87,18 @@ def lazyify(s):
     return _IMGTAG.sub(one, s)
 
 
+
+_LOGO = _re.compile(r'<img src="assets/img/logo-mark\.webp"([^>]*?)width="(\d+)" height="\d+"(?: style="[^"]*")?>')
+def _logo_sq(m):
+    w = int(m.group(2)); w = max(40, w - 2) if w < 48 else w
+    return '<img src="assets/img/logo-mark.webp"%swidth="%d" height="%d" style="display:block;width:%dpx;height:%dpx">' % (m.group(1), w, w, w, w)
+
 def apply(s):
     for a, b in FIXES:
         s = s.replace(a, b)
     s = drop_calm(s)
     s = s.replace('assets/img/logo-mark.png', 'assets/img/logo-mark.webp')
+    s = _LOGO.sub(_logo_sq, s)
     s = lazyify(s)
     # one favicon link, not two
     _fav = '<link rel="icon" href="assets/img/icon.png">\n'

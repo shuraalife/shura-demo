@@ -587,3 +587,6 @@ img[src="assets/img/first-step.webp"]{object-position:50% 62%}
 #about .abtxt .h2{margin-bottom:14px}
 @media (min-width:901px){#about .collage{justify-content:space-between}}
 .ctacard .ctas{display:flex;flex-wrap:wrap;gap:16px;justify-content:center}
+
+/* footer logo: white on navy */
+footer.ft .brand img,.ft .ftb img{filter:brightness(0) invert(1)}
