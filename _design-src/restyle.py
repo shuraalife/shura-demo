@@ -4,7 +4,7 @@ import text_fixes
 O = '/home/claude/orig/'; D = '/home/claude/shura-demo/'
 CSS = open('/home/claude/v2/common.css').read()
 TPL = open('/home/claude/v2/home_tpl.html').read()
-HEADER = TPL[TPL.index('<div class="ubar">'):TPL.index('</header>') + len('</header>')]
+HEADER = TPL[TPL.index('<header class="hd">'):TPL.index('</header>') + len('</header>')]
 FOOTER = TPL[TPL.index('<footer class="ft">'):TPL.index('</footer>') + len('</footer>')]
 CURVES = '<svg class="curves" viewBox="0 0 1440 400" preserveAspectRatio="none" aria-hidden="true"><path d="M-40 300 C 260 200, 420 420, 760 320 S 1240 140, 1500 240" fill="none" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2"></path><path d="M980 -20 C 1080 80, 1320 60, 1460 150" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="2"></path></svg>'
 
