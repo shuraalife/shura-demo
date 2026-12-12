@@ -299,7 +299,7 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 
 /* photo hero (hands) */
 .nhero.photo{background:#002677}
-.nhero.photo::after{content:"";position:absolute;top:0;bottom:0;right:0;width:62%;background:url(assets/img/hero-hands.webp) 70% center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%);pointer-events:none}
+.nhero.photo::after{content:"";position:absolute;top:0;bottom:0;right:0;width:62%;background:url(assets/img/hero-mind.webp) 60% center/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%);mask-image:linear-gradient(90deg,transparent 0,#000 34%);pointer-events:none}
 .nhero.photo .nhgrid{z-index:1}
 .nhero.photo .nhlines{opacity:.25}
 .nhero.photo .nhart{align-self:stretch;min-height:clamp(380px,40vw,560px)}
