@@ -42,5 +42,11 @@ mount='  componentDidMount() { '
 assert s.count(mount)==1
 s=s.replace(mount, mount + "try { const H = document.documentElement; const all = () => { H.classList.add('jin'); ['ab','bq'].forEach(k => H.classList.add('rv-' + k)); }; const fl = () => { const el = document.querySelector('.jflow'); if (!el) return false; if (!('IntersectionObserver' in window)) { all(); return true; } const io = new IntersectionObserver((es) => { es.forEach(x => { if (!x.isIntersecting) return; const k = x.target.getAttribute('data-rv'); H.classList.add(k ? 'rv-' + k : 'jin'); io.unobserve(x.target); }); }, { threshold: 0.25 }); io.observe(el); document.querySelectorAll('[data-rv]').forEach(n => io.observe(n)); return true; }; if (!fl()) setTimeout(fl, 300); } catch (e) { document.documentElement.classList.add('jin', 'rv-ab', 'rv-bq'); } ", 1)
 s=s.replace("alt: 'Illustrated placeholder portrait", "alt: 'Placeholder portrait").replace("alt: 'Illustrated placeholder of a bearded brother counsellor'", "alt: 'Placeholder avatar until a photo is added'").replace("alt: 'Illustrated placeholder of a sister counsellor in hijab'", "alt: 'Placeholder avatar of a woman in a hijab until a photo is added'")
+
+_tl = "tlist = matched.map(p => ({ name: p.name, role: p.role, line: p.line,"
+if _tl in s:
+    s = s.replace(_tl, "tlist = matched.map(p => ({ name: p.name, role: String(p.role || '').split(' · ')[0], mode: String(p.role || '').split(' · ')[1] || 'Online', fee: money(p.fee), ph: /assets\\/img\\/therapist-/.test(String(p.img || '')) ? 'ph' : '', chipList: (p.chips || []).slice(0, 3).map(c => ({ c: c })), line: p.line,")
+else:
+    raise SystemExit('tlist anchor missing')
 open(D+'index.html','w').write(s)
 print('written', len(s))
