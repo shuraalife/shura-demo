@@ -14,7 +14,7 @@ Shura (shura.life) is a Muslim, faith-based mental-health platform. This repo is
 
 ## Design decisions made so far
 - Colours: navy #002677, cobalt #143C9E, rose #8F485C, blush #FFD9E0, lavender #DCE1FF. Fonts: Wix Madefor Display + Instrument Sans.
-- Logo: geometric star mark, navy (white on the navy footer via CSS filter), tagline "HEART · MIND · FAITH" under the SHURA wordmark.
+- Logo: geometric star mark, navy (white on the navy footer via CSS filter), tagline "CONSULT · REFLECT · HEAL" under the SHURA wordmark.
 - Home: full-bleed HD arch hero (`assets/img/hero-hd.webp`), no feature bar; alternating white/lavender section bands with hairline dividers; tight spacing.
 - Icons: Icons8 glassmorphism only (lock in `icons8.json`). Free plan needs a credit link.
 - Therapist cards: lavender card, square glass avatar tiles (blue male, pink female), verified badge, icon chips, three across.

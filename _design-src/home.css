@@ -597,7 +597,7 @@ footer.ft .brand img,.ft .ftb img{filter:brightness(0) invert(1)}
 
 /* brand tagline under the wordmark */
 .brand span{display:flex;flex-direction:column;align-items:stretch;line-height:1;font-size:26px}
-.brand span::after{content:"HEART \00B7  MIND \00B7  FAITH";display:block;width:0;min-width:100%;margin-top:.28em;font-family:'Instrument Sans',system-ui,sans-serif;font-size:.31em;font-weight:600;letter-spacing:.1em;color:#3F5493;text-align:justify;text-align-last:justify}
+.brand span::after{content:"CONSULT \00B7  REFLECT \00B7  HEAL";display:block;width:0;min-width:100%;margin-top:.28em;font-family:'Instrument Sans',system-ui,sans-serif;font-size:.26em;font-weight:600;letter-spacing:.03em;white-space:nowrap;color:#3F5493;text-align:justify;text-align-last:justify}
 footer.ft .brand span::after{color:#C9CFF0}
 
 /* ===== Hero v3: HD arch image + glass feature bar ===== */
