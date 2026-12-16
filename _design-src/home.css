@@ -233,6 +233,10 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0;padding:0;list-style:none}
 @media (max-width:860px){.steps3{grid-template-columns:1fr}}
 .steps3 li{display:flex;flex-direction:column;gap:8px;padding:24px;border-radius:16px;background:#F1F4F9}
+.steps3 li{align-items:center;text-align:center;gap:10px;padding:32px 24px;background:#F1F4F9;transition:transform .2s ease,box-shadow .2s ease}
+.steps3 li:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,38,119,.10)}
+.stepdot{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:#DCE1FF;color:var(--navy);font-family:'Wix Madefor Display',system-ui,sans-serif;font-size:22px;font-weight:800;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){.steps3 li{transition:none}.steps3 li:hover{transform:none}}
 .slabel{font-family:'Instrument Sans',system-ui,sans-serif;font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--cobalt)}
 .steps3 h3{margin:0;font-family:'Wix Madefor Display',system-ui,sans-serif;font-size:20px;font-weight:600;color:var(--ink)}
 .steps3 p{margin:0;font-size:16px;line-height:25px;color:var(--mut)}
@@ -355,7 +359,6 @@ footer.ft :focus-visible,.ubar :focus-visible{outline-color:#FFD9E0!important}
 .jst.s2 .bn{background-image:linear-gradient(180deg,#C0607A 0%,rgba(192,96,122,.5) 55%,rgba(192,96,122,0) 100%)}
 .jst.s3 .bn{background-image:linear-gradient(180deg,#7F9CFF 0%,rgba(127,156,255,.5) 55%,rgba(127,156,255,0) 100%)}
 .steps3 .bignum h3{font-size:22px;font-weight:700}
-.steps3 .bignum{padding-top:calc(clamp(76px,8vw,104px)*.9 + 12px)}
 .bignum .bn{color:transparent!important}
 .jph.bignum{gap:0}
 
